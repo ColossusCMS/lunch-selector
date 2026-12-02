@@ -10,6 +10,7 @@ services:
       - ./config.json:/app/server/config.json:ro
       - claude-config:/home/node/.claude
       - category-tags:/app/server/data
+      - ./data/logs:/app/server/data/logs
     healthcheck:
       test:
         - CMD

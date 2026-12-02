@@ -104,3 +104,4 @@
 - 2026-12-02 14:41 [pm] 사이클 034 수정 1/2 지시: finishCall 예외 격리(R-1). reviewer Must 없음·적대검증 PASS·DoD 7/7, 실제 CLI 로컬 기동 확인
 - 2026-12-02 14:42 [codex] 사이클 034 수정 1/2에서 호출 기록 정리 예외를 격리했다. 숫자·객체 응답 회귀 테스트를 포함해 236개가 통과했다.
 - 2026-12-02 14:43 [pm] 사이클 034 완료: AI 호출 기록(월별 JSONL·[ai] 출력·/health ai·/logs 토큰), 최근 이력 다양화, 평일 오전 미리 준비 — 수정 1/2(R-1) PM 확인, reviewer Must 없음·supervisor 적대검증 PASS·DoD 7/7, npm test 236 pass, 실제 CLI 로컬 기동 확인. README 배지 tests 236. 서버 재배포는 사용자
+- 2026-12-02 15:10 [pm] Compose 예제에 호스트 로그 폴더 연결(./data/logs) 추가, SETUP 안내 갱신 — 사용자 요청(저장소 폴더에서 기록 파일 바로 보기). compose config 검증, 임시 컨테이너로 볼륨 안 중첩 연결·쓰기 확인
