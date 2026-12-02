@@ -15,6 +15,7 @@
       "lon": 126.992
     }
   },
+  "weatherModel": "ecmwf_ifs025",
   "lunchHours": [
     11,
     12,

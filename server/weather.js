@@ -1,5 +1,6 @@
 import { createCache } from './cache.js';
 
+const DEFAULT_WEATHER_MODEL = 'ecmwf_ifs025';
 const TIMEZONE = 'Asia/Seoul';
 const METRICS = {
   temperature: 'apparent_temperature',
@@ -11,7 +12,7 @@ const dateFormatter = new Intl.DateTimeFormat('sv-SE', {
   timeZone: TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit',
 });
 
-export function buildWeatherUrl({ lat, lon }) {
+export function buildWeatherUrl({ lat, lon }, model = DEFAULT_WEATHER_MODEL) {
   const url = new URL('https://api.open-meteo.com/v1/forecast');
   url.search = new URLSearchParams({
     latitude: lat,
@@ -19,6 +20,7 @@ export function buildWeatherUrl({ lat, lon }) {
     hourly: Object.values(METRICS).join(','),
     timezone: TIMEZONE,
     forecast_days: '1',
+    models: model,
   });
   return url;
 }
@@ -38,13 +40,17 @@ export function parseLunchWeather({ hourly }, date, lunchHours) {
   });
 }
 
-export function createWeatherCache({ regions, lunchHours, fetchFn, now }) {
+export function createWeatherCache({ regions, lunchHours, weatherModel = DEFAULT_WEATHER_MODEL, fetchFn, now }) {
   return createCache(async (region) => {
-    const response = await fetchFn(buildWeatherUrl(regions[region]), {
+    const response = await fetchFn(buildWeatherUrl(regions[region], weatherModel), {
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`날씨 요청 실패: HTTP ${response.status}`);
-    return parseLunchWeather(await response.json(), now(), lunchHours);
+    const samples = parseLunchWeather(await response.json(), now(), lunchHours);
+    if (samples.every(({ temperature }) => temperature === null)) {
+      throw new Error(`날씨 데이터 없음 (${weatherModel})`);
+    }
+    return samples;
   }, {
     now,
     ttl: 30 * 60 * 1000,

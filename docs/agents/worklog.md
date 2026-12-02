@@ -105,3 +105,6 @@
 - 2026-12-02 14:42 [codex] 사이클 034 수정 1/2에서 호출 기록 정리 예외를 격리했다. 숫자·객체 응답 회귀 테스트를 포함해 236개가 통과했다.
 - 2026-12-02 14:43 [pm] 사이클 034 완료: AI 호출 기록(월별 JSONL·[ai] 출력·/health ai·/logs 토큰), 최근 이력 다양화, 평일 오전 미리 준비 — 수정 1/2(R-1) PM 확인, reviewer Must 없음·supervisor 적대검증 PASS·DoD 7/7, npm test 236 pass, 실제 CLI 로컬 기동 확인. README 배지 tests 236. 서버 재배포는 사용자
 - 2026-12-02 15:10 [pm] Compose 예제에 호스트 로그 폴더 연결(./data/logs) 추가, SETUP 안내 갱신 — 사용자 요청(저장소 폴더에서 기록 파일 바로 보기). compose config 검증, 임시 컨테이너로 볼륨 안 중첩 연결·쓰기 확인
+- 2026-12-02 15:32 [pm] 사이클 035 지시: Open-Meteo 예보 모델 지정(기본 ecmwf_ifs025, weatherModel 설정) — best_match(=jma_seamless 값)가 김포 관측보다 2~6℃ 낮은 것 실측
+- 2026-12-02 15:34 [codex] 사이클 035에서 날씨 기본 모델을 ecmwf_ifs025로 지정하고 점심 체감온도가 모두 비면 조회 실패로 처리했다. 테스트 240개 통과, 임시 설정 5종 기동 검증 완료.
+- 2026-12-02 15:35 [pm] 사이클 035 완료: Open-Meteo 모델 지정(기본 ecmwf_ifs025, weatherModel 설정, 전부 빈 응답은 weather-unavailable) — PM 직접 리뷰(변경분 전체)·실제 Open-Meteo 로컬 기동 4종(기본 체감 7~11.6 무난, best_match 3.2~5.4 추움, kma_seamless·없는 모델 503), npm test 240 pass, README 배지 tests 240. 서버 재배포는 사용자

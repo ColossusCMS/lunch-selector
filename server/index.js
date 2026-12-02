@@ -18,6 +18,8 @@ if (!Number.isInteger(config.port) || config.port < 1 || config.port > 65535
   || !Object.values(config.regions).every((point) => Number.isFinite(point?.lat) && Number.isFinite(point?.lon))
   || !Array.isArray(config.lunchHours) || !config.lunchHours.length
   || !config.lunchHours.every((hour) => Number.isInteger(hour) && hour >= 0 && hour <= 23)
+  || (config.weatherModel !== undefined && (typeof config.weatherModel !== 'string'
+    || !/^[a-z0-9_]{1,40}$/.test(config.weatherModel)))
   || !['claude', 'off'].includes(config.classifier)
   || (config.recommender !== undefined && !['claude', 'off'].includes(config.recommender))
   || !/^https?:\/\//.test(config.sheetCsvUrl ?? '')

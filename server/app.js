@@ -137,7 +137,7 @@ export function createApp({
     }
   }
 
-  const getWeather = createWeatherCache({ regions, lunchHours, fetchFn, now });
+  const getWeather = createWeatherCache({ regions, lunchHours, weatherModel: config.weatherModel, fetchFn, now });
   const getSheet = createSheetCache({
     sheetCsvUrl, fetchFn, now,
     onRefresh({ all }) {

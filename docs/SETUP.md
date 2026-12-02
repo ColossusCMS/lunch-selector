@@ -129,6 +129,7 @@ docker compose -f server/compose.example.yml up -d --build
 ```
 
 - `regions`에 지역 이름과 좌표를 추가한다. 이름은 점심 시트의 `지역` 값과 일치해야 한다. 설정을 저장한 뒤 `docker compose -f server/compose.example.yml restart lunch-recommend`로 다시 읽힌다.
+- 점심 날씨는 Open-Meteo의 `ecmwf_ifs025` 모델로 조회한다. 2026-12-02 검암에서 `best_match`의 예보 기온은 일본 기상청 모델 값과 같았고, 김포공항 관측보다 약 2~6℃ 낮아 기본 모델을 변경했다. 서버 설정의 `weatherModel`로 모델을 바꿀 수 있다. `"best_match"`를 지정하면 Open-Meteo가 모델을 고른다. 점심시간 체감온도 자료가 전부 비어 있고 사용할 캐시도 없으면 `/recommend`가 HTTP 503과 `weather-unavailable`을 반환하고, 화면에서는 AI 추천 없이 기존 룰렛을 사용할 수 있다.
 - `port`를 변경하면 Compose의 포트 매핑도 맞춘다. `allowedOrigins`에는 추천 API를 호출할 화면의 출처를 넣는다. 외부 HTTPS 주소는 별도로 준비한다.
 - `classifier` 또는 `recommender`를 `"claude"`로 쓸 때는 최초에 `docker exec -it lunch-recommend claude`를 실행해 로그인한다. Linux의 로그인 정보는 `/home/node/.claude/.credentials.json`에 저장되고 Compose 볼륨에 남는다. 로그인 전에 규칙과 시드로 운영하려면 두 설정을 모두 `"off"`로 설정하고 재시작한다.
 - 기본값인 `recommender: "claude"`는 서버가 시작할 때 모든 지역의 AI 추천을 준비한다. 이후에는 30분마다 서울 시각을 확인하고, 평일 07:00~13:59이면 모든 지역의 추천을 미리 준비한다. 방문 요청도 지역·서울 날짜·날씨 분류에 맞는 추천이 없으면 작업을 시작한다. 지난 7일 동안 이 지역에서 성공한 추천을 최근 5일치까지 프롬프트에 넣어 다양한 업종과 문구를 고르도록 한다. AI 결과가 준비되는 동안에는 날씨 규칙 결과를 반환한다. 실패하면 같은 키는 30분 뒤 재시도할 수 있고 하루 최대 3회 시도한다. `recommender: "off"`로 설정하면 항상 규칙으로 추천한다. 이 옵션과 미분류 업종에 태그를 붙이는 `classifier`는 각각 설정한다.
