@@ -4,3 +4,4 @@
 /.codex/
 /server/config.json
 .DS_Store
+/server/data/logs/

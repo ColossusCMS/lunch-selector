@@ -1,9 +1,10 @@
-import { applyGuard, buildPickPrompt, pickCandidates, validatePick, weatherKey } from './recommender.js';
+import { finishCall, invoke, startCall } from './ai-log.js';
+import { applyGuard, buildPickPrompt, pickCandidates, seoulDate, validatePick, weatherKey } from './recommender.js';
 
 const PICK_RETRY_DELAY = 30 * 60 * 1000;
 const MAX_ATTEMPTS = 3;
 
-export function createPickJobs({ recommender, now, enqueue, classify, tagStore }) {
+export function createPickJobs({ recommender, now, enqueue, classify, tagStore, aiLog, logger = console }) {
   const byRegion = new Map();
   const latest = new Map();
   const errors = new Map();
@@ -41,25 +42,43 @@ export function createPickJobs({ recommender, now, enqueue, classify, tagStore }
 
     job.running = true;
     void enqueue(async () => {
+      let call;
       try {
         prune(now());
         if (latest.get(region)?.key !== key || byRegion.get(region) !== jobs) return;
         job.attempts += 1;
-        const output = await classify(buildPickPrompt({ region, date, weather, categories }));
+        const history = aiLog?.history(region, seoulDate(date));
+        const prompt = buildPickPrompt({ region, date, weather, categories, history });
+        call = startCall(now(), 'pick', prompt, {
+          region, key, attempt: job.attempts,
+          weather: {
+            conditions: weather.conditions, apparentMin: weather.apparentMin ?? null,
+            apparentMax: weather.apparentMax ?? null,
+            precipitationProbabilityMax: weather.precipitationProbabilityMax ?? null,
+          },
+        });
+        const output = await invoke(call, classify, now);
+        call.stage = 'parse';
         const picked = validatePick(output, categories);
+        call.stage = 'guard';
         const result = applyGuard(picked, weather.conditions, await tagStore.read());
+        call.result = result;
         prune(now());
         if (byRegion.get(region) !== jobs) return;
         job.result = result;
         errors.delete(region);
       } catch (error) {
+        const reason = String(error?.message ?? error);
+        if (call) call.error = reason;
         prune(now());
         if (byRegion.get(region) !== jobs) return;
         job.failedAt = now();
         errors.delete(region);
-        errors.set(region, String(error?.message ?? error).slice(0, 120));
+        errors.set(region, call?.stage === 'parse' && error instanceof SyntaxError
+          ? '추천 결과 JSON 형식 오류' : reason.slice(0, 120));
       } finally {
         job.running = false;
+        if (call) finishCall(call, aiLog, logger);
       }
     });
     return null;

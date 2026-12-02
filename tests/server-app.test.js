@@ -136,7 +136,10 @@ test('시트 갱신 때만 백그라운드 분류하고 실패 후 한 시간 �
   const get = () => fixture.request('/recommend?region=검암');
   const health = async () => (await fixture.request('/health')).body;
 
-  assert.deepEqual(await health(), { ok: true, untagged: 0, lastClassifyError: null, classifier: 'claude', tagsFileError: null, lastRecommendError: null, recommendations: {} });
+  assert.deepEqual(await health(), { ok: true, untagged: 0, lastClassifyError: null, classifier: 'claude', tagsFileError: null, lastRecommendError: null, recommendations: {},
+    ai: { today: { calls: 0, ok: 0, failed: 0 }, lastCallAt: null, lastOkAt: null,
+      credentialExpiresAt: null, logError: null, served: {} },
+  });
   assert.deepEqual((await get()).body.categories, ['국밥', '돈까스']);
   assert.equal((await health()).untagged, 1);
   fixture.tick(10 * MINUTE);
@@ -155,6 +158,9 @@ test('시트 갱신 때만 백그라운드 분류하고 실패 후 한 시간 �
   assert.deepEqual(await health(), {
     ok: true, untagged: 0, lastClassifyError: null, classifier: 'claude', tagsFileError: null,
     lastRecommendError: null, recommendations: { 검암: { key: '2026-11-26|rain', source: 'rule', attempts: 0, error: null } },
+    ai: { today: { calls: 2, ok: 1, failed: 1 },
+      lastCallAt: '2026-11-26T02:10:00.000Z', lastOkAt: '2026-11-26T02:10:00.000Z',
+      credentialExpiresAt: null, logError: null, served: { 검암: { ai: 0, rule: 4 } } },
   });
   assert.deepEqual((await get()).body.categories, ['국밥', '돈까스', '마라탕']);
 });

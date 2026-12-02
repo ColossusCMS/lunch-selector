@@ -21,5 +21,6 @@
     13
   ],
   "classifier": "claude",
-  "recommender": "claude"
+  "recommender": "claude",
+  "logToken": ""
 }

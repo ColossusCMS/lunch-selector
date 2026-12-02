@@ -1,4 +1,7 @@
-import { runClaude } from './classifier.js';
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { createMemoryLog, finishCall, invoke, startCall } from './ai-log.js';
+import { seoulDate } from './recommender.js';
+import { runClaudeDetailed } from './classifier.js';
 import { createPickJobs } from './pick-jobs.js';
 import { evaluateWeather } from './rules.js';
 import { createSheetCache } from './sheet.js';
@@ -7,6 +10,22 @@ import { createWeatherCache } from './weather.js';
 
 const RETRY_DELAY = 60 * 60 * 1000;
 const REGION_WARNING_LIMIT = 200;
+const seoulClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', hourCycle: 'h23',
+});
+
+const digest = (token) => createHash('sha256').update(token).digest();
+
+function queryLogs(aiLog, params) {
+  const rawLimit = params.get('limit') ?? '';
+  const limit = /^\d+$/.test(rawLimit) ? Number(rawLimit) : 0;
+  const ok = params.get('ok');
+  return aiLog.query({
+    kind: params.get('kind'), region: params.get('region'),
+    ok: ok === 'true' ? true : ok === 'false' ? false : undefined,
+    limit: limit >= 1 && limit <= 200 ? limit : 50,
+  });
+}
 
 function send(response, status, body) {
   response.writeHead(status);
@@ -18,7 +37,8 @@ const failure = (reason) => ({ ok: false, reason });
 export const createHandler = (deps) => createApp(deps).handler;
 
 export function createApp({
-  config, tagStore, now = Date.now, fetchFn = fetch, classify = runClaude, logger = console,
+  config, tagStore, now = Date.now, fetchFn = fetch, classify = runClaudeDetailed, logger = console,
+  aiLog = createMemoryLog(),
 }) {
   const { allowedOrigins, regions, lunchHours, sheetCsvUrl, classifier, recommender = 'claude' } = config;
   let cliQueue = Promise.resolve();
@@ -27,7 +47,17 @@ export function createApp({
     cliQueue = run.catch(() => {});
     return run;
   }
-  const picks = createPickJobs({ recommender, now, enqueue, classify, tagStore });
+  const picks = createPickJobs({ recommender, now, enqueue, classify, tagStore, aiLog, logger });
+  const tokenHash = config.logToken?.length >= 16 ? digest(config.logToken) : null;
+  let served = new Map();
+  let servedDate;
+  function servedToday(date) {
+    if (servedDate !== date) {
+      servedDate = date;
+      served = new Map();
+    }
+    return served;
+  }
   let knownCategories = new Set();
   let lastClassifyError = null;
   let failedAt = -Infinity;
@@ -71,20 +101,33 @@ export function createApp({
       });
       if (!eligible.length) return;
       await enqueue(async () => {
-        const output = await classify(buildPrompt(eligible));
-        let tags;
+        const call = startCall(now(), 'classify', buildPrompt(eligible));
         try {
-          tags = validateOutput(output, eligible);
-        } catch {
-          throw new Error('분류 결과 JSON 형식 오류');
+          const output = await invoke(call, classify, now);
+          call.stage = 'parse';
+          let tags;
+          try {
+            tags = validateOutput(output, eligible);
+          } catch {
+            throw new Error('분류 결과 JSON 형식 오류');
+          }
+          if (!Object.keys(tags).length) throw new Error('유효한 업종 분류 결과 없음');
+          const failedTime = now();
+          for (const category of findUntagged(eligible, tags)) {
+            categoryFailures.set(category, failedTime);
+          }
+          call.stage = 'save';
+          await tagStore.merge(tags);
+          lastClassifyError = null;
+          if (tagStore.fileError) call.error = tagStore.fileError;
+          else call.result = { tags };
+        } catch (error) {
+          call.error = String(error?.message ?? error);
+          lastClassifyError = call.error.slice(0, 120);
+          failedAt = now();
+        } finally {
+          finishCall(call, aiLog, logger);
         }
-        if (!Object.keys(tags).length) throw new Error('유효한 업종 분류 결과 없음');
-        const failedTime = now();
-        for (const category of findUntagged(eligible, tags)) {
-          categoryFailures.set(category, failedTime);
-        }
-        await tagStore.merge(tags);
-        lastClassifyError = null;
       });
     } catch (error) {
       lastClassifyError = String(error.message ?? error).slice(0, 120);
@@ -129,6 +172,13 @@ export function createApp({
     }
   }
 
+  function preWarm() {
+    const parts = seoulClock.formatToParts(now());
+    const weekday = parts.find((part) => part.type === 'weekday').value;
+    const hour = Number(parts.find((part) => part.type === 'hour').value);
+    if (weekday !== 'Sat' && weekday !== 'Sun' && hour >= 7 && hour < 14) warmUp();
+  }
+
   async function handler(request, response) {
     response.setHeader('Content-Type', 'application/json; charset=utf-8');
     response.setHeader('Cache-Control', 'no-store');
@@ -149,11 +199,21 @@ export function createApp({
 
     try {
       const url = new URL(request.url, 'http://localhost');
+      if (url.pathname === '/logs' && tokenHash) {
+        const authorization = request.headers.authorization;
+        const token = authorization === undefined ? url.searchParams.get('token')
+          : /^Bearer +(.+)$/i.exec(authorization.trim())?.[1];
+        if (!timingSafeEqual(digest(token ?? ''), tokenHash)) {
+          return send(response, 401, failure('unauthorized'));
+        }
+        return send(response, 200, { ok: true, ...queryLogs(aiLog, url.searchParams) });
+      }
       if (url.pathname === '/health') {
         const untagged = findUntagged(knownCategories, await tagStore.read()).length;
+        const date = seoulDate(now());
         return send(response, 200, {
           ok: true, untagged, lastClassifyError, classifier, tagsFileError: tagStore.fileError ?? null,
-          ...picks.health(),
+          ...picks.health(), ai: { ...aiLog.summary(date), served: Object.fromEntries(servedToday(date)) },
         });
       }
       if (url.pathname !== '/recommend') return send(response, 404, failure('not-found'));
@@ -165,6 +225,11 @@ export function createApp({
       }
 
       const result = await recommend(region);
+      if (result.ok) {
+        const counts = servedToday(seoulDate(now()));
+        if (!counts.has(region)) counts.set(region, { ai: 0, rule: 0 });
+        counts.get(region)[result.source] += 1;
+      }
       return send(response, result.ok ? 200 : 503, result);
     } catch (error) {
       logger.error(error);
@@ -172,5 +237,5 @@ export function createApp({
     }
   }
 
-  return { handler, warmUp };
+  return { handler, warmUp, preWarm };
 }
