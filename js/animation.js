@@ -1,5 +1,5 @@
-// 룰렛 연출: 감속 회전, 폭죽, 순차 페이드 인.
-import { rouletteRows } from './reveal-plan.js?v=bbf59962683f';
+// 룰렛 연출: 감속 회전, 축포, 순차 페이드 인.
+import { rouletteRows } from './reveal-plan.js?v=6b50fc8441a8';
 
 const CONFETTI_COLORS = ['#e8590c', '#2f9e44', '#fcc419', '#4c6ef5', '#be4bdb', '#f03e3e'];
 
@@ -64,27 +64,114 @@ export function cardRoulette(host, { names, plan, sound, onDissolve, signal }) {
   return done;
 }
 
-/**
- * 화면 전체 위에서 꽃가루가 쏟아진다.
- * @param {number} [count]
- */
-export function burstConfetti(count = 120) {
-  const layer = document.createElement('div');
-  layer.className = 'confetti-layer';
-  layer.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < count; i++) {
-    const piece = document.createElement('span');
-    piece.className = 'confetti';
-    piece.style.left = `${Math.random() * 100}%`;
-    piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
-    piece.style.animationDuration = `${2 + Math.random() * 1.2}s`;
-    piece.style.animationDelay = `${Math.random() * 0.5}s`;
-    piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 200}px`);
-    piece.style.setProperty('--spin', `${360 + Math.random() * 720}deg`);
-    layer.appendChild(piece);
+let stopCelebration = null;
+const randomBetween = (min, max) => min + Math.random() * (max - min);
+
+/** 카드 공개 후 양쪽 아래 모서리에서 종이 조각을 쏜다. */
+export function celebrate(plan) {
+  if (!plan || reducedMotion()) return;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  stopCelebration?.();
+  const pieces = [];
+  const timers = new Set();
+  let width, height, last;
+  let frame = null;
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  document.body.appendChild(layer);
-  setTimeout(() => layer.remove(), 3800);
+
+  function stop() {
+    for (const timer of timers) clearTimeout(timer);
+    timers.clear();
+    if (frame !== null) cancelAnimationFrame(frame);
+    pieces.length = 0;
+    window.removeEventListener('resize', resize);
+    canvas.remove();
+    stopCelebration = null;
+  }
+
+  function volley(perSide) {
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < perSide; i++) {
+        const angle = randomBetween(48, 82) * Math.PI / 180;
+        const speed = height * randomBetween(1, 2.1);
+        pieces.push({
+          x: side < 0 ? -8 : width + 8, y: height * 0.98,
+          vx: -side * Math.cos(angle) * speed * (plan.narrow ? 0.55 : 0.9),
+          vy: -Math.sin(angle) * speed,
+          w: randomBetween(6, 10), h: randomBetween(9, 15),
+          rot: randomBetween(0, 2 * Math.PI), vr: randomBetween(-9, 9),
+          wob: randomBetween(0, 2 * Math.PI), vwob: randomBetween(4, 9),
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          life: randomBetween(3.2, 4.6),
+        });
+      }
+    }
+    if (frame === null) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(now) {
+    const dt = Math.max(0, Math.min(0.033, (now - last) / 1000));
+    last = now;
+    const drag = 0.965 ** (dt * 60);
+    ctx.clearRect(0, 0, width, height);
+    for (let i = pieces.length - 1; i >= 0; i--) {
+      const p = pieces[i];
+      p.life -= dt;
+      if (p.life <= 0 || p.y > height + 30) {
+        pieces[i] = pieces[pieces.length - 1];
+        pieces.pop();
+        continue;
+      }
+      p.vx = p.vx * drag + Math.sin(p.wob) * 18 * dt;
+      p.vy = p.vy * drag + 430 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      p.wob += p.vwob * dt;
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, p.life / 0.5);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, Math.cos(p.wob));
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    frame = pieces.length ? requestAnimationFrame(tick) : null;
+    if (frame === null && timers.size === 0) stop();
+  }
+
+  canvas.className = 'celebrate-layer';
+  canvas.setAttribute('aria-hidden', 'true');
+  resize();
+  document.body.append(canvas);
+  window.addEventListener('resize', resize);
+  stopCelebration = stop;
+  for (const { at, perSide } of plan.volleys) {
+    if (at === 0) {
+      volley(perSide);
+    } else {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        volley(perSide);
+      }, at);
+      timers.add(timer);
+    }
+  }
 }
 
 /**

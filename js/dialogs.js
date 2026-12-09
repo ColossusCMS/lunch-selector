@@ -1,6 +1,6 @@
-import { buildFeedbackBody, feedbackStarLabel } from './feedback.js?v=bbf59962683f';
-import { parseNoticeMarkup } from './notice-markup.js?v=bbf59962683f';
-import { starLabel } from './rating.js?v=bbf59962683f';
+import { buildFeedbackBody, feedbackStarLabel } from './feedback.js?v=6b50fc8441a8';
+import { parseNoticeMarkup } from './notice-markup.js?v=6b50fc8441a8';
+import { starLabel } from './rating.js?v=6b50fc8441a8';
 
 const element = (tag, className, textContent = '') =>
   Object.assign(document.createElement(tag), { className, textContent });
@@ -127,8 +127,8 @@ export function showFeedback(dialog, config, context) {
   const close = closeButton(dialog);
   const title = element('h2', '', '');
   title.id = 'feedback-title';
-  title.append(element('span', '', '🤖 AI 추천 어땠어요?'),
-    element('span', '', '베타 기능이라 의견이 큰 도움이 돼요'));
+  title.append(element('span', '', '💬 사용해 보니 어땠어요?'),
+    element('span', '', '의견을 남겨 주시면 큰 도움이 돼요'));
   const later = button('나중에', 'rating-later');
   later.addEventListener('click', () => dialog.close());
   const send = button('보내기', 'rating-send');
@@ -137,8 +137,8 @@ export function showFeedback(dialog, config, context) {
   const status = element('p', 'rating-status');
   status.setAttribute('role', 'status');
   const questions = [
-    ['feature', 'AI 추천 기능은 어떤가요?'],
-    ['result', '추천 결과가 마음에 드나요?'],
+    ['feature', '전반적으로 만족하시나요?'],
+    ['result', '뽑힌 결과가 마음에 드나요?'],
   ];
   const choices = Object.fromEntries(questions.map(([key]) => [key, { stars: null }]));
   let sending = false;

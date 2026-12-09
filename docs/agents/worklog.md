@@ -108,3 +108,8 @@
 - 2026-12-02 15:32 [pm] 사이클 035 지시: Open-Meteo 예보 모델 지정(기본 ecmwf_ifs025, weatherModel 설정) — best_match(=jma_seamless 값)가 김포 관측보다 2~6℃ 낮은 것 실측
 - 2026-12-02 15:34 [codex] 사이클 035에서 날씨 기본 모델을 ecmwf_ifs025로 지정하고 점심 체감온도가 모두 비면 조회 실패로 처리했다. 테스트 240개 통과, 임시 설정 5종 기동 검증 완료.
 - 2026-12-02 15:35 [pm] 사이클 035 완료: Open-Meteo 모델 지정(기본 ecmwf_ifs025, weatherModel 설정, 전부 빈 응답은 weather-unavailable) — PM 직접 리뷰(변경분 전체)·실제 Open-Meteo 로컬 기동 4종(기본 체감 7~11.6 무난, best_match 3.2~5.4 추움, kma_seamless·없는 모델 503), npm test 240 pass, README 배지 tests 240. 서버 재배포는 사용자
+- 2026-12-09 11:43 [pm] 사이클 036 지시: 카드 공개 축하 연출을 양쪽 축포(캔버스)로 교체, 1순위 카드 에메랄드 이상만·등급별 차등, 색은 기존 6색 — 사용자가 샘플(docs/design/2026-12-09/celebration-effects-demo.html)에서 B 선택, 명세게이트 PASS·Should 5건 반영. 같은 날 PM이 AI 메뉴 추천 BETA 배지 제거(index.html·css, bump)
+- 2026-12-09 11:45 [codex] 사이클 036에서 카드 공개 축하 연출을 1순위 등급별 양쪽 축포로 교체했다. 테스트 245개 통과, 발사·정리 검증 완료.
+- 2026-12-09 11:49 [pm] 사이클 036 완료: 카드 공개 축하 연출을 양쪽 축포로 교체(에메랄드 이상만, 등급별 차등, 좁은 화면 0.6배) — 수정 회차 없음. reviewer Must·Should 없음, supervisor 적대검증 PASS(스텁 DOM으로 재생·재호출·null·늦은 발사·탭 숨김·50회 연속 호출 실행 확인)·DoD 14/14, npm test 245 pass. Nit 2건(빈 volleys 계획 시 캔버스 잔류 — 도달 불가, swap-remove로 그리는 순서 변동)은 고치지 않음. README 배지 tests 245. 화면 확인·버전(v2.7 예정)·배포는 사용자
+- 2026-12-09 18:53 [pm] 피드백 창을 서비스 전체 대상 문구로 변경(구조·폼·동작은 그대로): 버튼 '💬 의견 보내기', 제목 '💬 사용해 보니 어땠어요?', 안내 '의견을 남겨 주시면 큰 도움이 돼요', 질문 '전반적으로 만족하시나요?'·'뽑힌 결과가 마음에 드나요?' — 사용자 합의 문구, PM 직접 수정(index.html·js/dialogs.js·README·SETUP), bump 200c8a60e218, npm test 245 pass. README 스크린샷(feedback.png 등)은 옛 화면 그대로
+- 2026-12-09 18:57 [pm] v2.7 준비: APP_VERSION v2.7, README 버전 배지·기능 소개(축포 한 문장)·스크린샷 표(의견 보내기), docs/images/feedback.png 재촬영(로컬 5173, 390×844, 쓰기 요청·formResponse 차단 상태에서 전송 0건), bump 6b50fc8441a8, npm test 245 pass. 커밋·푸시는 사용자 지시 대기

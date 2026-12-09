@@ -3,28 +3,29 @@
 import {
   APP_VERSION, ABOUT_URL, modes, initialMode, dataUrl, editUrl, KAKAO_MAP_KEY, RATING, ratingEnabled,
   RECOMMEND_URL, RECOMMEND_MODE, PUBLISH_URL, NOTICE, FEEDBACK, feedbackEnabled,
-} from './config.js?v=bbf59962683f';
-import { loadStores, fetchCsvRows, createRequestCounter } from './data.js?v=bbf59962683f';
-import { listRegions, listGroups, listCategories, filterCandidates, closedToday, pickTop } from './select.js?v=bbf59962683f';
-import { burstConfetti, reducedMotion } from './animation.js?v=bbf59962683f';
-import { playFirstPick, showFirstPick } from './reveal.js?v=bbf59962683f';
-import { canReplay } from './reveal-plan.js?v=bbf59962683f';
-import { createSound } from './sound.js?v=bbf59962683f';
-import { createMap, kakaoLink } from './map.js?v=bbf59962683f';
-import { THEME_KEY, THEMES, parseTheme, applyTheme } from './theme.js?v=bbf59962683f';
+} from './config.js?v=6b50fc8441a8';
+import { loadStores, fetchCsvRows, createRequestCounter } from './data.js?v=6b50fc8441a8';
+import { listRegions, listGroups, listCategories, filterCandidates, closedToday, pickTop } from './select.js?v=6b50fc8441a8';
+import { celebrationPlan } from './celebrate-plan.js?v=6b50fc8441a8';
+import { celebrate, reducedMotion } from './animation.js?v=6b50fc8441a8';
+import { playFirstPick, showFirstPick } from './reveal.js?v=6b50fc8441a8';
+import { canReplay } from './reveal-plan.js?v=6b50fc8441a8';
+import { createSound } from './sound.js?v=6b50fc8441a8';
+import { createMap, kakaoLink } from './map.js?v=6b50fc8441a8';
+import { THEME_KEY, THEMES, parseTheme, applyTheme } from './theme.js?v=6b50fc8441a8';
 import { PICK_KEY, ratingKey, aggregateRatings, cardTier, formatStatLine, parsePick, pickStatus,
   buildRatingBody, applySendResults, dropIfSame, ratingModeLabel,
-  shouldCheckRatings, shouldRefreshRatings } from './rating.js?v=bbf59962683f';
+  shouldCheckRatings, shouldRefreshRatings } from './rating.js?v=6b50fc8441a8';
 
-import { EXCLUDE_KEY, EXCLUDE_DAYS, readExcluded, withoutExcluded } from './exclude.js?v=bbf59962683f';
+import { EXCLUDE_KEY, EXCLUDE_DAYS, readExcluded, withoutExcluded } from './exclude.js?v=6b50fc8441a8';
 
 import {
   buildRecommendUrl, fetchRecommendation, formatRecommendationAnnouncement, formatUpdatedAt, pickVisibleCategories,
-} from './recommend.js?v=bbf59962683f';
+} from './recommend.js?v=6b50fc8441a8';
 
-import { activeNotices, hideNotice, parseNotices, readHidden, todayInSeoul } from './notice.js?v=bbf59962683f';
-import { feedbackContext, shouldAutoPrompt } from './feedback.js?v=bbf59962683f';
-import { createStarControl, showFeedback, showNotice } from './dialogs.js?v=bbf59962683f';
+import { activeNotices, hideNotice, parseNotices, readHidden, todayInSeoul } from './notice.js?v=6b50fc8441a8';
+import { feedbackContext, shouldAutoPrompt } from './feedback.js?v=6b50fc8441a8';
+import { createStarControl, showFeedback, showNotice } from './dialogs.js?v=6b50fc8441a8';
 
 const NOTICE_KEY = 'lunch-selector:notice-hidden';
 const FEEDBACK_KEY = 'lunch-selector:feedback-prompted';
@@ -80,9 +81,9 @@ const els = {
 };
 
 const state = {
-  /** @type {import('./config.js?v=bbf59962683f').Mode} */
+  /** @type {import('./config.js?v=6b50fc8441a8').Mode} */
   mode: null,
-  /** @type {import('./stores.js?v=bbf59962683f').Store[]} */
+  /** @type {import('./stores.js?v=6b50fc8441a8').Store[]} */
   stores: [],
   /** @type {string | null} null이면 지역 미선택, ''는 하위 호환 지역 */
   region: null,
@@ -739,7 +740,7 @@ async function present(picks, candidates, sound) {
     const label = id === 'none' ? '' : `(${cardTier(state.ratings?.get(ratingKey(state.mode.id, s.region, s.name))).label.replace(/^\S+\s/, '')})`;
     return `${i + 1}순위 ${s.name}${label}`;
   }).join(', ');
-  if (!calm) burstConfetti();
+  if (!calm) celebrate(celebrationPlan(els.rank1.dataset.tier, window.innerWidth));
   if (!calm) await wait(320);
   if (round !== state.round) return;
   if (located) showOnMap(picks, located, round);

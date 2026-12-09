@@ -174,8 +174,6 @@ h1 {
 .recommend-guide button { width: 100%; padding: 8px; border: none; border-radius: 8px; background: var(--accent);
   color: #fff; font-weight: 700; cursor: pointer; }
 .recommend-toggle:disabled { cursor: default; opacity: .6; }
-.beta-badge { margin-left: -2px; padding: 1px 5px; border: 1px solid var(--accent); border-radius: 4px;
-  color: var(--accent); font-size: .62rem; font-weight: 700; letter-spacing: .04em; line-height: 1.3; }
 
 .spin-row { display: flex; align-items: center; gap: 12px; }
 .include-excluded { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; white-space: nowrap; font-size: .85rem; cursor: pointer; }
@@ -430,27 +428,13 @@ h1 {
 }
 
 
-.confetti-layer {
+.celebrate-layer {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 10;
-}
-.confetti {
-  position: absolute;
-  top: -16px;
-  width: 8px;
-  height: 14px;
-  border-radius: 2px;
-  animation: fall 2.5s cubic-bezier(0.3, 0.6, 0.6, 1) forwards;
-}
-@keyframes fall {
-  80% { opacity: 1; }
-  to {
-    transform: translate(var(--drift, 0), calc(100vh + 32px)) rotate(var(--spin, 540deg));
-    opacity: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

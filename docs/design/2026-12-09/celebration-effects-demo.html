@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드 공개 축하 연출 샘플</title>
+<style>
+  :root {
+    --bg: #fdf8f2; --surface: #ffffff; --text: #2b2420; --muted: #8a7f77;
+    --border: #e6ddd3; --accent: #e8590c; --accent-soft: #fff0e6;
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    --bg: #1c1917; --surface: #292524; --text: #f5f0eb; --muted: #a8a29e;
+    --border: #44403c; --accent: #ff8a3d; --accent-soft: #3a2a1f;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    padding: 20px 16px 330px;
+  }
+  header { max-width: 520px; margin: 0 auto 18px; text-align: center; }
+  header h1 { margin: 0 0 4px; font-size: 1.15rem; }
+  header p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+
+  /* 실제 화면의 1순위 카드를 흉내 낸 자리 표시 */
+  .stage { max-width: 520px; margin: 0 auto; }
+  .card { position: relative; height: 220px; padding: 3px; border-radius: 16px; background: var(--border);
+    box-shadow: 0 0 22px 5px #ffc42880; }
+  .card.pop { animation: pop .42s ease; }
+  @keyframes pop { 0% { transform: scale(.94); } 55% { transform: scale(1.03); } 100% { transform: none; } }
+  .card-inner { height: 100%; border-radius: 13px; background: var(--surface); display: grid;
+    place-content: center; gap: 8px; text-align: center; }
+  .card-tier { justify-self: center; padding: 3px 10px; border-radius: 999px; color: #fff;
+    font-size: .78rem; font-weight: 700; background: #746c66; }
+  .card-name { font-size: 1.5rem; font-weight: 800; }
+  .card-sub { color: var(--muted); font-size: .85rem; }
+  .card[data-tier='stone'] { background: linear-gradient(135deg,#bdb6ae,#8f8780); }
+  .card[data-tier='emerald'] { background: linear-gradient(135deg,#7ef0b5,#0f9d58 45%,#0b6b3c); }
+  .card[data-tier='emerald'] .card-tier { background: #087a42; }
+  .card[data-tier='ruby'] { background: linear-gradient(135deg,#ff8aa0,#d6123c 45%,#7a0820); }
+  .card[data-tier='ruby'] .card-tier { background: #c00b35; }
+  .card[data-tier='diamond'] { background: conic-gradient(#9be7ff,#e7b6ff,#fff3a6,#a6ffd8,#9be7ff); }
+  .card[data-tier='diamond'] .card-tier { background: linear-gradient(90deg,#247a9e,#7950a3); }
+  .ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .ranks div { height: 84px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+    display: grid; place-items: center; color: var(--muted); font-size: .85rem; }
+  .status { margin: 14px auto 0; max-width: 520px; text-align: center; font-size: .82rem; color: var(--muted); min-height: 1.3em; }
+
+  /* 조작판 */
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface);
+    border-top: 1px solid var(--border); padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(0,0,0,.12); }
+  .panel-inner { max-width: 720px; margin: 0 auto; display: grid; gap: 7px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .row > b { flex: 0 0 62px; font-size: .74rem; color: var(--muted); font-weight: 700; }
+  button { font: inherit; font-size: .8rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); cursor: pointer; }
+  button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  button.fire { font-weight: 700; }
+  label.check { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; cursor: pointer; }
+  .hint { font-size: .72rem; color: var(--muted); }
+
+  /* 연출 레이어 */
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  .scrim { position: fixed; inset: 0; z-index: 9; background: #0b0908; opacity: 0; pointer-events: none;
+    transition: opacity .35s ease; }
+  .scrim.on { opacity: .5; }
+
+  /* 비교용: 지금 운영 중인 꽃가루(css/style.css와 같은 값) */
+  .confetti-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+  .confetti { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px;
+    animation: fall 2.5s cubic-bezier(0.3, 0.6, 0.6, 1) forwards; }
+  @keyframes fall {
+    80% { opacity: 1; }
+    to { transform: translate(var(--drift, 0), calc(100vh + 32px)) rotate(var(--spin, 540deg)); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>카드 공개 축하 연출 샘플</h1>
+  <p>아래 조작판에서 연출을 고르고 등급 버튼을 누르면 그 등급의 카드가 공개된 순간을 재생해요.<br>
+     실제 화면에서는 1순위 카드가 뒤집힌 직후에 나오는 효과예요.</p>
+</header>
+
+<main class="stage">
+  <div class="card" id="card" data-tier="diamond">
+    <div class="card-inner">
+      <span class="card-tier" id="card-tier">💎 다이아</span>
+      <span class="card-name">가게 이름</span>
+      <span class="card-sub">한식 · ★4.6</span>
+    </div>
+  </div>
+  <div class="ranks"><div>2순위 카드</div><div>3순위 카드</div></div>
+  <p class="status" id="status" aria-live="polite"></p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section class="panel" aria-label="연출 조작판">
+  <div class="panel-inner">
+    <div class="row" id="effects"><b>연출</b>
+      <button data-effect="firework" aria-pressed="true">A. 폭죽</button>
+      <button data-effect="cannon" aria-pressed="false">B. 양쪽 축포</button>
+      <button data-effect="cardburst" aria-pressed="false">C. 카드 불꽃</button>
+      <button data-effect="current" aria-pressed="false">현재 꽃가루(비교)</button>
+    </div>
+    <div class="row" id="tiers"><b>등급 재생</b>
+      <button class="fire" data-tier="unknown">❔ 미확인</button>
+      <button class="fire" data-tier="stone">🪨 원석</button>
+      <button class="fire" data-tier="emerald">💚 에메랄드</button>
+      <button class="fire" data-tier="ruby">❤️ 루비</button>
+      <button class="fire" data-tier="diamond">💎 다이아</button>
+    </div>
+    <div class="row" id="policies"><b>등급 기준</b>
+      <button data-policy="top" aria-pressed="true">상위만(에메랄드↑) + 차등</button>
+      <button data-policy="all" aria-pressed="false">전 등급 차등</button>
+      <button data-policy="same" aria-pressed="false">전 등급 동일</button>
+    </div>
+    <div class="row" id="levels"><b>세기 직접</b>
+      <button data-level="1">약</button>
+      <button data-level="2">중</button>
+      <button data-level="3">강</button>
+      <button data-level="4">피날레</button>
+      <span class="hint">지금 카드 등급의 색으로 그 세기를 바로 재생</span>
+    </div>
+    <div class="row"><b>보기</b>
+      <button id="theme">화면: 밝게</button>
+      <button id="palette" aria-pressed="true">색: 등급색</button>
+      <label class="check"><input type="checkbox" id="dim"> 터질 때 배경 어둡게</label>
+    </div>
+  </div>
+</section>
+
+<script>
+'use strict';
+// ───────── 설정 ─────────
+const TIERS = {
+  unknown: { label: '❔ 미확인', dark: ['#a8a29e', '#d6d3d1', '#78716c'], light: ['#8a7f77', '#b5aaa1', '#6b625b'] },
+  stone:   { label: '🪨 원석', dark: ['#c6baa5', '#e7dcc8', '#9c9284'], light: ['#8f8780', '#b0a79d', '#6e665f'] },
+  emerald: { label: '💚 에메랄드', dark: ['#75ecc0', '#b8ffe0', '#2fd08f', '#fff1bb'], light: ['#0f9d58', '#2fc27e', '#0b6b3c', '#e0a800'] },
+  ruby:    { label: '❤️ 루비', dark: ['#ff6e95', '#ffb3c6', '#ff3d6e', '#fff1bb'], light: ['#d6123c', '#ff5c7f', '#a00d2e', '#e0a800'] },
+  diamond: { label: '💎 다이아', dark: ['#bcdeff', '#ded0ff', '#fff1bb', '#d6fff0', '#ffffff'], light: ['#2f9fd6', '#9b6fd6', '#e0a800', '#22b98a', '#5b8def'] },
+};
+const RAINBOW = ['#e8590c', '#2f9e44', '#fcc419', '#4c6ef5', '#be4bdb', '#f03e3e'];
+// 세기: 0 없음 · 1 약 · 2 중 · 3 강 · 4 피날레
+const POLICIES = {
+  top:  { unknown: 0, stone: 0, emerald: 2, ruby: 3, diamond: 4 },
+  all:  { unknown: 1, stone: 1, emerald: 2, ruby: 3, diamond: 4 },
+  same: { unknown: 2, stone: 2, emerald: 2, ruby: 2, diamond: 2 },
+};
+const LEVEL_NAME = ['없음', '약', '중', '강', '피날레'];
+const EFFECT_NAME = { firework: '폭죽', cannon: '양쪽 축포', cardburst: '카드 불꽃', current: '현재 꽃가루' };
+
+const state = { effect: 'firework', tier: 'diamond', policy: 'top', rainbow: false };
+const $ = (id) => document.getElementById(id);
+const card = $('card'), scrim = $('scrim'), canvas = $('fx'), ctx = canvas.getContext('2d');
+const rand = (min, max) => min + Math.random() * (max - min);
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+
+function palette() {
+  if (state.rainbow) return RAINBOW;
+  return TIERS[state.tier][isDark() ? 'dark' : 'light'];
+}
+
+// ───────── 입자 엔진 (canvas 한 장) ─────────
+let W = 1, H = 1, raf = 0, last = 0, pending = 0;
+const parts = [];
+const timers = new Set();
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function later(fn, ms) {
+  pending++;
+  const id = setTimeout(() => { timers.delete(id); pending--; fn(); ensureFrame(); }, ms);
+  timers.add(id);
+}
+function clearAll() {
+  for (const id of timers) clearTimeout(id);
+  timers.clear(); pending = 0; parts.length = 0;
+  ctx.clearRect(0, 0, W, H);
+  document.querySelectorAll('.confetti-layer').forEach((el) => el.remove());
+  scrim.classList.remove('on');
+}
+function ensureFrame() {
+  if (raf) return;
+  last = performance.now();
+  raf = requestAnimationFrame(tick);
+}
+function tick(now) {
+  const dt = Math.min(0.033, (now - last) / 1000); last = now;
+  ctx.clearRect(0, 0, W, H);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    if (!UPDATE[p.kind](p, dt)) { parts.splice(i, 1); continue; }
+    DRAW[p.kind](p);
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (parts.length || pending) { raf = requestAnimationFrame(tick); return; }
+  raf = 0; scrim.classList.remove('on');
+}
+// 어두운 바탕에서는 빛이 겹칠수록 밝아지게, 밝은 바탕에서는 색이 그대로 보이게 그린다.
+const glow = () => (isDark() || scrim.classList.contains('on') ? 'lighter' : 'source-over');
+
+const UPDATE = {
+  spark(p, dt) {
+    p.life -= dt; if (p.life <= 0) return false;
+    const k = Math.pow(p.drag, dt * 60);
+    p.vx *= k; p.vy = p.vy * k + p.grav * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    return true;
+  },
+  rocket(p, dt) {
+    p.t += dt;
+    const k = p.t / p.dur;
+    if (k >= 1) { p.boom(p.tx, p.ty); return false; }
+    const e = 1 - (1 - k) * (1 - k);
+    p.px = p.x; p.py = p.y;
+    p.x = p.sx + (p.tx - p.sx) * e + Math.sin(p.t * 22) * 1.4;
+    p.y = p.sy + (p.ty - p.sy) * e;
+    if (Math.random() < 0.7) {
+      parts.push({ kind: 'spark', x: p.x, y: p.y, vx: rand(-14, 14), vy: rand(20, 70), life: rand(.2, .45), max: .45,
+        size: rand(1, 1.8), color: p.color, drag: .94, grav: 60, twinkle: false });
+    }
+    return true;
+  },
+  flash(p, dt) { p.life -= dt; return p.life > 0; },
+  ring(p, dt) { p.life -= dt; return p.life > 0; },
+  paper(p, dt) {
+    p.life -= dt; if (p.life <= 0 || p.y > H + 30) return false;
+    const k = Math.pow(p.drag, dt * 60);
+    p.vx = p.vx * k + Math.sin(p.wob) * 18 * dt;
+    p.vy = p.vy * k + p.grav * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.rot += p.vr * dt; p.wob += p.vwob * dt;
+    return true;
+  },
+};
+const DRAW = {
+  spark(p) {
+    let a = Math.min(1, (p.life / p.max) * 1.7);
+    if (p.twinkle && p.life < p.max * .45 && Math.random() < .5) a *= .2;
+    ctx.globalAlpha = a; ctx.globalCompositeOperation = glow();
+    ctx.strokeStyle = p.color; ctx.lineWidth = p.size; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(p.x - p.vx * .04, p.y - p.vy * .04); ctx.lineTo(p.x, p.y); ctx.stroke();
+  },
+  rocket(p) {
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = glow();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(p.px ?? p.x, (p.py ?? p.y) + 10); ctx.lineTo(p.x, p.y); ctx.stroke();
+  },
+  flash(p) {
+    const k = p.life / p.max;
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+    g.addColorStop(0, p.color); g.addColorStop(1, 'transparent');
+    ctx.globalAlpha = k * (isDark() ? .55 : .35); ctx.globalCompositeOperation = glow();
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  },
+  ring(p) {
+    const k = 1 - p.life / p.max, e = 1 - Math.pow(1 - k, 3);
+    ctx.globalAlpha = (1 - k) * .8; ctx.globalCompositeOperation = glow();
+    ctx.strokeStyle = p.color; ctx.lineWidth = p.width * (1 - k * .7);
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r0 + (p.r1 - p.r0) * e, 0, Math.PI * 2); ctx.stroke();
+  },
+  paper(p) {
+    ctx.globalAlpha = Math.min(1, p.life / .5); ctx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.wob));
+    ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  },
+};
+
+// ───────── A. 폭죽: 아래에서 쏘아 올려 공중에서 터진다 ─────────
+function shell(x, y, colors, count, power, ringed) {
+  const main = pick(colors), second = pick(colors);
+  parts.push({ kind: 'flash', x, y, life: .35, max: .35, r: power * .45, color: main });
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = power * (.2 + .8 * Math.sqrt(Math.random()));
+    parts.push({ kind: 'spark', x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      life: rand(.9, 1.8), max: 1.8, size: rand(1.6, 2.8), color: i % 5 === 0 ? second : main,
+      drag: .955, grav: 75, twinkle: Math.random() < .35 });
+  }
+  if (ringed) {
+    const n = Math.round(count * .45);
+    for (let i = 0; i < n; i++) {
+      const angle = (i / n) * Math.PI * 2;
+      parts.push({ kind: 'spark', x, y, vx: Math.cos(angle) * power * 1.12, vy: Math.sin(angle) * power * 1.12,
+        life: rand(1.1, 1.5), max: 1.5, size: 2.2, color: second, drag: .955, grav: 55, twinkle: true });
+    }
+  }
+}
+function launch(colors, count, power, ringed, spread) {
+  const tx = W * (.5 + rand(-spread, spread)), ty = H * rand(.16, .42);
+  const sx = tx + rand(-.12, .12) * W, sy = H + 12;
+  parts.push({ kind: 'rocket', x: sx, y: sy, sx, sy, tx, ty, t: 0, dur: rand(.55, .8), color: pick(colors),
+    boom: (x, y) => shell(x, y, colors, count, power, ringed) });
+}
+function firework(level, colors) {
+  const base = Math.max(300, Math.min(620, Math.min(W, H) * .75));
+  const plan = { 1: [1, 38, .8, .08], 2: [2, 58, .9, .22], 3: [4, 76, 1, .32], 4: [7, 96, 1.12, .36] }[level];
+  const [rockets, count, scale, spread] = plan;
+  for (let i = 0; i < rockets; i++) {
+    later(() => launch(colors, count, base * scale, level >= 3 && i % 2 === 1, spread), i * 240 + rand(0, 110));
+  }
+  if (level === 4) {
+    // 마무리: 세 발이 한꺼번에 터진다
+    later(() => { for (let i = 0; i < 3; i++) launch(colors, 110, base * 1.25, true, .36); }, rockets * 240 + 350);
+  }
+}
+
+// ───────── B. 양쪽 축포: 아래 두 모서리에서 종이 조각을 쏘아 올린다 ─────────
+function volley(count, colors) {
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < count; i++) {
+      const angle = rand(48, 82) * Math.PI / 180;
+      const speed = H * rand(1.0, 2.1);
+      parts.push({ kind: 'paper', x: side < 0 ? -8 : W + 8, y: H * .98,
+        vx: -side * Math.cos(angle) * speed * (W < 600 ? .55 : .9), vy: -Math.sin(angle) * speed,
+        w: rand(6, 10), h: rand(9, 15), rot: rand(0, Math.PI * 2), vr: rand(-9, 9),
+        wob: rand(0, Math.PI * 2), vwob: rand(4, 9), color: pick(colors),
+        drag: .965, grav: 430, life: rand(3.2, 4.6) });
+    }
+  }
+}
+function cannon(level, colors) {
+  const count = { 1: 26, 2: 50, 3: 85, 4: 120 }[level];
+  volley(count, colors);
+  if (level >= 3) later(() => volley(Math.round(count * .5), colors), 420);
+  if (level === 4) later(() => volley(Math.round(count * .7), colors), 900);
+}
+
+// ───────── C. 카드 불꽃: 카드 테두리에서 사방으로 튄다 ─────────
+function cardburst(level, colors) {
+  const r = card.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const count = { 1: 28, 2: 55, 3: 95, 4: 150 }[level];
+  const power = { 1: 170, 2: 240, 3: 320, 4: 400 }[level];
+  parts.push({ kind: 'flash', x: cx, y: cy, life: .4, max: .4, r: Math.max(r.width, r.height) * .8, color: colors[0] });
+  for (let i = 0; i < count; i++) {
+    // 테두리 위의 한 점에서 바깥쪽으로
+    const t = Math.random() * 2 * (r.width + r.height);
+    let x, y, nx, ny;
+    if (t < r.width) { x = r.left + t; y = r.top; nx = 0; ny = -1; }
+    else if (t < r.width + r.height) { x = r.right; y = r.top + (t - r.width); nx = 1; ny = 0; }
+    else if (t < 2 * r.width + r.height) { x = r.left + (t - r.width - r.height); y = r.bottom; nx = 0; ny = 1; }
+    else { x = r.left; y = r.top + (t - 2 * r.width - r.height); nx = -1; ny = 0; }
+    const speed = power * rand(.35, 1);
+    parts.push({ kind: 'spark', x, y, vx: nx * speed + rand(-.5, .5) * speed, vy: ny * speed + rand(-.5, .5) * speed,
+      life: rand(.6, 1.3) * (level >= 3 ? 1.25 : 1), max: 1.6, size: rand(1.5, 2.8), color: pick(colors),
+      drag: .94, grav: 90, twinkle: Math.random() < .4 });
+  }
+  const far = Math.max(r.width, r.height) * (.75 + level * .18);
+  if (level >= 2) parts.push({ kind: 'ring', x: cx, y: cy, life: .7, max: .7, r0: r.height * .4, r1: far, color: colors[0], width: 5 });
+  if (level === 4) later(() => parts.push({ kind: 'ring', x: cx, y: cy, life: .9, max: .9, r0: r.height * .4,
+    r1: far * 1.35, color: colors[1 % colors.length], width: 4 }), 180);
+}
+
+// ───────── 비교용: 현재 운영 중인 꽃가루 (js/animation.js의 burstConfetti와 같은 값) ─────────
+function currentConfetti() {
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  for (let i = 0; i < 120; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.background = RAINBOW[i % RAINBOW.length];
+    piece.style.animationDuration = `${2 + Math.random() * 1.2}s`;
+    piece.style.animationDelay = `${Math.random() * 0.5}s`;
+    piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 200}px`);
+    piece.style.setProperty('--spin', `${360 + Math.random() * 720}deg`);
+    layer.appendChild(piece);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 3800);
+}
+
+// ───────── 재생 ─────────
+function play(level) {
+  clearAll();
+  card.dataset.tier = state.tier;
+  $('card-tier').textContent = TIERS[state.tier].label;
+  card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const name = `${EFFECT_NAME[state.effect]} · ${TIERS[state.tier].label} · 세기 ${LEVEL_NAME[level]}`;
+  if (state.effect === 'current') {
+    $('status').textContent = `${EFFECT_NAME.current} · ${TIERS[state.tier].label} · 등급과 무관하게 항상 같은 양`;
+    later(currentConfetti, 160);
+    return;
+  }
+  if (level === 0) { $('status').textContent = `${name} → 이 기준에서는 연출이 나오지 않아요`; return; }
+  $('status').textContent = name;
+  if ($('dim').checked) scrim.classList.add('on');
+  const colors = palette();
+  later(() => ({ firework, cannon, cardburst })[state.effect](level, colors), 160);
+  ensureFrame();
+}
+
+function pressed(group, attr, value) {
+  for (const b of $(group).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset[attr] === value));
+}
+$('effects').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.effect = b.dataset.effect; pressed('effects', 'effect', state.effect);
+  play(POLICIES[state.policy][state.tier]);
+});
+$('tiers').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.tier = b.dataset.tier;
+  play(POLICIES[state.policy][state.tier]);
+});
+$('policies').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.policy = b.dataset.policy; pressed('policies', 'policy', state.policy);
+  play(POLICIES[state.policy][state.tier]);
+});
+$('levels').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  play(Number(b.dataset.level));
+});
+$('theme').addEventListener('click', () => {
+  const dark = !isDark();
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('theme').textContent = dark ? '화면: 어둡게' : '화면: 밝게';
+});
+$('palette').addEventListener('click', () => {
+  state.rainbow = !state.rainbow;
+  $('palette').textContent = state.rainbow ? '색: 알록달록' : '색: 등급색';
+});
+
+document.documentElement.dataset.theme =
+  window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+$('theme').textContent = isDark() ? '화면: 어둡게' : '화면: 밝게';
+window.addEventListener('resize', resize);
+resize();
+</script>
+</body>
+</html>
