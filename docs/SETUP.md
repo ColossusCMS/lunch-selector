@@ -128,19 +128,82 @@ cp server/config.example.json server/config.json
 docker compose -f server/compose.example.yml up -d --build
 ```
 
-- `regions`에 지역 이름과 좌표를 추가한다. 이름은 점심 시트의 `지역` 값과 일치해야 한다. 설정을 저장한 뒤 `docker compose -f server/compose.example.yml restart lunch-recommend`로 다시 읽힌다.
-- 점심 날씨는 Open-Meteo의 `ecmwf_ifs025` 모델로 조회한다. 2026-12-02 검암에서 `best_match`의 예보 기온은 일본 기상청 모델 값과 같았고, 김포공항 관측보다 약 2~6℃ 낮아 기본 모델을 변경했다. 서버 설정의 `weatherModel`로 모델을 바꿀 수 있다. `"best_match"`를 지정하면 Open-Meteo가 모델을 고른다. 점심시간 체감온도 자료가 전부 비어 있고 사용할 캐시도 없으면 `/recommend`가 HTTP 503과 `weather-unavailable`을 반환하고, 화면에서는 AI 추천 없이 기존 룰렛을 사용할 수 있다.
-- `port`를 변경하면 Compose의 포트 매핑도 맞춘다. `allowedOrigins`에는 추천 API를 호출할 화면의 출처를 넣는다. 외부 HTTPS 주소는 별도로 준비한다.
-- `classifier` 또는 `recommender`를 `"claude"`로 쓸 때는 최초에 `docker exec -it lunch-recommend claude`를 실행해 로그인한다. Linux의 로그인 정보는 `/home/node/.claude/.credentials.json`에 저장되고 Compose 볼륨에 남는다. 로그인 전에 규칙과 시드로 운영하려면 두 설정을 모두 `"off"`로 설정하고 재시작한다.
-- 기본값인 `recommender: "claude"`는 서버가 시작할 때 모든 지역의 AI 추천을 준비한다. 이후에는 30분마다 서울 시각을 확인하고, 평일 07:00~13:59이면 모든 지역의 추천을 미리 준비한다. 방문 요청도 지역·서울 날짜·날씨 분류에 맞는 추천이 없으면 작업을 시작한다. 지난 7일 동안 이 지역에서 성공한 추천을 최근 5일치까지 프롬프트에 넣어 다양한 업종과 문구를 고르도록 한다. AI 결과가 준비되는 동안에는 날씨 규칙 결과를 반환한다. 실패하면 같은 키는 30분 뒤 재시도할 수 있고 하루 최대 3회 시도한다. `recommender: "off"`로 설정하면 항상 규칙으로 추천한다. 이 옵션과 미분류 업종에 태그를 붙이는 `classifier`는 각각 설정한다.
-- 운영 태그는 컨테이너의 `/app/server/data/category-tags.json`에 있다. 원하는 업종의 배열을 편집하면 다음 요청부터 반영된다. 배열이 비어 있어도 분류 완료로 처리하며 AI는 이미 있는 업종을 덮어쓰지 않는다. `tagsFile`을 지정하면 설정 파일 기준 상대 경로나 절대 경로를 쓸 수 있다. 컨테이너에서는 해당 폴더에 지속 볼륨과 쓰기 권한을 마련한다.
-- `curl http://localhost:8787/health`로 `classifier`, 최근 시트에서 읽은 미분류 업종 수(`untagged`), 마지막 분류 오류(`lastClassifyError`)를 확인한다. 첫 시트 조회 전에는 `untagged`가 0이다. 서버 실행 중 태그 파일을 읽을 수 없으면 마지막 정상 태그로 추천하고 AI 저장을 건너뛴다. 파일을 고친 뒤 `/health`의 `tagsFileError`가 `null`인지 확인한다. 기동 시점에 파일이 손상되어 있으면 서버가 시작되지 않는다.
-- `/health`의 `recommendations`는 오늘 조회한 지역별 `key`(서울 날짜와 날씨 분류), `source`(`ai` 또는 `rule`), 현재 키의 CLI 호출 횟수(`attempts`), 마지막 오류(`error`)를 보여준다. 그 지역의 AI 추천이 성공하면 오류가 지워진다. 최상위 `lastRecommendError`는 남은 지역별 오류 중 가장 최근 값이며, 오류가 없으면 `null`이다. 서울 날짜가 바뀌면 이전 날짜의 지역 상태와 오류를 지운다.
-- AI 호출은 서울 날짜 기준 월별로 `server/data/logs/ai-YYYY-MM.jsonl`에 한 줄씩 저장한다. Docker에서는 Compose가 호스트의 `server/data/logs/` 폴더를 컨테이너의 `/app/server/data/logs`에 연결하므로, 호스트의 저장소 폴더에서 파일을 바로 열어 볼 수 있다(이 폴더는 `.gitignore` 대상이다). **`compose up` 전에 `mkdir -p server/data/logs`로 폴더를 먼저 만든다.** 폴더가 없으면 Docker가 root 소유로 만들어서 컨테이너의 `node` 사용자(UID 1000)가 쓰지 못한다. 서버 계정의 UID가 1000이 아니면 `sudo chown 1000:1000 server/data/logs`를 실행한다. 쓰지 못해도 서버는 계속 동작하고 `/health`의 `ai.logError`에 사유가 나온다. 업종 태그 파일은 지금처럼 Docker 볼륨(`category-tags`)에 남는다. 다른 위치가 필요하면 `logDir`에 절대 경로나 설정 파일 기준 상대 경로를 넣는다. `docker logs lunch-recommend`에서 `[ai]`로 시작하는 줄을 보면 지역, 성공 여부, 걸린 시간과 결과를 확인할 수 있다.
-- 공개 `/health`의 `ai.today`는 오늘 호출 수와 성공·실패 건수다. `lastCallAt`과 `lastOkAt`은 마지막 호출과 마지막 성공의 시작 시각이다. `credentialExpiresAt`이 가까우면 `docker exec -it lunch-recommend claude`로 다시 로그인한다. `logError`가 있으면 기록 폴더와 볼륨 권한을 확인한다. 파일 기록이 실패해도 최근 기록은 메모리에 남는다. `served`는 오늘 지역별로 실제 방문자에게 보낸 AI·규칙 추천 횟수이며 서버를 재시작하면 초기화된다.
-- 최근 상세 기록을 조회하려면 서버 설정의 `logToken`에 16자 이상의 비밀 문자열을 넣고 서버를 재시작한다. 기본값인 빈 문자열은 조회를 끈다. 예를 들어 토큰을 환경 변수 `LOG_TOKEN`에 설정한 뒤 `curl -H "Authorization: Bearer ${LOG_TOKEN}" 'http://localhost:8787/logs?kind=pick&ok=false&limit=10'`으로 실패한 추천을 확인한다. 브라우저에서도 `/logs?token=본인토큰&kind=pick&region=검암`으로 볼 수 있다. 쿼리 토큰은 방문 기록에 남을 수 있으니 주소를 공유하지 않는다.
-- `/logs`는 메모리에 있는 최근 500건에서 `kind`(`pick` 또는 `classify`), `region`, `ok`(`true` 또는 `false`)로 거른다. `total`은 일치한 건수이며 `entries`는 최신순으로 기본 50건, `limit`으로 1~200건까지 조회한다. 날짜별 `result.categories`로 이전 추천과의 겹침을 확인할 수 있다.
+- 추천은 ai-selector-module이 미리 만들어 둔 값을 받아 쓴다. 서버는 `/recommend?region=` 요청을 받으면 ai-selector-module API의 `GET /v1/pick?region=<지역>&meal=lunch`를 부르고 값을 사이트의 모양으로 바꿔 건넨다. 서버는 스스로 AI를 부르거나 날씨를 받지 않는다. 날씨 분류(`cold`, `hot`, `rain`, `snow`, `mild`)는 배지로 바뀌며, 비·눈 → 더움 → 추움 순으로 하나를 표시한다.
+- `server/config.json`에 `recoApi` 항목을 넣는다. `url`은 `http://` 또는 `https://`로 시작하며 끝 슬래시는 있어도 된다. 운영값은 `http://192.168.0.200:8788`이다. **토큰은 git에 올라가지 않는 `server/config.json`에만 둔다.** 화면 코드(`js/`)나 저장소의 다른 파일에 넣지 않는다. 형식이 틀리면 서버는 `추천 서버 설정 형식 오류`로 시작하지 않는다. `recoApi`가 없으면 `/recommend`는 404이고 화면의 추천 줄이 숨는다.
+
+  ```json
+  "recoApi": {
+    "url": "http://192.168.0.200:8788",
+    "token": "여기에_조회_토큰"
+  }
+  ```
+
+- 옛 설정 키(`sheetCsvUrl`, `regions`, `weatherModel`, `lunchHours`, `classifier`, `recommender`, `logToken`, `logDir`, `tagsFile`)는 남아 있어도 무시된다. 정리할 때 지우면 된다.
+- API에 등록된 지역만 추천한다. 서버는 `GET /v1/regions`로 지역 목록을 받아 5분 동안 쓰고, 목록에 없는 지역은 `/v1/pick`을 부르지 않고 404(`unknown-region`)로 답한다. 지역을 더하는 일은 ai-selector-module의 설정과 가게 자료에서 한다. 추천 서버 설정은 고칠 필요가 없다.
+- Compose는 호스트 네트워크를 쓰므로 `port`가 곧 호스트 포트다. `allowedOrigins`에는 추천 API를 호출할 화면의 출처를 넣는다. 외부 HTTPS 주소는 별도로 준비한다.
+- API는 내부망에만 열려 있다. Compose가 호스트 네트워크를 쓰므로 컨테이너에서 `192.168.0.200:8788`로 닿는다. 서버가 뜰 때는 API에 접속하지 않고 첫 요청 때 부른다. 호출 제한 시간은 3초다.
+- 지역별로 5분 동안 받아 둔 추천을 쓴다. API가 실패하면 같은 날 받아 둔 추천을 마지막 성공 시점부터 6시간까지 계속 내보내고 5분 뒤 다시 시도한다. 한국 날짜가 바뀌면 어제 받은 추천은 쓰지 않는다.
+- API의 업종 목록이 비어 있으면(이유는 API의 `state`) `/recommend`는 503(`recommend-unavailable`)이고 화면의 추천 줄과 날씨 배지가 모두 숨는다. 이 정상 응답은 받아 둔 추천도 덮어쓴다. API에 닿지 않거나 오류이거나 응답 모양이 다르고 사용할 캐시도 없을 때도 503이다. 룰렛과 업종 선택은 그대로 쓸 수 있다.
+- `curl http://localhost:8787/health`로 `recommend.regions`의 `count`(지역 수), `loadedAt`(목록을 받은 시각), `error`(마지막 오류)와 `recommend.picks.<지역>`의 `state`(API 추천 상태), `weatherClass`(날씨 분류), `count`(업종 수), `receivedAt`(받은 시각), `error`(마지막 오류)를 확인한다. `picks`에는 오늘 조회한 지역만 나오고 날짜가 바뀌면 비워진다. `error`는 `timeout`(3초 초과), `network`(연결 실패), `http-<상태 코드>`(API 오류 응답), `shape`(응답 형식 오류), `region-mismatch`(지역 불일치), `meal-mismatch`(끼니 불일치), `date-mismatch`(한국 날짜 불일치)다. `http-401`이면 토큰을 확인한다. 자세한 내용은 `docker logs lunch-recommend`의 `[recommend]` 줄에 있고 토큰은 `***`로 가려진다. 이어서 `curl 'http://localhost:8787/recommend?region=검암'`으로 응답을 확인한다.
+- 038 배포 때 이전 버전의 Compose가 만든 Claude 로그인 볼륨과 업종 태그 볼륨을 한 번 정리한다. `docker volume ls`로 이름을 확인하고(`-f server/compose.example.yml`로 올렸다면 보통 `server_claude-config`, `server_category-tags`) 필요 없으면 `docker volume rm <이름>`으로 지운다. 호스트의 `server/data/logs/` 폴더(예전 AI 호출 기록)도 필요 없으면 지운다. 컨테이너는 `docker compose -f server/compose.example.yml up -d --build`로 다시 올린다.
 - HTTPS 연결을 준비한 뒤 `js/config.js`의 `RECOMMEND_URL`에 서버 기본 주소를 끝 슬래시 없이 넣고 `npm run bump` 후 배포한다.
+
+## 가게 목록 DB 연결
+
+추천 서버가 MariaDB의 `ai_selector_db.store`에서 `active = 1`인 가게를 구분별로 읽어 `GET /stores?mode=lunch|cafe`로 내어 준다. `식사`는 점심(`lunch`), `카페`는 카페(`cafe`)에 해당한다. 사이트는 서버를 먼저 부르고, 3초 안에 답이 없거나 요청이 실패하면 시트 CSV를 읽는다. 응답 형식이 잘못됐거나 가게가 0곳이어도 시트로 되돌아간다.
+
+### 조회 계정과 설정
+
+사용자가 MariaDB에서 다음 SQL을 직접 실행한다. `store` 테이블 하나에 대한 조회 권한만 준다.
+
+```sql
+CREATE USER 'lunch-selector-api'@'127.0.0.1' IDENTIFIED BY '여기에_비밀번호';
+GRANT SELECT ON ai_selector_db.store TO 'lunch-selector-api'@'127.0.0.1';
+```
+
+`server/config.json`에 다음 `db` 항목을 넣고 비밀번호를 조회 계정의 값으로 바꾼다.
+
+```json
+"db": {
+  "host": "127.0.0.1",
+  "port": 3306,
+  "database": "ai_selector_db",
+  "user": "lunch-selector-api",
+  "password": "여기에_비밀번호"
+}
+```
+
+`host`, `database`, `user`는 비어 있지 않은 문자열, `port`는 1~65535의 정수, `password`는 문자열이어야 한다. 형식이 틀리면 서버는 `추천 서버 설정 형식 오류`로 시작하지 않는다. `db` 항목이 없으면 `/stores`는 404를 반환하고 사이트는 시트만 읽는다. DB 연결은 첫 조회 때 이루어지므로 DB에 연결할 수 없어도 서버는 시작된다. DB 연결·조회에는 3초 제한이 있다.
+
+드라이버 `mysql2`는 `server/package.json`에 있고 Docker 이미지를 만들 때 설치된다. Docker 없이 실행하려면 저장소 루트에서 먼저 다음을 실행한다.
+
+```sh
+npm ci --prefix server
+```
+
+### 호스트 네트워크와 방화벽
+
+Compose는 `network_mode: host`를 쓰므로 컨테이너에서 호스트의 DB에 `127.0.0.1:3306`으로 연결한다. 조회 계정의 호스트 부분도 위 SQL처럼 `@'127.0.0.1'`로 둔다.
+
+외부 HTTPS 주소를 추천 서버의 `8787`로 넘겨 주는 리버스 프록시(운영 서버에서는 Caddy)의 대상 주소도 확인한다. 프록시가 같은 서버에서 호스트의 프로그램으로 돌고 `localhost:8787`로 넘기면 바꿀 것이 없다. 프록시가 컨테이너로 돌면서 `lunch-recommend:8787`처럼 컨테이너 이름을 가리켰다면, 호스트 네트워크에서는 그 이름이 풀리지 않으므로 호스트의 주소로 바꾼다.
+
+프록시가 컨테이너이거나 다른 기기에 있으면 서버 방화벽(ufw)이 `8787`로 들어오는 요청을 막을 수 있다. 그 출발지에 한해 포트를 연다. 예: `sudo ufw allow from <프록시 주소 또는 대역> to any port 8787 proto tcp`. 연결이 바로 거부되면 프록시의 대상 주소를, 응답 없이 시간 초과가 나면 방화벽을 먼저 확인한다.
+
+### 연결 확인과 목록 반영
+
+서버를 배포한 뒤 사용자가 다음 명령으로 확인한다.
+
+```sh
+curl http://localhost:8787/health
+curl 'http://localhost:8787/stores?mode=lunch'
+```
+
+- `/health`의 `stores.lunch`·`stores.cafe`에서 `count`(마지막으로 읽은 가게 수), `loadedAt`(마지막 성공 시각), `error`(마지막 읽기 오류)를 확인한다. 첫 조회 전에는 모두 `null`이다. `error`에는 `ECONNREFUSED`, `ER_ACCESS_DENIED_ERROR`, `STORE_DB_TIMEOUT` 같은 오류 코드만 나오고, 자세한 내용은 `docker logs lunch-recommend`의 `[stores]` 줄에 남는다.
+- 서버는 모드별로 5분 동안 읽어 둔 목록을 쓴다. 5분이 지난 뒤 요청이 오면 이전 목록을 바로 내보내고 뒤에서 다시 읽는다. DB 수정은 갱신이 성공한 다음 요청부터 보인다. 다시 읽기에 실패하면 읽어 둔 목록을 마지막 성공 시점부터 6시간까지 내보내고, 실패 후 5분이 지나면 다시 시도한다.
+- 서버가 멈추거나 DB가 답하지 않고 사용할 캐시도 없으면 사이트는 시트 CSV로 되돌아간다. 브라우저 콘솔에 경고가 한 줄 남는다.
+- **시트를 고친 뒤 DB에 반영해야 사이트에 보인다.** 서버가 정상일 때는 DB의 목록이, 서버가 멈춘 동안에는 시트의 목록이 보인다. 별점은 모드·지역·가게 이름으로 묶이므로 가게 이름을 시트와 다르게 적으면 그 가게의 별점이 이어지지 않는다.
+- 사이트의 서버 주소는 `js/config.js`의 `STORES_URL`에 끝 슬래시 없이 넣는다. 비우면 시트만 읽는다. 값을 바꾼 뒤 `npm run bump`를 실행한다.
+- 배포는 서버 먼저, 사이트 나중 순서로 진행한다.
 
 ## 공지 팝업
 

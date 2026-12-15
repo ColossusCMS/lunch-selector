@@ -1,0 +1,3138 @@
+{
+  "method": "ai-web-search-only",
+  "searchedAt": "2026-11-27",
+  "stores": [
+    {
+      "name": "새참",
+      "address": "인천 서해구 검바위로 26",
+      "categories": [
+        "분식",
+        "김밥",
+        "돈까스"
+      ],
+      "closedDays": [],
+      "hours": "매일 06:30-22:00 (브레이크 15:00-17:00)",
+      "menus": [
+        {
+          "name": "치즈돈까스",
+          "price": 8500
+        },
+        {
+          "name": "라면",
+          "price": 4500
+        },
+        {
+          "name": "계란라면",
+          "price": 5000
+        },
+        {
+          "name": "치즈라면",
+          "price": 5000
+        }
+      ],
+      "priceRange": "4,500~8,500원",
+      "summary": "검암역 안에서 이른 아침부터 김밥·찌개를 먹을 수 있어요.",
+      "phone": "032-565-7902",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1671150667/home",
+        "https://www.daangn.com/kr/local-profile/%EC%83%88%EC%B0%B8-yatp4rf8edw4/",
+        "https://www.diningcode.com/profile.php?rid=qiYVVG8NfRoI"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "당근 최근 활동·후기 2026-05"
+    },
+    {
+      "name": "소노야 검암점",
+      "address": "인천 서해구 검바위로 26",
+      "categories": [
+        "우동",
+        "돈까스",
+        "메밀"
+      ],
+      "closedDays": [],
+      "hours": "매일 09:00-21:00",
+      "menus": [
+        {
+          "name": "냉모밀",
+          "price": 9000
+        },
+        {
+          "name": "비빔모밀",
+          "price": 9000
+        },
+        {
+          "name": "돈까스 냉모밀",
+          "price": 12500
+        }
+      ],
+      "priceRange": "9,000~12,500원",
+      "summary": "검암역 건물에 있는 우동·모밀·돈까스 체인점이에요.",
+      "phone": "032-567-1035",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1505771230/home",
+        "https://www.diningcode.com/profile.php?rid=CHJwRewDrIsa"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "라메르샵",
+      "address": "인천 서해구 정서진로 651 서해5도수산물복합문화센터 202호",
+      "categories": [
+        "브런치",
+        "파스타"
+      ],
+      "closedDays": [],
+      "hours": "매일 09:30-21:00",
+      "menus": [
+        {
+          "name": "알리오 올리오",
+          "price": 12900
+        },
+        {
+          "name": "베이컨 알리오올리오",
+          "price": 13900
+        },
+        {
+          "name": "쉬림프 알리오올리오",
+          "price": 14900
+        },
+        {
+          "name": "바질샐러드 파스타",
+          "price": 14900
+        }
+      ],
+      "priceRange": "12,900~14,900원",
+      "summary": "역 바로 옆 수산물센터 2층의 파스타·브런치 식당이에요.",
+      "phone": "070-8800-3993",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1018527200/home",
+        "https://www.diningcode.com/profile.php?rid=e7IGr0d0hSMr"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "네이버 안내: 식사 메뉴는  19:30분에 마감됩니다."
+    },
+    {
+      "name": "아라횟집",
+      "address": "인천 서해구 정서진로 651 서해5도 수산물복합문화센터 203호",
+      "categories": [
+        "횟집",
+        "쌈밥"
+      ],
+      "closedDays": [],
+      "hours": "월·화·수·목·금·일 10:00-21:30, 토 10:00-22:00",
+      "menus": [
+        {
+          "name": "우렁쌈밥(2인이상)",
+          "price": 15000
+        }
+      ],
+      "priceRange": "15,000원",
+      "summary": "횟집이지만 우렁쌈밥(2인 이상)으로 점심 식사가 돼요.",
+      "phone": "032-565-4495",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1225970812/home",
+        "https://www.diningcode.com/profile.php?rid=JPRmiUi4RTtV"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "고등어와갈치",
+      "address": "인천 서해구 승학로495번길 14 1층 101~102호",
+      "categories": [
+        "생선구이",
+        "한식"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~일 10:30-22:00, 월 휴무",
+      "menus": [
+        {
+          "name": "간고등어구이정식",
+          "price": 15000
+        },
+        {
+          "name": "갈치구이정식",
+          "price": 18000
+        },
+        {
+          "name": "임연수구이정식",
+          "price": 15000
+        },
+        {
+          "name": "삼치구이정식",
+          "price": 16000
+        }
+      ],
+      "priceRange": "15,000~18,000원",
+      "summary": "화덕에 구운 생선구이 정식을 내는 집이에요.",
+      "phone": "0504-1400-0396",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1816271399/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EB%93%B1%EC%96%B4%EC%99%80%EA%B0%88%EC%B9%98-bft5626aicjs/",
+        "https://www.diningcode.com/profile.php?rid=hBxfmdWdVpoV"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "용화루",
+      "address": "인천 서해구 승학로 497 검암프라자",
+      "categories": [
+        "중식",
+        "짬뽕"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:00-21:00",
+      "menus": [
+        {
+          "name": "굴짬뽕(보통)",
+          "price": 12000
+        },
+        {
+          "name": "굴짬뽕(곱빼기)",
+          "price": 13000
+        },
+        {
+          "name": "닭짬뽕(보통)",
+          "price": 11000
+        },
+        {
+          "name": "닭짬뽕(곱빼기)",
+          "price": 12000
+        }
+      ],
+      "priceRange": "11,000~13,000원",
+      "summary": "굴짬뽕·닭짬뽕이 대표인 검암프라자 중국집이에요.",
+      "phone": "0504-1400-0197",
+      "sources": [
+        "https://m.place.naver.com/restaurant/38010368/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9A%A9%ED%99%94%EB%A3%A8-t3zw8om9eyyy/",
+        "https://www.diningcode.com/profile.php?rid=kBslmlK8kPpb"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "본죽&비빔밥 인천검암1지구점",
+      "address": "인천 서해구 승학로 497 검암프라자 1층 104호",
+      "categories": [
+        "죽",
+        "비빔밥"
+      ],
+      "closedDays": [
+        "토"
+      ],
+      "hours": "월~금 09:00-20:30, 일 10:00-17:00, 토 휴무",
+      "menus": [
+        {
+          "name": "본죽장조림버터비빔밥",
+          "price": 12500
+        },
+        {
+          "name": "낙지김치비빔밥",
+          "price": 12500
+        },
+        {
+          "name": "불고기낙지비빔밥 (불낙)",
+          "price": 13500
+        },
+        {
+          "name": "쇠고기야채죽",
+          "price": 12500
+        }
+      ],
+      "priceRange": "12,500~13,500원",
+      "summary": "죽과 비빔밥을 함께 파는 본죽 매장이에요.",
+      "phone": "032-562-8394",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1869471301/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A3%BD-%EB%B9%84%EB%B9%94%EB%B0%A5-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%941%EC%A7%80%EA%B5%AC%EC%A0%90-69ja63fizqc6/",
+        "https://www.diningcode.com/profile.php?rid=NEbShPhgz2Kb"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "휴무일 상충: 네이버 토 / 당근 휴무 없음. 네이버 기준으로 기재; 영업시간 상충: 당근에는 매일 09:00-21:00 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "국수나무 인천검암점",
+      "address": "인천 서해구 승학로 491 고산프라자 107호",
+      "categories": [
+        "국수",
+        "돈까스",
+        "분식"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 10:30-21:00, 일 휴무",
+      "menus": [
+        {
+          "name": "잔치(생면)국수",
+          "price": 6500
+        },
+        {
+          "name": "냉(생면)국수",
+          "price": 8000
+        },
+        {
+          "name": "메밀소바",
+          "price": 8000
+        },
+        {
+          "name": "베트남소고기쌀국수",
+          "price": 8500
+        }
+      ],
+      "priceRange": "6,500~8,500원",
+      "summary": "국수·돈까스·덮밥을 고루 파는 가성비 체인점이에요.",
+      "phone": "032-566-5767",
+      "sources": [
+        "https://m.place.naver.com/restaurant/21214900/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B5%AD%EC%88%98%EB%82%98%EB%AC%B4-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-fvvs97ur2s4o/",
+        "https://www.diningcode.com/profile.php?rid=grdpinNvRXBX"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "이화마라",
+      "address": "인천 서해구 승학로 497 검암프라자 2층 202호",
+      "categories": [
+        "마라탕",
+        "중식"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:00",
+      "menus": [
+        {
+          "name": "마라탕 100g",
+          "price": 1800
+        },
+        {
+          "name": "이화백탕 100g",
+          "price": 1800
+        },
+        {
+          "name": "마라샹궈 100g",
+          "price": 3000
+        },
+        {
+          "name": "꿔바로우(소, 중, 대)",
+          "price": 9800
+        }
+      ],
+      "priceRange": "마라탕 100g당 1,800원(담는 양에 따라 다름)",
+      "summary": "사골육수 마라탕과 꿔바로우로 평이 좋은 집이에요.",
+      "phone": "0507-1340-1832",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1141445643/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9D%B4%ED%99%94%EB%A7%88%EB%9D%BC-2rv15q4b1yh4/",
+        "https://www.diningcode.com/profile.php?rid=weeAFwfdQHIr"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "닭이봉춘천닭갈비 검암점",
+      "address": "인천 서해구 승학로 497 203호",
+      "categories": [
+        "닭갈비"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:00",
+      "menus": [
+        {
+          "name": "뼈없는 닭갈비",
+          "price": 15000
+        },
+        {
+          "name": "어린이 닭갈비",
+          "price": 14000
+        },
+        {
+          "name": "치즈 닭갈비",
+          "price": 17000
+        },
+        {
+          "name": "닭발 주물럭",
+          "price": 14000
+        }
+      ],
+      "priceRange": "14,000~17,000원",
+      "summary": "철판 닭갈비를 볶아 먹는 닭갈비 전문점이에요.",
+      "phone": "070-4406-5707",
+      "sources": [
+        "https://m.place.naver.com/restaurant/20344543/home",
+        "https://www.daangn.com/kr/local-profile/%EB%8B%AD%EC%9D%B4%EB%B4%89%EC%B6%98%EC%B2%9C%EB%8B%AD%EA%B0%88%EB%B9%84-%EA%B2%80%EC%95%94%EC%A0%90-9joitaxdbpis/",
+        "https://www.diningcode.com/profile.php?rid=6ss7m2w0OveV"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "당근 최근 활동·후기 2026-05"
+    },
+    {
+      "name": "금야",
+      "address": "인천 서해구 서곶로 543 B01호",
+      "categories": [
+        "양식",
+        "파스타",
+        "피자"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~금 11:00-22:00 (브레이크 15:00-17:00), 토·일 11:00-22:00, 월 휴무",
+      "menus": [
+        {
+          "name": "파스타/리조또",
+          "price": 12000
+        }
+      ],
+      "priceRange": "파스타·리조또 12,000원부터(당근 표기)",
+      "summary": "파스타·리조또·피자를 파는 넓은 양식당이에요.",
+      "phone": "0507-1385-9732",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1942835682/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B8%88%EC%95%BC-ad5kbtji7f1y/",
+        "https://www.diningcode.com/profile.php?rid=9sE3aKs8vyZe"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "미태리 인천검암점",
+      "address": "인천 서해구 승학로 497 1층 112호",
+      "categories": [
+        "파스타",
+        "양식"
+      ],
+      "closedDays": [
+        "목"
+      ],
+      "hours": "월·화·수·금·토·일 11:30-20:50 (브레이크 15:00-16:10), 목 휴무",
+      "menus": [
+        {
+          "name": "핫불닭 분모자 파스타",
+          "price": 11800
+        },
+        {
+          "name": "로제 맵제 파스타",
+          "price": 12800
+        },
+        {
+          "name": "이태리 정통 빠네",
+          "price": 12800
+        },
+        {
+          "name": "봉골레 파스타",
+          "price": 9800
+        }
+      ],
+      "priceRange": "9,800~12,800원",
+      "summary": "1만 원 안팎 파스타를 파는 캐주얼 파스타집이에요.",
+      "phone": "032-561-3357",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1296388341/home",
+        "https://www.daangn.com/kr/local-profile/%EB%AF%B8%ED%83%9C%EB%A6%AC-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-usdrexmnphqr/",
+        "https://www.diningcode.com/profile.php?rid=HOlG7CYFp9dq"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "함흥면옥",
+      "address": "인천 서해구 승학로495번길 4-10",
+      "categories": [
+        "냉면",
+        "갈비탕"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-21:50",
+      "menus": [
+        {
+          "name": "특대왕갈비탕",
+          "price": 15000
+        },
+        {
+          "name": "물냉면",
+          "price": 9500
+        },
+        {
+          "name": "비빔냉면",
+          "price": 10000
+        }
+      ],
+      "priceRange": "9,500~15,000원",
+      "summary": "냉면과 왕갈비탕을 함께 파는 면옥이에요.",
+      "phone": "0507-1381-5123",
+      "sources": [
+        "https://m.place.naver.com/restaurant/34986103/home",
+        "https://www.daangn.com/kr/local-profile/%ED%95%A8%ED%9D%A5%EB%A9%B4%EC%98%A5-d9hv9dvb8ncs/",
+        "https://www.diningcode.com/profile.php?rid=EMFIY8JroSeE"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "샐러드박스 검암점",
+      "address": "인천 서해구 승학로 497 검암프라자 113호",
+      "categories": [
+        "샐러드",
+        "포케"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~금 10:00-21:00, 토 10:00-20:00, 일 휴무",
+      "menus": [
+        {
+          "name": "오븐 닭다리살 샐러드",
+          "price": 11000
+        },
+        {
+          "name": "매콤 오븐 닭다리살 샐러드",
+          "price": 11000
+        },
+        {
+          "name": "양념 소불고기 샐러드",
+          "price": 11000
+        },
+        {
+          "name": "훈제오리 샐러드",
+          "price": 10000
+        }
+      ],
+      "priceRange": "10,000~11,000원",
+      "summary": "닭다리살·불고기 샐러드로 가볍게 먹기 좋아요.",
+      "phone": "0507-1458-7123",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1958857806/home",
+        "https://www.daangn.com/kr/local-profile/%EC%83%90%EB%9F%AC%EB%93%9C%EB%B0%95%EC%8A%A4-%EA%B2%80%EC%95%94%EC%A0%90-s365n2q79zb8/",
+        "https://www.diningcode.com/profile.php?rid=vBH7yKfr6TYb"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "봉구스밥버거 검암점",
+      "address": "인천 서해구 승학로 497 검암프라자 114호",
+      "categories": [
+        "밥버거",
+        "분식"
+      ],
+      "closedDays": [
+        "수"
+      ],
+      "hours": "월·화·목·금·토·일 11:00-20:50, 수 휴무",
+      "menus": [
+        {
+          "name": "봉구스밥버거",
+          "price": 3500
+        },
+        {
+          "name": "햄밥버거",
+          "price": 4500
+        },
+        {
+          "name": "치즈밥버거",
+          "price": 4100
+        },
+        {
+          "name": "햄치즈밥버거",
+          "price": 5100
+        }
+      ],
+      "priceRange": "3,500~5,100원",
+      "summary": "3~5천 원대 밥버거로 간단히 해결할 수 있어요.",
+      "phone": "032-565-5689",
+      "sources": [
+        "https://m.place.naver.com/restaurant/34565083/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B4%89%EA%B5%AC%EC%8A%A4%EB%B0%A5%EB%B2%84%EA%B1%B0-%EA%B2%80%EC%95%94%EC%A0%90-unn5shj8wpdu/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "스시웨이 인천검암점",
+      "address": "인천 서해구 승학로 503",
+      "categories": [
+        "초밥",
+        "일식"
+      ],
+      "closedDays": [
+        "월",
+        "일"
+      ],
+      "hours": "화~토 11:00-21:00, 월·일 휴무",
+      "menus": [
+        {
+          "name": "초밥A",
+          "price": 12000
+        },
+        {
+          "name": "초밥B",
+          "price": 14500
+        },
+        {
+          "name": "특초밥",
+          "price": 17000
+        },
+        {
+          "name": "소고기 직화구이 한판 초밥",
+          "price": 16000
+        }
+      ],
+      "priceRange": "12,000~17,000원",
+      "summary": "1만 원대 초밥 세트를 파는 초밥집이에요.",
+      "phone": "032-566-3774",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%8A%A4%EC%8B%9C%EC%9B%A8%EC%9D%B4-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-j2z4sjebuzr3/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "medium",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "혜화동돈까스극장 인천검암점",
+      "address": "인천 서해구 승학로 515 대림프라자 1층 119호",
+      "categories": [
+        "돈까스"
+      ],
+      "closedDays": [],
+      "hours": "월~금 11:00-20:30, 토·일 10:00-20:30",
+      "menus": [
+        {
+          "name": "양파돈까스",
+          "price": 10600
+        }
+      ],
+      "priceRange": "10,600원",
+      "summary": "양파돈까스가 대표인 돈까스 체인점이에요.",
+      "phone": "032-565-4181",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%ED%98%9C%ED%99%94%EB%8F%99%EB%8F%88%EA%B9%8C%EC%8A%A4%EA%B7%B9%EC%9E%A5-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-34xemojtdhof/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "medium",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "롯데리아 인천검암점",
+      "address": "인천 서해구 승학로 505",
+      "categories": [
+        "햄버거",
+        "패스트푸드"
+      ],
+      "closedDays": [],
+      "hours": "매일 07:00-01:00",
+      "menus": [
+        {
+          "name": "한우불고기버거",
+          "price": null
+        },
+        {
+          "name": "핫크리스피버거",
+          "price": null
+        },
+        {
+          "name": "리아 불고기 더블",
+          "price": null
+        }
+      ],
+      "priceRange": "버거 6,400~11,200원(네이버 표기 범위)",
+      "summary": "검암역 사거리의 롯데리아예요.",
+      "phone": "032-566-7009",
+      "sources": [
+        "https://m.place.naver.com/restaurant/16674404/home",
+        "https://www.daangn.com/kr/local-profile/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94-ob2xy9x1zxmc/",
+        "https://www.diningcode.com/profile.php?rid=qYoJHVP5Tirw"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "대홍샤브샤브",
+      "address": "인천 서해구 승학로 505 2층",
+      "categories": [
+        "샤브샤브",
+        "훠궈"
+      ],
+      "closedDays": [
+        "수"
+      ],
+      "hours": "월·화·목·금·토·일 11:00-23:00, 수 휴무",
+      "menus": [
+        {
+          "name": "무한리필",
+          "price": 20800
+        },
+        {
+          "name": "점심세트",
+          "price": 12800
+        }
+      ],
+      "priceRange": "12,800원",
+      "summary": "훠궈 무한리필집으로 점심세트가 있어요.",
+      "phone": "032-719-9932",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1619967071/home",
+        "https://www.daangn.com/kr/local-profile/%EB%8C%80%ED%99%8D%EC%83%A4%EB%B8%8C%EC%83%A4%EB%B8%8C-e5rniwdd5xqp/",
+        "https://www.diningcode.com/profile.php?rid=gKURpvc5SY1m"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "정담",
+      "address": "인천 서해구 승학로 507 103호, 104호",
+      "categories": [
+        "동태탕",
+        "닭볶음탕"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:00-24:00",
+      "menus": [
+        {
+          "name": "동태탕 大",
+          "price": 36000
+        },
+        {
+          "name": "동태탕 中",
+          "price": 31000
+        },
+        {
+          "name": "동태탕 小",
+          "price": 26000
+        },
+        {
+          "name": "닭볶음탕 大",
+          "price": 34000
+        }
+      ],
+      "priceRange": null,
+      "summary": "동태탕·닭볶음탕을 여럿이 나눠 먹는 한식집이에요.",
+      "phone": "0507-1353-1576",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%A0%95%EB%8B%B4-2rw96i43xmcn/"
+      ],
+      "confidence": {
+        "exists": "low",
+        "address": "medium",
+        "closedDays": "medium"
+      },
+      "note": "당근 최근 활동·후기 2025-12"
+    },
+    {
+      "name": "신의주찹쌀순대 검암점",
+      "address": "인천 서해구 승학로 507 101, 102호",
+      "categories": [
+        "순대국",
+        "국밥"
+      ],
+      "closedDays": [],
+      "hours": "매일 00:00-24:00",
+      "menus": [
+        {
+          "name": "순대국",
+          "price": 11000
+        }
+      ],
+      "priceRange": "11,000원",
+      "summary": "24시간 문 여는 순대국 체인점이에요.",
+      "phone": "032-564-7677",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1805650313/home",
+        "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%9D%98%EC%A3%BC%EC%B0%B9%EC%8C%80%EC%88%9C%EB%8C%80%EA%B2%80%EC%95%94%EC%A0%90-bt4bmqio4f8j/",
+        "https://www.diningcode.com/profile.php?rid=vNTiNKXXUuKs"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "존슨부대찌개 검암점",
+      "address": "인천 서해구 승학로 509 서교빌딩 201호",
+      "categories": [
+        "부대찌개"
+      ],
+      "closedDays": [
+        "수",
+        "토"
+      ],
+      "hours": "월·화·목·금·일 10:00-21:30 (브레이크 15:00-17:00), 수·토 휴무",
+      "menus": [],
+      "priceRange": null,
+      "summary": "부대찌개 전문 체인점이에요.",
+      "phone": "0507-1324-4949",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%A1%B4%EC%8A%A8%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C-%EA%B2%80%EC%95%94%EC%A0%90-i9a1ed881y9k/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "medium",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "청년다방 인천검암점",
+      "address": "인천 서해구 승학로 509 102호",
+      "categories": [
+        "떡볶이",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:00",
+      "menus": [
+        {
+          "name": "크림카레떡볶이",
+          "price": 19000
+        },
+        {
+          "name": "말차크림차돌떡볶이",
+          "price": 21000
+        },
+        {
+          "name": "크림차돌떡볶이",
+          "price": 19000
+        },
+        {
+          "name": "불향차돌떡볶이",
+          "price": 19000
+        }
+      ],
+      "priceRange": "2~3인 떡볶이 17,500~21,000원",
+      "summary": "차돌·크림 떡볶이를 여럿이 나눠 먹는 집이에요.",
+      "phone": "032-567-1200",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1253603396/home",
+        "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-wtzii8waihdu/",
+        "https://www.diningcode.com/profile.php?rid=wNygcobdX0s4"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "맘스터치 인천검암점",
+      "address": "인천 서해구 승학로 515 대림프라자",
+      "categories": [
+        "햄버거",
+        "치킨"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:00",
+      "menus": [
+        {
+          "name": "어메이징매콤마요버거 세트",
+          "price": 10500
+        },
+        {
+          "name": "어메이징매콤마요버거 단품",
+          "price": 7500
+        },
+        {
+          "name": "박차장 싸이버거 세트",
+          "price": 9500
+        },
+        {
+          "name": "박차장 싸이버거 단품",
+          "price": 6500
+        }
+      ],
+      "priceRange": "6,500~10,500원",
+      "summary": "싸이버거로 유명한 맘스터치 매장이에요.",
+      "phone": "032-562-8488",
+      "sources": [
+        "https://m.place.naver.com/restaurant/36663751/home",
+        "https://www.daangn.com/kr/local-profile/%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-2vbhb93f2r28/",
+        "https://www.diningcode.com/profile.php?rid=M8BGYhNe7cdv"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "마라공방 인천 검암역점",
+      "address": "인천 서해구 승학로 488 1층",
+      "categories": [
+        "마라탕",
+        "중식"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:00",
+      "menus": [
+        {
+          "name": "마라탕 토핑재료 100g당",
+          "price": 2000
+        },
+        {
+          "name": "마라샹궈 토핑재료 100g당",
+          "price": 3200
+        },
+        {
+          "name": "꿔바로우 소 사이즈",
+          "price": 13000
+        },
+        {
+          "name": "꿔바로우 대 사이즈",
+          "price": 19000
+        }
+      ],
+      "priceRange": "마라탕 100g당 2,000원(담는 양에 따라 다름)",
+      "summary": "재료를 골라 담는 마라탕·마라샹궈 체인점이에요.",
+      "phone": "0507-1428-5288",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1727496637/home",
+        "https://www.daangn.com/kr/local-profile/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%97%AD%EC%A0%90-v8v91dxaop2d/",
+        "https://www.diningcode.com/profile.php?rid=Q0Eku0YUsEBx"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "네이버 안내: 매일 11:00-22:00 (브레이크타임 없음)"
+    },
+    {
+      "name": "돌돌마라",
+      "address": "인천 서해구 승학로 498 서해프라자 112호",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~금 10:30-19:30, 토 10:30-14:00, 일 휴무",
+      "menus": [
+        {
+          "name": "돌돌(기본)김밥",
+          "price": 4000
+        },
+        {
+          "name": "유부김밥",
+          "price": 4800
+        }
+      ],
+      "priceRange": "4,000~4,800원",
+      "summary": "평일 저녁 7시쯤 닫는 동네 김밥집이에요.",
+      "phone": "0507-1397-5565",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1525864300/home",
+        "https://www.daangn.com/kr/local-profile/%EB%8F%8C%EB%8F%8C%EB%A7%88%EB%9D%BC-g8hvwrhstpcp/",
+        "https://www.diningcode.com/profile.php?rid=W2oqWFZ6Rtnx"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 월~금 10:30-19:00, 토 10:30-14:00, 일 휴무 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "전주콩나물국밥 본점직영점",
+      "address": "인천 서해구 승학로 486",
+      "categories": [
+        "국밥",
+        "콩나물국밥"
+      ],
+      "closedDays": [],
+      "hours": "매일 06:00-23:00",
+      "menus": [
+        {
+          "name": "굴 콩나물 국밥",
+          "price": 8000
+        }
+      ],
+      "priceRange": "8,000원",
+      "summary": "아침 6시부터 여는 콩나물국밥집이에요.",
+      "phone": "032-562-7201",
+      "sources": [
+        "https://m.place.naver.com/restaurant/37170008/home",
+        "https://www.daangn.com/kr/local-profile/%EC%A0%84%EC%A3%BC%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5-%EB%B3%B8%EC%A0%90%EC%A7%81%EC%98%81%EC%A0%90-iyrcxftkvtcx/",
+        "https://www.diningcode.com/profile.php?rid=a9b5keEZoJyv"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "미주식당",
+      "address": "인천 서해구 승학로 502 1층",
+      "categories": [
+        "한식뷔페",
+        "백반"
+      ],
+      "closedDays": [
+        "토",
+        "일"
+      ],
+      "hours": "월~금 11:00-14:00, 토·일 휴무",
+      "menus": [
+        {
+          "name": "한식뷔페",
+          "price": 9000
+        }
+      ],
+      "priceRange": "9,000원",
+      "summary": "평일 점심에만 여는 한식뷔페예요.",
+      "phone": "032-566-8328",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1746226718/home",
+        "https://www.daangn.com/kr/local-profile/%EB%AF%B8%EC%A3%BC%EC%8B%9D%EB%8B%B9-hnud5bqru6qn/",
+        "https://www.diningcode.com/profile.php?rid=o8Hk4OJlpCHi"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "네이버 안내: 음식 재고 소진시 조기 마감 합니다"
+    },
+    {
+      "name": "정가네김밥나라",
+      "address": "인천 서해구 승학로483번길 1",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 06:00-21:00, 일 휴무",
+      "menus": [
+        {
+          "name": "원조김밥",
+          "price": 3000
+        },
+        {
+          "name": "김치김밥",
+          "price": 4000
+        },
+        {
+          "name": "치즈김밥",
+          "price": 4000
+        },
+        {
+          "name": "고추김밥",
+          "price": 4000
+        }
+      ],
+      "priceRange": "3,000~4,000원",
+      "summary": "김밥·돌솥비빔밥 등 분식 메뉴가 다양해요.",
+      "phone": "032-563-7791",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%A0%95%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5%EB%82%98%EB%9D%BC-qfhta9xtoash/",
+        "https://www.diningcode.com/profile.php?rid=yTjnTJ8zQ4Ww"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "으뜸쭈꾸미",
+      "address": "인천 서해구 승학로 481 한명빌딩 102호",
+      "categories": [
+        "쭈꾸미",
+        "한식"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 11:00-22:00 (브레이크 15:00-17:00), 일 휴무",
+      "menus": [
+        {
+          "name": "쭈꾸미철판",
+          "price": 17000
+        },
+        {
+          "name": "쭈꾸미철판점심특선",
+          "price": 16000
+        }
+      ],
+      "priceRange": "16,000~17,000원",
+      "summary": "철판 쭈꾸미집으로 점심특선이 있어요.",
+      "phone": "032-761-8289",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1216578103/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9C%BC%EB%9C%B8%EC%AD%88%EA%BE%B8%EB%AF%B8-ye9iujukymit/",
+        "https://www.diningcode.com/profile.php?rid=Nkxgd5q4HXnk"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "버거킹 인천검암점",
+      "address": "인천 서해구 승학로 504",
+      "categories": [
+        "햄버거",
+        "패스트푸드"
+      ],
+      "closedDays": [],
+      "hours": "매일 08:00-24:00",
+      "menus": [
+        {
+          "name": "블랙 트러플치즈 버거",
+          "price": 10700
+        },
+        {
+          "name": "블랙 트러플치즈 버거세트",
+          "price": 12900
+        },
+        {
+          "name": "트러플 머쉬룸 와퍼",
+          "price": 9700
+        },
+        {
+          "name": "트러플 머쉬룸 와퍼세트",
+          "price": 11900
+        }
+      ],
+      "priceRange": "9,700~12,900원",
+      "summary": "아침 8시부터 자정까지 여는 버거킹이에요.",
+      "phone": "070-7459-7352",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1038769008/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B2%84%EA%B1%B0%ED%82%B9-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94d%EC%A0%90-2emsq5v5mbn9/",
+        "https://www.diningcode.com/profile.php?rid=0WW6Rlseu9Ai"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "퍼쟁이김밥 검암점",
+      "address": "인천 서해구 승학로 482 네오프라자 105호",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [
+        "화"
+      ],
+      "hours": "월·수·목·금·토 07:30-22:00, 일 09:00-22:00, 화 휴무",
+      "menus": [
+        {
+          "name": "소고기김밥",
+          "price": 5000
+        },
+        {
+          "name": "고추참치김밥",
+          "price": 5000
+        },
+        {
+          "name": "킹소세지김밥",
+          "price": 5000
+        },
+        {
+          "name": "왕새우김밥",
+          "price": 5000
+        }
+      ],
+      "priceRange": "5,000원",
+      "summary": "속이 꽉 찬 5천 원대 김밥을 파는 분식집이에요.",
+      "phone": "032-562-3084",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1993457755/home",
+        "https://www.daangn.com/kr/local-profile/%ED%8D%BC%EC%9F%81%EC%9D%B4%EA%B9%80%EB%B0%A5-%EA%B2%80%EC%95%94%EC%A0%90-6zcummmssz8d/",
+        "https://www.diningcode.com/profile.php?rid=7byD92WCX2R9"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "홍콩반점0410 인천검암점",
+      "address": "인천 서해구 승학로 479 1층",
+      "categories": [
+        "중식",
+        "짜장면",
+        "짬뽕"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:30-21:00",
+      "menus": [
+        {
+          "name": "짜장면",
+          "price": 7000
+        },
+        {
+          "name": "짬뽕(면/밥)",
+          "price": 9000
+        },
+        {
+          "name": "고추짬뽕(면/밥)",
+          "price": 10000
+        }
+      ],
+      "priceRange": "7,000~10,000원",
+      "summary": "짜장면·짬뽕이 저렴한 프랜차이즈 중국집이에요.",
+      "phone": "032-299-0410",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1332561391/home",
+        "https://www.daangn.com/kr/local-profile/%ED%99%8D%EC%BD%A9%EB%B0%98%EC%A0%900410-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-e2n9zcyeubra/",
+        "https://www.diningcode.com/profile.php?rid=75tqFjUFvOqx"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "휴무일 상충: 네이버 휴무 없음 / 당근 월. 네이버 기준으로 기재; 영업시간 상충: 당근에는 화~일 11:00-20:30 (브레이크 14:40-17:00), 월 휴무 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "동대문엽기떡볶이 인천검암점",
+      "address": "인천 서해구 승학로 482 1층 106호",
+      "categories": [
+        "떡볶이",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:00 (브레이크 14:00-15:00)",
+      "menus": [
+        {
+          "name": "로제떡볶이",
+          "price": 16000
+        },
+        {
+          "name": "엽기오돌뼈",
+          "price": 14000
+        },
+        {
+          "name": "엽기오돌뼈밥",
+          "price": 4500
+        },
+        {
+          "name": "모둠튀김",
+          "price": 2000
+        }
+      ],
+      "priceRange": null,
+      "summary": "매운 떡볶이를 여럿이 나눠 먹는 체인점이에요.",
+      "phone": "032-567-8591",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2083730494/home",
+        "https://www.daangn.com/kr/local-profile/%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%BD%EA%B8%B0%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-o4pikva7mfgr/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "이삭토스트 인천 검암점",
+      "address": "인천 서해구 승학로512번길 2",
+      "categories": [
+        "토스트",
+        "샌드위치"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~금 10:00-21:00, 토·일 10:00-17:00, 월 휴무",
+      "menus": [
+        {
+          "name": "잠봉 치즈 베이글",
+          "price": 5200
+        },
+        {
+          "name": "잠봉 스페셜 베이글",
+          "price": 4900
+        },
+        {
+          "name": "프렌치 햄치즈",
+          "price": 4000
+        },
+        {
+          "name": "햄스페셜",
+          "price": 4100
+        }
+      ],
+      "priceRange": "4,000~5,200원",
+      "summary": "4~5천 원대 토스트로 가볍게 먹기 좋아요.",
+      "phone": "032-565-3338",
+      "sources": [
+        "https://m.place.naver.com/restaurant/38693054/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EC%82%AD%ED%86%A0%EC%8A%A4%ED%8A%B8-%EA%B2%80%EC%95%94%EC%A0%90-fhr4mgtywr9w/",
+        "https://www.diningcode.com/profile.php?rid=ruGmSRmopRJE"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 화~금 11:00-21:00, 토·일 10:00-17:00, 월 휴무 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "튀넛",
+      "address": "인천 서해구 승학로 477",
+      "categories": [
+        "분식",
+        "튀김",
+        "김밥"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-20:30",
+      "menus": [
+        {
+          "name": "치즈 꼬마김밥",
+          "price": 4500
+        },
+        {
+          "name": "스팸 꼬마김밥",
+          "price": 4500
+        },
+        {
+          "name": "매운어묵 꼬마김밥",
+          "price": 4000
+        },
+        {
+          "name": "야채 꼬마김밥",
+          "price": 4000
+        }
+      ],
+      "priceRange": "4,000~4,500원",
+      "summary": "튀김·꼬마김밥·도넛을 파는 작은 분식집이에요.",
+      "phone": "032-569-1885",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1364551322/home",
+        "https://www.daangn.com/kr/local-profile/%ED%8A%80%EB%84%9B-iqxao1net76x/",
+        "https://www.diningcode.com/profile.php?rid=6bt0LgS6heCs"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "바지락칼국수",
+      "address": "인천 서해구 승학로483번길 21-3",
+      "categories": [
+        "칼국수",
+        "만두"
+      ],
+      "closedDays": [],
+      "hours": "월~토 11:00-19:00 (브레이크 14:00-17:00), 일 11:00-14:00",
+      "menus": [
+        {
+          "name": "바지락 칼국수",
+          "price": 8000
+        },
+        {
+          "name": "바지락 수제비",
+          "price": 8000
+        },
+        {
+          "name": "바지락 칼제비",
+          "price": 8000
+        },
+        {
+          "name": "바지락 칼만두",
+          "price": 9000
+        }
+      ],
+      "priceRange": "8,000~9,000원",
+      "summary": "8천 원 바지락칼국수를 내는 작은 칼국수집이에요.",
+      "phone": "032-566-5712",
+      "sources": [
+        "https://m.place.naver.com/restaurant/32020060/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B0%94%EC%A7%80%EB%9D%BD%EC%B9%BC%EA%B5%AD%EC%88%98-k29xp59t6tvk/",
+        "https://www.diningcode.com/profile.php?rid=tNu3HsNShHBb"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 월~토 11:30-19:00 (브레이크 14:00-17:00), 일 11:30-14:00 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "진수우동",
+      "address": "인천 서해구 승학로 531 다동 102호",
+      "categories": [
+        "우동",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-20:30 (브레이크 15:00-16:30)",
+      "menus": [
+        {
+          "name": "어묵우동",
+          "price": 8500
+        },
+        {
+          "name": "옛날우동",
+          "price": 7000
+        },
+        {
+          "name": "비빔우동(들기름)",
+          "price": 9000
+        },
+        {
+          "name": "떡볶이우동(소)",
+          "price": 5800
+        }
+      ],
+      "priceRange": "5,800~9,000원",
+      "summary": "옛날우동·어묵우동을 파는 우동집이에요.",
+      "phone": "0507-1310-3638",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2032518716/home",
+        "https://www.daangn.com/kr/local-profile/%EC%A7%84%EC%88%98%EC%9A%B0%EB%8F%99-gw9wp1p8di94/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "명태마을",
+      "address": "인천 서해구 승학로 528 104호",
+      "categories": [
+        "명태조림",
+        "한식"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:00-22:00",
+      "menus": [],
+      "priceRange": null,
+      "summary": "매콤한 명태조림을 전문으로 하는 집이에요.",
+      "phone": "0507-1392-1922",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1709178442/home",
+        "https://www.diningcode.com/profile.php?rid=3M4wxVsqPCsg"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "도르리칼국수묵밥 검암점",
+      "address": "인천 서해구 승학로 536 홍일프라자",
+      "categories": [
+        "칼국수",
+        "묵밥",
+        "만두"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:00-21:00",
+      "menus": [
+        {
+          "name": "얼큰 수제비",
+          "price": 10000
+        },
+        {
+          "name": "얼큰바지락 칼국수",
+          "price": 9000
+        },
+        {
+          "name": "제꾸미 덮밥",
+          "price": 11000
+        },
+        {
+          "name": "고기 왕손만두(5개)",
+          "price": 6000
+        }
+      ],
+      "priceRange": "6,000~11,000원",
+      "summary": "칼국수·수제비·왕손만두를 파는 집이에요.",
+      "phone": "032-567-7737",
+      "sources": [
+        "https://m.place.naver.com/restaurant/16675167/home",
+        "https://www.daangn.com/kr/local-profile/%EB%8F%84%EB%A5%B4%EB%A6%AC%EC%B9%BC%EA%B5%AD%EC%88%98%EB%AC%B5%EB%B0%A5-pc4es3bn9ho5/",
+        "https://www.diningcode.com/profile.php?rid=Taryt2yxMPAR"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 매일 09:00-21:00 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "돈워리",
+      "address": "인천 서해구 승학로 470",
+      "categories": [
+        "돈까스"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-20:00",
+      "menus": [
+        {
+          "name": "돈워리 돈까스",
+          "price": 10900
+        },
+        {
+          "name": "까르보 돈까스",
+          "price": 10900
+        },
+        {
+          "name": "로스까스",
+          "price": 9500
+        },
+        {
+          "name": "카레돈까스",
+          "price": 11900
+        }
+      ],
+      "priceRange": "9,500~11,900원",
+      "summary": "치즈가 푸짐한 수제 돈까스로 알려진 집이에요.",
+      "phone": "070-7543-0731",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1239312783/home",
+        "https://www.daangn.com/kr/local-profile/%EB%8F%88%EC%9B%8C%EB%A6%AC-kzvxvg7nq3fu/",
+        "https://www.diningcode.com/profile.php?rid=7FLjPlJ2GigJ"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 월~금 11:00-20:00, 토·일 11:30-18:00 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "한가족 순대국",
+      "address": "인천 서해구 승학로 470 105호",
+      "categories": [
+        "순대국",
+        "국밥"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 08:00-22:00, 일 휴무",
+      "menus": [
+        {
+          "name": "순한 순대국",
+          "price": 10000
+        },
+        {
+          "name": "순한 순대국 특",
+          "price": 11000
+        },
+        {
+          "name": "순살 순한 순대국",
+          "price": 11000
+        },
+        {
+          "name": "순살 순한 순대국 특",
+          "price": 12500
+        }
+      ],
+      "priceRange": "10,000~12,500원",
+      "summary": "아침 8시부터 여는 순대국집이에요.",
+      "phone": "032-721-5855",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2099834257/home",
+        "https://www.daangn.com/kr/local-profile/%ED%95%9C%EA%B0%80%EC%A1%B1-%EC%88%9C%EB%8C%80%EA%B5%AD-r8bm7ex1nbj7/",
+        "https://www.diningcode.com/profile.php?rid=vzSPgsUiL6EL"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "속초코다리냉면칼국수",
+      "address": "인천 서해구 승학로 538 102호",
+      "categories": [
+        "냉면",
+        "칼국수"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:30-21:30",
+      "menus": [
+        {
+          "name": "코다리냉면",
+          "price": 11000
+        },
+        {
+          "name": "만두전골(2인분이상)",
+          "price": 12000
+        },
+        {
+          "name": "함흥물냉면",
+          "price": 10000
+        },
+        {
+          "name": "육칼국수",
+          "price": 10000
+        }
+      ],
+      "priceRange": "10,000~12,000원",
+      "summary": "코다리냉면과 칼국수·만두전골을 파는 집이에요.",
+      "phone": "032-568-8233",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1219276961/home",
+        "https://www.daangn.com/kr/local-profile/%EC%86%8D%EC%B4%88-%EC%BD%94%EB%8B%A4%EB%A6%AC-%EB%83%89%EB%A9%B4-%EC%B9%BC%EA%B5%AD%EC%88%98-2v69ixvf6x3f/",
+        "https://www.diningcode.com/profile.php?rid=LVKmZheK3WNG"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 매일 10:00-21:00 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "금화정남원추어탕",
+      "address": "인천 서해구 승학로512번길 17",
+      "categories": [
+        "추어탕"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:00-22:00",
+      "menus": [
+        {
+          "name": "추어탕",
+          "price": 12000
+        },
+        {
+          "name": "통추어탕",
+          "price": 13000
+        },
+        {
+          "name": "논우렁추어탕",
+          "price": 13000
+        },
+        {
+          "name": "다슬기추어탕",
+          "price": 13000
+        }
+      ],
+      "priceRange": "12,000~13,000원",
+      "summary": "추어탕·통추어탕을 전문으로 하는 집이에요.",
+      "phone": "032-564-9919",
+      "sources": [
+        "https://m.place.naver.com/restaurant/36686655/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B8%88%ED%99%94%EC%A0%95%EB%82%A8%EC%9B%90%EC%B6%94%EC%96%B4%ED%83%95-u7tozgsgtb6u/",
+        "https://www.diningcode.com/profile.php?rid=GrADMo13M049"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "24시 누름돌 생고기 김치찌개",
+      "address": "인천 서해구 승학로 470",
+      "categories": [
+        "김치찌개",
+        "제육볶음",
+        "백반"
+      ],
+      "closedDays": [],
+      "hours": "매일 00:00-24:00 (브레이크 16:00-17:00)",
+      "menus": [
+        {
+          "name": "김치찌개",
+          "price": 8000
+        },
+        {
+          "name": "수제돈까스",
+          "price": 9000
+        },
+        {
+          "name": "제육볶음",
+          "price": 9000
+        }
+      ],
+      "priceRange": "8,000~9,000원",
+      "summary": "24시간 여는 김치찌개·제육볶음 밥집이에요.",
+      "phone": "032-568-5821",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1483218557/home",
+        "https://www.daangn.com/kr/local-profile/24%EC%8B%9C-%EB%88%84%EB%A6%84%EB%8F%8C-%EC%83%9D%EA%B3%A0%EA%B8%B0-%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C-atrviftg3h9o/",
+        "https://www.diningcode.com/profile.php?rid=cAjoskyiuXnk"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "네이버 안내: 브레이크타임 주말, 공휴일 제외"
+    },
+    {
+      "name": "우리돈생돼지김치찌개",
+      "address": "인천 서해구 검암로19번길 10",
+      "categories": [
+        "김치찌개",
+        "한식"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": null,
+      "menus": [
+        {
+          "name": "생고기김치찌개",
+          "price": 7000
+        },
+        {
+          "name": "묵은지 고등어조림",
+          "price": 7000
+        }
+      ],
+      "priceRange": "7,000원",
+      "summary": "7천 원 생고기 김치찌개를 파는 밥집이에요.",
+      "phone": "032-566-0456",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1411758962/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EB%A6%AC%EB%8F%88%EC%83%9D%EB%8F%BC%EC%A7%80%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C-gtjwynb4mzeg/",
+        "https://www.diningcode.com/profile.php?rid=6lEtyJ3rFMPb"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "네이버에 일부 요일만 등록됨(미확인 요일: 월·화·수·목·금·토); 다이닝코드 영업상태 \"확인필요\""
+    },
+    {
+      "name": "천수반각",
+      "address": "인천 서해구 검암로 27 중앙프라자",
+      "categories": [
+        "중식",
+        "짜장면",
+        "짬뽕"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~일 10:30-19:00, 월 휴무",
+      "menus": [
+        {
+          "name": "짜장면",
+          "price": 7000
+        },
+        {
+          "name": "짬뽕",
+          "price": 8000
+        }
+      ],
+      "priceRange": "7,000~8,000원",
+      "summary": "짜장면·짬뽕이 저렴한 동네 중국집이에요.",
+      "phone": "032-567-8331",
+      "sources": [
+        "https://m.place.naver.com/restaurant/21604569/home",
+        "https://www.daangn.com/kr/local-profile/%EC%B2%9C%EC%88%98%EB%B0%98%EA%B0%81-s5k7n6tpo74v/",
+        "https://www.diningcode.com/profile.php?rid=FL0ZW6FZWPfS"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "박승광해물손칼국수 검암점",
+      "address": "인천 서해구 승학로 544 101, 102호",
+      "categories": [
+        "칼국수",
+        "해물"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~일 11:00-21:00 (브레이크 15:00-16:30), 월 휴무",
+      "menus": [
+        {
+          "name": "맑은해물손칼국수",
+          "price": 16000
+        },
+        {
+          "name": "얼큰해물손칼국수",
+          "price": 16000
+        },
+        {
+          "name": "맑은조개손칼국수",
+          "price": 10000
+        },
+        {
+          "name": "얼큰조개손칼국수",
+          "price": 10000
+        }
+      ],
+      "priceRange": "10,000~16,000원",
+      "summary": "해물이 푸짐한 손칼국수와 파전이 인기예요.",
+      "phone": "0507-1387-8256",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1012731920/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B0%95%EC%8A%B9%EA%B4%91%ED%95%B4%EB%AC%BC%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98-%EA%B2%80%EC%95%94%EC%A0%90-chini4exx91j/",
+        "https://www.diningcode.com/profile.php?rid=WVAMaJZXE0LD"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "휴무일 상충: 네이버 월 / 당근 휴무 없음. 네이버 기준으로 기재; 영업시간 상충: 당근에는 매일 11:00-21:30 (브레이크 15:00-16:30) 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "청천국수 검암점",
+      "address": "인천 서해구 승학로 464 1층 다동3-1호",
+      "categories": [
+        "국수",
+        "칼국수",
+        "보리밥"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "화~토 11:00-20:00, 일 휴무",
+      "menus": [
+        {
+          "name": "(계절)진한 콩국수",
+          "price": 10000
+        },
+        {
+          "name": "들깨 칼국수",
+          "price": 10000
+        },
+        {
+          "name": "제육 보리밥",
+          "price": 10000
+        },
+        {
+          "name": "즉석 칼국수",
+          "price": 12000
+        }
+      ],
+      "priceRange": "10,000~12,000원",
+      "summary": "들깨칼국수와 제육보리밥을 파는 국숫집이에요.",
+      "phone": "0507-1391-4300",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2058062676/home",
+        "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EC%B2%9C%EA%B5%AD%EC%88%98-%EA%B2%80%EC%95%94%EC%A0%90-pm5febaz7wh5/",
+        "https://www.diningcode.com/profile.php?rid=99uu9o8sZECG"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "네이버에 일부 요일만 등록됨(미확인 요일: 월) / 당근에는 매일 10:30-20:30 로 표시되어 상충; 네이버에 임시 휴무 표시: 월(11/30) 휴무"
+    },
+    {
+      "name": "짱김밥",
+      "address": "인천 서해구 검암로 21 1층",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [
+        "수"
+      ],
+      "hours": "월·화·목·금·토·일 10:00-20:00, 수 휴무",
+      "menus": [
+        {
+          "name": "순두부찌개",
+          "price": 7000
+        },
+        {
+          "name": "돈가스볶음밥",
+          "price": 11000
+        },
+        {
+          "name": "돌솥비빔밥",
+          "price": 8000
+        },
+        {
+          "name": "쫄볶이",
+          "price": 5000
+        }
+      ],
+      "priceRange": "5,000~11,000원",
+      "summary": "김밥부터 찌개·돌솥비빔밥까지 파는 분식집이에요.",
+      "phone": "0507-1374-7319",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1076825788/home",
+        "https://www.daangn.com/kr/local-profile/%EC%A7%B1%EA%B9%80%EB%B0%A5-nysdjig2zjt5/",
+        "https://www.diningcode.com/profile.php?rid=JDZd6iBcsBBx"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 월·화·목·금·토·일 08:00-20:30, 수 휴무 로 표시. 네이버 기준으로 기재"
+    },
+    {
+      "name": "깨솔솔꼬마김밥 검암점",
+      "address": "인천 서해구 승학로 551 동곡프라자 106호",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "월~금 07:30-20:00, 토·일 07:30-15:30",
+      "menus": [
+        {
+          "name": "꼬마김밥 5줄",
+          "price": 5000
+        },
+        {
+          "name": "꼬마김밥 11줄",
+          "price": 10000
+        },
+        {
+          "name": "떡볶이",
+          "price": 6000
+        },
+        {
+          "name": "꼬마김밥 3줄",
+          "price": 3500
+        }
+      ],
+      "priceRange": "3,500~10,000원",
+      "summary": "꼬마김밥과 떡볶이를 파는 작은 분식집이에요.",
+      "phone": "032-562-1123",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EA%B9%A8%EC%86%94%EC%86%94%EA%BC%AC%EB%A7%88%EA%B9%80%EB%B0%A5-%EA%B2%80%EC%95%94%EC%A0%90-b7kqs35r5ufd/",
+        "https://www.diningcode.com/profile.php?rid=vIh5Mh33n3Ym"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "마라연구소 검암점",
+      "address": "인천 서해구 검암로20번길 1 A동 지1층 B02-1호",
+      "categories": [
+        "마라탕",
+        "중식"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~일 11:00-22:00, 월 휴무",
+      "menus": [
+        {
+          "name": "연구소 마라탕(소(1인기준))",
+          "price": 11000
+        },
+        {
+          "name": "연구소 마라탕(중(2인기준))",
+          "price": 16000
+        },
+        {
+          "name": "연구소 마라탕(대(3인기준))",
+          "price": 21000
+        },
+        {
+          "name": "연구소 마라탕(특(4인기준))",
+          "price": 26000
+        }
+      ],
+      "priceRange": "11,000~16,000원",
+      "summary": "1인 마라탕을 파는 마라탕 전문점이에요.",
+      "phone": "0507-1314-7887",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1842847647/home",
+        "https://www.daangn.com/kr/local-profile/%EB%A7%88%EB%9D%BC%EC%97%B0%EA%B5%AC%EC%86%8C-%EA%B2%80%EC%95%94%EC%A0%90-38wgbf1b6aod/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 700m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "모미락 검암점",
+      "address": "인천 서해구 검암로20번길 1 골드타워 A동 B02-2호",
+      "categories": [
+        "돈까스",
+        "메밀"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~금 11:00-20:30, 토·일 11:00-20:00, 월 휴무",
+      "menus": [
+        {
+          "name": "[NEW]매운카레돈까스",
+          "price": 12900
+        },
+        {
+          "name": "[NEW]판모밀소바",
+          "price": 8900
+        },
+        {
+          "name": "[HIT]맵.돈.떡",
+          "price": 12500
+        },
+        {
+          "name": "생등심돈까스",
+          "price": 10900
+        }
+      ],
+      "priceRange": "8,900~12,900원",
+      "summary": "돈까스와 판모밀을 함께 파는 집이에요.",
+      "phone": "032-561-6950",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1138728555/home",
+        "https://www.daangn.com/kr/local-profile/%EB%AA%A8%EB%AF%B8%EB%9D%BD-%EA%B2%80%EC%95%94%EC%A0%90-y91khuzbcv1a/",
+        "https://www.diningcode.com/profile.php?rid=kOdFm9CIx9tI"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 710m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "라두라화덕피자",
+      "address": "인천 서해구 검암로 21 105호",
+      "categories": [
+        "피자",
+        "양식"
+      ],
+      "closedDays": [
+        "수"
+      ],
+      "hours": "월·화·목·금·토·일 11:30-20:00 (브레이크 14:00-17:00), 수 휴무",
+      "menus": [
+        {
+          "name": "마르게리타",
+          "price": 12000
+        },
+        {
+          "name": "갈릭 고르곤졸라",
+          "price": 14000
+        },
+        {
+          "name": "알라 노르마",
+          "price": 14000
+        },
+        {
+          "name": "페퍼로니",
+          "price": 14000
+        }
+      ],
+      "priceRange": "12,000~14,000원",
+      "summary": "1인용 화덕피자를 1만 원대에 파는 집이에요.",
+      "phone": "0507-1382-6569",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1706114911/home",
+        "https://www.daangn.com/kr/local-profile/%EB%9D%BC%EB%91%90%EB%9D%BC-%ED%99%94%EB%8D%95%ED%94%BC%EC%9E%90-6apg1fekyj4i/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": null
+    },
+    {
+      "name": "반석생갈비 검암점",
+      "address": "인천 서해구 검암로20번길 3 1동 지1층 B01호",
+      "categories": [
+        "고깃집",
+        "갈비"
+      ],
+      "closedDays": [],
+      "hours": "매일 12:00-22:30",
+      "menus": [
+        {
+          "name": "점심특선 의성마늘소갈비살 +식사",
+          "price": 15000
+        },
+        {
+          "name": "점심특선 양념돼지갈비 + 식사",
+          "price": 16000
+        }
+      ],
+      "priceRange": "15,000~16,000원",
+      "summary": "갈빗집이지만 식사 포함 점심특선이 있어요.",
+      "phone": "0507-1364-1090",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2028353816/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B0%98%EC%84%9D%EC%83%9D%EA%B0%88%EB%B9%84-%EA%B2%80%EC%95%94%EC%A0%90-ybwa5hv4ktwz/",
+        "https://www.diningcode.com/profile.php?rid=IzkipsnCi9Pu"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 730m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "고기만월 검암직영점",
+      "address": "인천 서해구 승학로 458 가동 1층 1~3호",
+      "categories": [
+        "고깃집",
+        "삼겹살"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-22:30",
+      "menus": [],
+      "priceRange": null,
+      "summary": "한돈 고깃집으로 후기에 점심 메뉴 언급이 있어요.",
+      "phone": "0507-1443-9310",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1441733718/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EA%B8%B0%EB%A7%8C%EC%9B%94-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94-koeuxawj17yr/",
+        "https://www.diningcode.com/profile.php?rid=aAObnqGP2BtL"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "영업시간 상충: 당근에는 매일 10:00-23:00 로 표시. 네이버 기준으로 기재; 역에서 직선 약 740m(좌표 기반 추정, 확장 범위); 네이버 방문자 리뷰에 \"점심 메뉴 3시까지, 냉면·김치찌개\" 언급이 있으나 점심 메뉴명·가격은 확인하지 못함"
+    },
+    {
+      "name": "진천토종순대국",
+      "address": "인천 서해구 검암로30번길 10 대화프라자109호",
+      "categories": [
+        "순대국",
+        "국밥"
+      ],
+      "closedDays": [
+        "토",
+        "일"
+      ],
+      "hours": "월~금 10:00-21:00, 토·일 휴무",
+      "menus": [
+        {
+          "name": "순대국(보)",
+          "price": 9000
+        },
+        {
+          "name": "순대국(특)",
+          "price": 10000
+        },
+        {
+          "name": "순대국 (특대)",
+          "price": 11000
+        },
+        {
+          "name": "얼큰순대국 (보)",
+          "price": 10000
+        }
+      ],
+      "priceRange": "9,000~11,000원",
+      "summary": "9천 원 순대국을 파는 순대국집이에요.",
+      "phone": "032-579-9879",
+      "sources": [
+        "https://m.place.naver.com/restaurant/37615343/home",
+        "https://www.daangn.com/kr/local-profile/%EC%A7%84%EC%B2%9C%ED%86%A0%EC%A2%85%EC%88%9C%EB%8C%80%EA%B5%AD-6m5osqnopd21/",
+        "https://www.diningcode.com/profile.php?rid=bPDjSm3EtAsH"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "네이버는 일 정기휴무만 확인, 당근은 토·일 휴무로 표시; 당근 최근 활동·후기 2026-04; 역에서 직선 약 740m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "금복돈육식당",
+      "address": "인천 서해구 검암로30번길 10 106, 107호",
+      "categories": [
+        "김치찌개",
+        "제육볶음",
+        "고깃집"
+      ],
+      "closedDays": [
+        "토"
+      ],
+      "hours": "월·화·수·목·금·일 11:00-21:30, 토 휴무",
+      "menus": [
+        {
+          "name": "생고기김치찌개",
+          "price": 9000
+        },
+        {
+          "name": "얼큰 순두부찌개",
+          "price": 9000
+        },
+        {
+          "name": "제육볶음(정식)",
+          "price": 12000
+        }
+      ],
+      "priceRange": "9,000~12,000원",
+      "summary": "생고기 김치찌개와 제육 정식을 파는 고깃집이에요.",
+      "phone": "032-567-2593",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1202716881/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B8%88%EB%B3%B5%EB%8F%88%EC%9C%A1%EC%8B%9D%EB%8B%B9-1uzxhqxtz83z/",
+        "https://www.diningcode.com/profile.php?rid=ZgYbKY5Ybbit"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 740m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "봉평메밀마당 인천검암점",
+      "address": "인천 서해구 검암로30번길 10 대화프라자",
+      "categories": [
+        "메밀국수",
+        "국밥"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-21:00 (브레이크 15:00-16:30)",
+      "menus": [
+        {
+          "name": "국산메밀생면국수",
+          "price": 9000
+        }
+      ],
+      "priceRange": "9,000원",
+      "summary": "국산 메밀 생면 국수를 파는 메밀 전문점이에요.",
+      "phone": "032-569-3833",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EB%B4%89%ED%8F%89%EB%A9%94%EB%B0%80%EB%A7%88%EB%8B%B9-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-hh8vojac6w58/",
+        "https://www.diningcode.com/profile.php?rid=m3sNG3R0Dknf"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 750m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "하얼빈 반점",
+      "address": "인천 서해구 검암로30번길 10 1층 101호",
+      "categories": [
+        "중식",
+        "덮밥"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-01:00",
+      "menus": [
+        {
+          "name": "동파육덮밥",
+          "price": 12000
+        },
+        {
+          "name": "마파두부덮밥",
+          "price": 9000
+        },
+        {
+          "name": "우육면",
+          "price": 10000
+        },
+        {
+          "name": "1인 마라탕 +꿔바로우미니 세트",
+          "price": 13900
+        }
+      ],
+      "priceRange": "9,000~13,900원",
+      "summary": "동파육덮밥·우육면 등 중국 현지식 메뉴를 팔아요.",
+      "phone": "070-7543-5659",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2065935417/home",
+        "https://www.daangn.com/kr/local-profile/%ED%95%98%EC%96%BC%EB%B9%88-%EB%B0%98%EC%A0%90-29ts1z5upmp6/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "네이버 안내: 매장: 낯11시~밤10시  포장/배달:낯11시~익일1시; 역에서 직선 약 750m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "우민숯불갈비",
+      "address": "인천 서해구 승학로 538 1층",
+      "categories": [
+        "고깃집",
+        "쌈밥"
+      ],
+      "closedDays": [],
+      "hours": "월·화·목·금 11:00-22:30 (브레이크 15:00-16:30), 수 17:30-22:30, 토·일 11:00-22:30",
+      "menus": [
+        {
+          "name": "제육 우렁쌈장 정식",
+          "price": 14000
+        }
+      ],
+      "priceRange": "14,000원",
+      "summary": "숯불갈비집으로 제육 우렁쌈장 정식이 있어요.",
+      "phone": "0507-1366-2939",
+      "sources": [
+        "https://m.place.naver.com/restaurant/2041171037/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EB%AF%BC%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84-ue23eaw8pp2v/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "올리앤 인천검암점",
+      "address": "인천 서해구 검암로10번길 6 1층",
+      "categories": [
+        "파스타",
+        "피자",
+        "양식"
+      ],
+      "closedDays": [],
+      "hours": "매일 11:00-21:20",
+      "menus": [
+        {
+          "name": "크림사천차오파스타",
+          "price": 16900
+        },
+        {
+          "name": "하와이안 쉬림프피자",
+          "price": 22900
+        },
+        {
+          "name": "라자냐",
+          "price": 17900
+        },
+        {
+          "name": "함박스테이크",
+          "price": 16900
+        }
+      ],
+      "priceRange": "16,900~17,900원",
+      "summary": "파스타·피자·함박스테이크를 파는 양식당이에요.",
+      "phone": "0507-1479-0790",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1196167981/home",
+        "https://www.daangn.com/kr/local-profile/%EC%98%AC%EB%A6%AC%EC%95%A4-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-q8981u9ednc8/",
+        "https://www.diningcode.com/profile.php?rid=4RigkfUOvVyM"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 820m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "개성진찹쌀순대 검암점",
+      "address": "인천 서해구 승학로 565",
+      "categories": [
+        "순대국",
+        "해장국"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~금 09:30-22:00, 토·일 10:00-22:00, 월 휴무",
+      "menus": [
+        {
+          "name": "찹쌀순대",
+          "price": null
+        },
+        {
+          "name": "개성진술국",
+          "price": null
+        },
+        {
+          "name": "순대국",
+          "price": null
+        },
+        {
+          "name": "순대국밥(얼큰)",
+          "price": null
+        }
+      ],
+      "priceRange": null,
+      "summary": "순대국과 뼈해장국을 파는 순댓국집이에요.",
+      "phone": "032-565-6688",
+      "sources": [
+        "https://m.place.naver.com/restaurant/38274877/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B0%9C%EC%84%B1%EC%A7%84%EC%B0%B9%EC%8C%80%EC%88%9C%EB%8C%80-%EA%B2%80%EC%95%94%EC%A0%90-tbr5dpqduzpb/",
+        "https://www.diningcode.com/profile.php?rid=jYaACNDGzRDs"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 820m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "검바위추어탕",
+      "address": "인천 서해구 검암로40번길 22",
+      "categories": [
+        "추어탕"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 11:00-20:00, 일 휴무",
+      "menus": [
+        {
+          "name": "국내산추어탕",
+          "price": 9000
+        },
+        {
+          "name": "우렁추어탕",
+          "price": 10000
+        },
+        {
+          "name": "추어튀김",
+          "price": 10000
+        },
+        {
+          "name": "추어만두",
+          "price": 7000
+        }
+      ],
+      "priceRange": "7,000~10,000원",
+      "summary": "9천 원 국내산 추어탕을 파는 집이에요.",
+      "phone": "032-561-8688",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1213390190/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B2%80%EB%B0%94%EC%9C%84%EC%B6%94%EC%96%B4%ED%83%95-6j5onwzk9rch/",
+        "https://www.diningcode.com/profile.php?rid=3pmRImRJfdq9"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 840m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "김밥천국 검암점",
+      "address": "인천 서해구 승학로 577 장은프라자 109호",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "매일 07:30-20:00",
+      "menus": [
+        {
+          "name": "원조김밥",
+          "price": 3000
+        },
+        {
+          "name": "참치김밥",
+          "price": 4000
+        },
+        {
+          "name": "치즈김밥",
+          "price": 4000
+        },
+        {
+          "name": "샐러드김밥",
+          "price": 4000
+        }
+      ],
+      "priceRange": "3,000~4,000원",
+      "summary": "아침 7시 반부터 여는 김밥천국이에요.",
+      "phone": "032-564-3282",
+      "sources": [
+        "https://m.place.naver.com/restaurant/16674587/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B9%80%EB%B0%A5%EC%B2%9C%EA%B5%AD-%EA%B2%80%EC%95%94%EC%A0%90-erukvrdmhaw9/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 890m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "본죽&비빔밥 인천검암점(2지구)",
+      "address": "인천 서해구 승학로 577 장은프라자",
+      "categories": [
+        "죽",
+        "비빔밥"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 09:00-20:30, 일 휴무",
+      "menus": [
+        {
+          "name": "[NEW] 버섯들깨산나물죽(정담)",
+          "price": 12000
+        },
+        {
+          "name": "[NEW] 버섯산나물된장비빔밥(정담)",
+          "price": 11000
+        },
+        {
+          "name": "[시그니처] 본죽장조림버터비빔밥",
+          "price": 12500
+        },
+        {
+          "name": "낙지김치비빔밥",
+          "price": 12500
+        }
+      ],
+      "priceRange": "11,000~12,500원",
+      "summary": "검암2지구 쪽 본죽&비빔밥 매장이에요.",
+      "phone": "0507-1349-6282",
+      "sources": [
+        "https://m.place.naver.com/restaurant/37801320/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A3%BD-%EB%B9%84%EB%B9%94%EB%B0%A5-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-k96gtog5pfap/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "휴무일 상충: 네이버 일 / 당근 휴무 없음. 네이버 기준으로 기재; 영업시간 상충: 당근에는 매일 09:00-21:00 로 표시. 네이버 기준으로 기재; 역에서 직선 약 890m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "아부찌 부대찌개 검암점",
+      "address": "인천 서해구 승학로 444 104호",
+      "categories": [
+        "부대찌개"
+      ],
+      "closedDays": [
+        "월"
+      ],
+      "hours": "화~일 10:30-21:00 (브레이크 14:30-16:00), 월 휴무",
+      "menus": [],
+      "priceRange": null,
+      "summary": "부대찌개 전문 체인점이에요.",
+      "phone": "032-710-0652",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1030712944/home",
+        "https://www.daangn.com/kr/local-profile/%EC%95%84%EB%B6%80%EC%B0%8C-%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C-k2oij15r99si/",
+        "https://www.diningcode.com/profile.php?rid=tSAf8qRldWxP"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 900m(좌표 기반 추정, 확장 범위); 네이버 메뉴는 3인 비조리(포장) 가격만 확인됨. 매장 1인 가격 미확인"
+    },
+    {
+      "name": "백리향",
+      "address": "인천 서해구 승학로 587 로얄프라자 1층",
+      "categories": [
+        "중식",
+        "짜장면",
+        "짬뽕"
+      ],
+      "closedDays": [
+        "월",
+        "화"
+      ],
+      "hours": "수~일 11:30-20:30 (브레이크 15:30-17:00), 월·화 휴무",
+      "menus": [
+        {
+          "name": "짜장면",
+          "price": 8000
+        },
+        {
+          "name": "짬뽕",
+          "price": 10000
+        },
+        {
+          "name": "우동",
+          "price": 10000
+        },
+        {
+          "name": "삼선짬뽕",
+          "price": 13000
+        }
+      ],
+      "priceRange": "8,000~13,000원",
+      "summary": "짜장면·짬뽕과 요리를 파는 중국집이에요.",
+      "phone": "032-567-3008",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1288569418/home",
+        "https://www.daangn.com/kr/local-profile/%EB%B0%B1%EB%A6%AC%ED%96%A5-q4bgyhz2yt4e/",
+        "https://www.diningcode.com/profile.php?rid=tWNItYcVFMq4"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "high"
+      },
+      "note": "역에서 직선 약 880m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "국밥대장 검암2지구점",
+      "address": "인천 서해구 승학로 562",
+      "categories": [
+        "국밥",
+        "곰탕"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [
+        {
+          "name": "수육국밥",
+          "price": 7000
+        },
+        {
+          "name": "제주고기국수",
+          "price": 9000
+        },
+        {
+          "name": "나주곰탕",
+          "price": 9000
+        },
+        {
+          "name": "황태해장국",
+          "price": 7000
+        }
+      ],
+      "priceRange": "7,000~9,000원",
+      "summary": "7천 원 수육국밥을 파는 저렴한 국밥집이에요.",
+      "phone": "032-566-9223",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1836274580/home",
+        "https://www.daangn.com/kr/local-profile/%EA%B5%AD%EB%B0%A5%EB%8C%80%EC%9E%A5-%EA%B2%80%EC%95%942%EC%A7%80%EA%B5%AC%EC%A0%90-tefo9vdj6m3t/",
+        "https://www.diningcode.com/profile.php?rid=ovZefate9rU8"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "다이닝코드 영업상태 \"확인필요\"; 역에서 직선 약 820m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "시골손만두",
+      "address": "인천 서해구 승학로 452",
+      "categories": [
+        "만두",
+        "만둣국"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [
+        {
+          "name": "만둣국",
+          "price": 10000
+        },
+        {
+          "name": "떡국",
+          "price": 10000
+        },
+        {
+          "name": "육개장",
+          "price": 10000
+        },
+        {
+          "name": "육개장 곱배기",
+          "price": 12000
+        }
+      ],
+      "priceRange": "10,000~12,000원",
+      "summary": "손만두와 만둣국·떡국을 파는 집이에요.",
+      "phone": "070-7711-9752",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%8B%9C%EA%B3%A8%EC%86%90%EB%A7%8C%EB%91%90-h5f3d9ia33so/",
+        "https://www.diningcode.com/profile.php?rid=FM5I521spWGp"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": "다이닝코드 영업상태 \"확인필요\"; 역에서 직선 약 820m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "별난만두",
+      "address": "인천 서해구 승학로 446",
+      "categories": [
+        "만두",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "월~토 11:00-22:00, 일 11:00-21:00",
+      "menus": [
+        {
+          "name": "갈비 8개",
+          "price": 5000
+        },
+        {
+          "name": "감자고기 8개",
+          "price": 5000
+        },
+        {
+          "name": "감자김치 8개",
+          "price": 5000
+        },
+        {
+          "name": "굴림고기 8개",
+          "price": 6000
+        }
+      ],
+      "priceRange": "만두 8개 5,000원",
+      "summary": "8개 5천 원 만두를 파는 만두 가게예요.",
+      "phone": "032-564-9862",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EB%B3%84%EB%82%9C%EB%A7%8C%EB%91%90-44kayxta8gwi/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "medium",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 850m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "june 궁물떡볶이",
+      "address": "인천 서해구 승학로 446 1층",
+      "categories": [
+        "떡볶이",
+        "분식"
+      ],
+      "closedDays": [],
+      "hours": "매일 10:00-22:00",
+      "menus": [
+        {
+          "name": "2인세트",
+          "price": 17000
+        },
+        {
+          "name": "3인세트",
+          "price": 26000
+        },
+        {
+          "name": "4인세트",
+          "price": 35000
+        },
+        {
+          "name": "궁물떡볶이(1인분)",
+          "price": 5500
+        }
+      ],
+      "priceRange": "2인세트 17,000원",
+      "summary": "세트로 주문하는 즉석 국물떡볶이집이에요.",
+      "phone": null,
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/june-%EA%B6%81%EB%AC%BC%EB%96%A1%EB%B3%B6%EC%9D%B4-hh29fhe4gzgi/",
+        "https://www.diningcode.com/profile.php?rid=k2WtSq5eZE55"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 850m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "밀밀사골칼국수",
+      "address": "인천 서해구 승학로 578 준암프라자 101호",
+      "categories": [
+        "칼국수",
+        "국밥"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~토 11:00-20:00 (브레이크 15:00-17:00), 일 휴무",
+      "menus": [
+        {
+          "name": "돈가스밀면",
+          "price": 9000
+        },
+        {
+          "name": "한우소머리국밥",
+          "price": 10000
+        },
+        {
+          "name": "한우사골 부대찌개",
+          "price": 9000
+        },
+        {
+          "name": "생등심 돈가스",
+          "price": 8000
+        }
+      ],
+      "priceRange": "8,000~10,000원",
+      "summary": "사골칼국수와 소머리국밥·밀면을 파는 집이에요.",
+      "phone": "032-567-3800",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EB%B0%80%EB%B0%80%EC%82%AC%EA%B3%A8%EC%B9%BC%EA%B5%AD%EC%88%98-uqrgcnb5evve/",
+        "https://www.diningcode.com/profile.php?rid=iJ9erCxDyGhn"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 910m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "그린분식",
+      "address": "인천 서해구 승학로 584",
+      "categories": [
+        "김밥",
+        "분식"
+      ],
+      "closedDays": [
+        "일"
+      ],
+      "hours": "월~금 11:30-19:00, 토 11:00-15:00, 일 휴무",
+      "menus": [
+        {
+          "name": "톳김밥",
+          "price": 5500
+        }
+      ],
+      "priceRange": "5,500원",
+      "summary": "톳김밥이 대표인 동네 분식집이에요.",
+      "phone": "0507-1474-0060",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EA%B7%B8%EB%A6%B0%EB%B6%84%EC%8B%9D-dv7wc9cb8y6q/",
+        "https://www.diningcode.com/profile.php?rid=OefK1NjNdGHi"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 930m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "풍년감자탕",
+      "address": "인천 서해구 검암로20번길 35 1층",
+      "categories": [
+        "감자탕",
+        "해장국"
+      ],
+      "closedDays": [
+        "화"
+      ],
+      "hours": "월·수·목·금·토·일 11:00-22:00, 화 휴무",
+      "menus": [],
+      "priceRange": null,
+      "summary": "우거지 감자탕을 전문으로 하는 집이에요.",
+      "phone": "0504-0551-7071",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%ED%92%8D%EB%85%84%EA%B0%90%EC%9E%90%ED%83%95-ffzcm9awwucx/",
+        "https://www.diningcode.com/profile.php?rid=SQEO9uD7QlUS"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 930m(좌표 기반 추정, 확장 범위); 확인된 메뉴는 감자탕 소 30,000원~(당근). 다이닝코드 분류에 뼈해장국이 있으나 가격 미확인"
+    },
+    {
+      "name": "호아마라탕 검암점",
+      "address": "인천 서해구 승학로 543 경서프라자 103호",
+      "categories": [
+        "마라탕",
+        "중식"
+      ],
+      "closedDays": [
+        "수"
+      ],
+      "hours": "월·화·목·금·토·일 12:00-21:30, 수 휴무",
+      "menus": [
+        {
+          "name": "마라샹궈",
+          "price": null
+        },
+        {
+          "name": "마라탕",
+          "price": null
+        }
+      ],
+      "priceRange": null,
+      "summary": "마라탕·마라샹궈를 파는 마라탕 체인점이에요.",
+      "phone": "0507-1430-6634",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%ED%98%B8%EC%95%84%EB%A7%88%EB%9D%BC%ED%83%95-%EA%B2%80%EC%95%94%EC%A0%90-wpjm789vrs46/",
+        "https://www.diningcode.com/profile.php?rid=CB74pts8jGYQ"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": null
+    },
+    {
+      "name": "일본식 돈부리&카레",
+      "address": "인천 서해구 승학로 470",
+      "categories": [
+        "덮밥",
+        "카레",
+        "일식"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [
+        {
+          "name": "이쿠라동",
+          "price": null
+        },
+        {
+          "name": "카레돈부리",
+          "price": null
+        },
+        {
+          "name": "스테끼카레",
+          "price": null
+        },
+        {
+          "name": "규카츠카레",
+          "price": null
+        }
+      ],
+      "priceRange": null,
+      "summary": "돈부리와 카레를 파는 일식 덮밥집이에요.",
+      "phone": "032-568-7886",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1977322352/home",
+        "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EB%B3%B8%EC%8B%9D-%EB%8F%88%EB%B6%80%EB%A6%AC-%EC%B9%B4%EB%A0%88-kobwtzommuv2/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "high",
+        "closedDays": "low"
+      },
+      "note": null
+    },
+    {
+      "name": "안동갈비국밥 인천검암점",
+      "address": "인천 서해구 승학로 458",
+      "categories": [
+        "국밥",
+        "갈비탕"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [],
+      "priceRange": null,
+      "summary": "상호로 보아 갈비국밥집으로 추정돼요.",
+      "phone": null,
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%95%88%EB%8F%99%EA%B0%88%EB%B9%84%EA%B5%AD%EB%B0%A5-%EC%9D%B8%EC%B2%9C%EA%B2%80%EC%95%94%EC%A0%90-6ognqouwr3pv/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "medium",
+        "closedDays": "low"
+      },
+      "note": "역에서 직선 약 760m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "청기와식당",
+      "address": "인천 서해구 승학로 458",
+      "categories": [
+        "해장국",
+        "감자탕"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [
+        {
+          "name": "뼈해장국",
+          "price": 8000
+        }
+      ],
+      "priceRange": "8,000원",
+      "summary": "뼈해장국과 감자탕을 파는 식당이에요.",
+      "phone": "032-566-0309",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EA%B8%B0%EC%99%80%EC%8B%9D%EB%8B%B9-1a2pgzx5g9rr/"
+      ],
+      "confidence": {
+        "exists": "low",
+        "address": "medium",
+        "closedDays": "low"
+      },
+      "note": "당근 최근 활동·후기 2025-12; 역에서 직선 약 750m(좌표 기반 추정, 확장 범위)"
+    },
+    {
+      "name": "왕솥뚜껑",
+      "address": "인천 서해구 승학로 458",
+      "categories": [
+        "삼겹살",
+        "쌈밥"
+      ],
+      "closedDays": [],
+      "hours": "매일 12:00-22:00",
+      "menus": [],
+      "priceRange": null,
+      "summary": "솥뚜껑 삼겹살집으로 우렁쌈밥도 간판에 걸려 있어요.",
+      "phone": "0504-0652-6037",
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%99%95%EC%86%A5%EB%9A%9C%EA%BB%91-3b37wk4an6yc/",
+        "https://www.diningcode.com/profile.php?rid=BUIuXWvcxJCc"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "high",
+        "closedDays": "medium"
+      },
+      "note": "역에서 직선 약 760m(좌표 기반 추정, 확장 범위); 우렁쌈밥은 다이닝코드 상호·분류에만 나오고 가격은 확인하지 못함"
+    },
+    {
+      "name": "차이차이",
+      "address": "인천 서해구 승학로472번길 9",
+      "categories": [
+        "중식"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [],
+      "priceRange": null,
+      "summary": "동네 중국집이에요.",
+      "phone": "032-569-1212",
+      "sources": [
+        "https://m.place.naver.com/restaurant/1733272400/home",
+        "https://www.daangn.com/kr/local-profile/%EC%B0%A8%EC%9D%B4%EC%B0%A8%EC%9D%B4-a5hg8mushn4s/"
+      ],
+      "confidence": {
+        "exists": "high",
+        "address": "medium",
+        "closedDays": "low"
+      },
+      "note": null
+    },
+    {
+      "name": "진심을담는진죽",
+      "address": "인천 서해구 승학로 587 103호",
+      "categories": [
+        "죽"
+      ],
+      "closedDays": null,
+      "hours": null,
+      "menus": [],
+      "priceRange": null,
+      "summary": "상호로 보아 죽 전문점으로 추정돼요.",
+      "phone": null,
+      "sources": [
+        "https://www.daangn.com/kr/local-profile/%EC%A7%84%EC%8B%AC%EC%9D%84%EB%8B%B4%EB%8A%94%EC%A7%84%EC%A3%BD-6i7sgc136mmh/"
+      ],
+      "confidence": {
+        "exists": "medium",
+        "address": "medium",
+        "closedDays": "low"
+      },
+      "note": "역에서 직선 약 860m(좌표 기반 추정, 확장 범위)"
+    }
+  ]
+}

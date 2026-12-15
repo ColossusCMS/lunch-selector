@@ -1,5 +1,5 @@
 // 룰렛 연출: 감속 회전, 축포, 순차 페이드 인.
-import { rouletteRows } from './reveal-plan.js?v=6b50fc8441a8';
+import { rouletteRows } from './reveal-plan.js?v=e71ae46fb585';
 
 const CONFETTI_COLORS = ['#e8590c', '#2f9e44', '#fcc419', '#4c6ef5', '#be4bdb', '#f03e3e'];
 

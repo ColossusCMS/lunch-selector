@@ -1,0 +1,1648 @@
+[
+ {
+  "id": "32662583",
+  "place_name": "오마이스위티 검암점",
+  "lunch": "no",
+  "categories": [
+   "디저트"
+  ],
+  "reason": "디저트·베이커리"
+ },
+ {
+  "id": "1580159943",
+  "place_name": "새참",
+  "lunch": "yes",
+  "categories": [
+   "분식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1057108321",
+  "place_name": "파리바게뜨 검암역점",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "베이커리(간식)"
+ },
+ {
+  "id": "1793540899",
+  "place_name": "소노야 검암역점",
+  "lunch": "yes",
+  "categories": [
+   "돈까스",
+   "우동"
+  ],
+  "reason": null
+ },
+ {
+  "id": "883908154",
+  "place_name": "아라횟집",
+  "lunch": "unsure",
+  "categories": [
+   "회"
+  ],
+  "reason": "횟집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "932129938",
+  "place_name": "88토스트김밥&카페",
+  "lunch": "yes",
+  "categories": [
+   "토스트",
+   "김밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "929345790",
+  "place_name": "오부장치킨 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "26427338",
+  "place_name": "호식이두마리치킨 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "14719376",
+  "place_name": "검암 뒷고기&숯불꼼장어",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "뒷고기·꼼장어 구이집, 점심 영업 불명"
+ },
+ {
+  "id": "1852083324",
+  "place_name": "고등어와갈치",
+  "lunch": "yes",
+  "categories": [
+   "생선구이"
+  ],
+  "reason": null
+ },
+ {
+  "id": "13578789",
+  "place_name": "용화루",
+  "lunch": "yes",
+  "categories": [
+   "중식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1096216678",
+  "place_name": "본죽&비빔밥cafe 인천검암1지구점",
+  "lunch": "yes",
+  "categories": [
+   "죽",
+   "비빔밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1020371669",
+  "place_name": "이화마라",
+  "lunch": "yes",
+  "categories": [
+   "마라"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1879761594",
+  "place_name": "미태리 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "파스타"
+  ],
+  "reason": null
+ },
+ {
+  "id": "2040265403",
+  "place_name": "이고식당",
+  "lunch": "unsure",
+  "categories": [
+   "일식"
+  ],
+  "reason": "카카오 분류는 일본식주점이나 이름은 식당, 점심 영업 불명"
+ },
+ {
+  "id": "19159978",
+  "place_name": "닭이봉춘천닭갈비 검암점",
+  "lunch": "yes",
+  "categories": [
+   "닭갈비"
+  ],
+  "reason": null
+ },
+ {
+  "id": "26620413",
+  "place_name": "봉구비어 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "8116545",
+  "place_name": "파리바게뜨 검암1지구점",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "베이커리(간식)"
+ },
+ {
+  "id": "1317091547",
+  "place_name": "오븐마루치킨 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "12330951",
+  "place_name": "와우왕불족발",
+  "lunch": "unsure",
+  "categories": [
+   "족발"
+  ],
+  "reason": "족발집, 점심 영업 불명"
+ },
+ {
+  "id": "879795771",
+  "place_name": "숯불에닭 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "닭구이"
+  ],
+  "reason": "숯불닭구이(안주형), 점심 영업 불명"
+ },
+ {
+  "id": "12163365",
+  "place_name": "배스킨라빈스 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "아이스크림"
+  ],
+  "reason": "디저트"
+ },
+ {
+  "id": "8934911",
+  "place_name": "떡고을",
+  "lunch": "no",
+  "categories": [
+   "떡"
+  ],
+  "reason": "떡집(간식)"
+ },
+ {
+  "id": "17015311",
+  "place_name": "국수나무 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "국수",
+   "돈까스"
+  ],
+  "reason": null
+ },
+ {
+  "id": "305193904",
+  "place_name": "샐러드박스 검암점",
+  "lunch": "yes",
+  "categories": [
+   "샐러드"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1233161501",
+  "place_name": "금야레스토랑",
+  "lunch": "yes",
+  "categories": [
+   "양식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "23737879",
+  "place_name": "봉구스밥버거 검암점",
+  "lunch": "yes",
+  "categories": [
+   "밥버거"
+  ],
+  "reason": null
+ },
+ {
+  "id": "24074773",
+  "place_name": "함흥면옥",
+  "lunch": "yes",
+  "categories": [
+   "냉면"
+  ],
+  "reason": null
+ },
+ {
+  "id": "2003032287",
+  "place_name": "검암동연탄집 Part2",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1697773032",
+  "place_name": "대박횟집",
+  "lunch": "unsure",
+  "categories": [
+   "회"
+  ],
+  "reason": "횟집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "406116129",
+  "place_name": "나들목참나무누룽지통닭구이 검암본점",
+  "lunch": "unsure",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "통닭구이 매장, 점심 영업 불명"
+ },
+ {
+  "id": "1913846271",
+  "place_name": "주전부리",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "123414733",
+  "place_name": "검암한우육회",
+  "lunch": "unsure",
+  "categories": [
+   "육회"
+  ],
+  "reason": "육회 전문, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1030835017",
+  "place_name": "육식사관학교 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1092352263",
+  "place_name": "대홍훠궈샤브샤브 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "샤브샤브",
+   "훠궈"
+  ],
+  "reason": null
+ },
+ {
+  "id": "12127750",
+  "place_name": "롯데리아 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "햄버거"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1313314949",
+  "place_name": "신의주찹쌀순대 검암점",
+  "lunch": "yes",
+  "categories": [
+   "국밥",
+   "순대국"
+  ],
+  "reason": null
+ },
+ {
+  "id": "732210582",
+  "place_name": "정담",
+  "lunch": "unsure",
+  "categories": [
+   "한식"
+  ],
+  "reason": "이름만으로 메뉴 불명"
+ },
+ {
+  "id": "13055572",
+  "place_name": "피자스쿨 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "피자"
+  ],
+  "reason": "포장·배달 위주 피자로 보임"
+ },
+ {
+  "id": "2071304934",
+  "place_name": "청년다방 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "떡볶이"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1776718814",
+  "place_name": "경성술집 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "8223875",
+  "place_name": "네네치킨 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "13302176",
+  "place_name": "투다리 검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "24071193",
+  "place_name": "주먹다짐",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "27491915",
+  "place_name": "맘스터치 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "햄버거"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1860788145",
+  "place_name": "돌돌마라 인천",
+  "lunch": "yes",
+  "categories": [
+   "마라"
+  ],
+  "reason": null
+ },
+ {
+  "id": "16969195",
+  "place_name": "황소돌곱창구이",
+  "lunch": "unsure",
+  "categories": [
+   "곱창"
+  ],
+  "reason": "곱창구이집, 점심 영업 불명"
+ },
+ {
+  "id": "1244050761",
+  "place_name": "마라공방 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "마라"
+  ],
+  "reason": null
+ },
+ {
+  "id": "920556749",
+  "place_name": "미주식당",
+  "lunch": "yes",
+  "categories": [
+   "한식뷔페"
+  ],
+  "reason": null
+ },
+ {
+  "id": "27288106",
+  "place_name": "정가네김밥나라",
+  "lunch": "yes",
+  "categories": [
+   "김밥",
+   "분식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "27146410",
+  "place_name": "전주콩나물국밥 본점직영점",
+  "lunch": "yes",
+  "categories": [
+   "국밥",
+   "해장"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1100003244",
+  "place_name": "버거킹 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "햄버거"
+  ],
+  "reason": null
+ },
+ {
+  "id": "296460659",
+  "place_name": "으뜸쭈꾸미",
+  "lunch": "yes",
+  "categories": [
+   "쭈꾸미"
+  ],
+  "reason": null
+ },
+ {
+  "id": "2044483511",
+  "place_name": "이삭토스트 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "토스트"
+  ],
+  "reason": "간식형 토스트 전문, 한 끼로 볼지 애매"
+ },
+ {
+  "id": "8170457",
+  "place_name": "왕코등갈비 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "등갈비집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "920707584",
+  "place_name": "노랑통닭 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "1930658884",
+  "place_name": "1984할범 생맥주",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "803252323",
+  "place_name": "검암동 부추곱창 본점",
+  "lunch": "unsure",
+  "categories": [
+   "곱창"
+  ],
+  "reason": "곱창구이집, 점심 영업 불명"
+ },
+ {
+  "id": "930987471",
+  "place_name": "퍼쟁이김밥 검암점",
+  "lunch": "yes",
+  "categories": [
+   "김밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "20100353",
+  "place_name": "동대문엽기떡볶이 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "떡볶이"
+  ],
+  "reason": null
+ },
+ {
+  "id": "75219263",
+  "place_name": "크라운호프 검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "18910732",
+  "place_name": "BHC치킨 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "2125172273",
+  "place_name": "홍콩반점0410 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "중식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1796572750",
+  "place_name": "천지순대국소머리",
+  "lunch": "yes",
+  "categories": [
+   "국밥",
+   "순대국"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1258595702",
+  "place_name": "튀넛",
+  "lunch": "no",
+  "categories": [
+   "튀김",
+   "도넛"
+  ],
+  "reason": "튀김·도넛 간식 전문으로 보임"
+ },
+ {
+  "id": "1894749128",
+  "place_name": "튀김&도넛",
+  "lunch": "no",
+  "categories": [
+   "튀김",
+   "도넛"
+  ],
+  "reason": "튀김·도넛 간식 전문으로 보임"
+ },
+ {
+  "id": "1819759596",
+  "place_name": "족발야시장 인천검암역점",
+  "lunch": "unsure",
+  "categories": [
+   "족발"
+  ],
+  "reason": "족발집, 점심 영업 불명"
+ },
+ {
+  "id": "200533213",
+  "place_name": "별난포차",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "866504987",
+  "place_name": "명태마을 검암점",
+  "lunch": "yes",
+  "categories": [
+   "명태조림"
+  ],
+  "reason": null
+ },
+ {
+  "id": "21297583",
+  "place_name": "바지락칼국수",
+  "lunch": "yes",
+  "categories": [
+   "칼국수"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1566660224",
+  "place_name": "동원양꼬치",
+  "lunch": "unsure",
+  "categories": [
+   "양꼬치"
+  ],
+  "reason": "양꼬치집(저녁 위주), 점심 영업 불명"
+ },
+ {
+  "id": "1790626070",
+  "place_name": "진수우동",
+  "lunch": "yes",
+  "categories": [
+   "우동"
+  ],
+  "reason": null
+ },
+ {
+  "id": "16637170",
+  "place_name": "빠샥",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "1203449086",
+  "place_name": "냠냠족발보쌈 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "족발",
+   "보쌈"
+  ],
+  "reason": "족발·보쌈집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "441320379",
+  "place_name": "꽁냥꽁양고기",
+  "lunch": "unsure",
+  "categories": [
+   "양꼬치"
+  ],
+  "reason": "양고기·양꼬치집, 점심 영업 불명"
+ },
+ {
+  "id": "12736849",
+  "place_name": "도르리칼국수묵밥 검암점",
+  "lunch": "yes",
+  "categories": [
+   "칼국수",
+   "묵밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "2118724321",
+  "place_name": "두부랑콩비지",
+  "lunch": "yes",
+  "categories": [
+   "두부"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1860093271",
+  "place_name": "돈워리",
+  "lunch": "yes",
+  "categories": [
+   "돈까스"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1392191251",
+  "place_name": "뚜레쥬르 카페검암1지구점",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "베이커리(간식)"
+ },
+ {
+  "id": "1346699519",
+  "place_name": "빽보이피자 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "피자"
+  ],
+  "reason": "배달 위주 피자로 보임"
+ },
+ {
+  "id": "1236526908",
+  "place_name": "만나정",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1104113096",
+  "place_name": "호아마라탕 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "마라"
+  ],
+  "reason": null
+ },
+ {
+  "id": "141479287",
+  "place_name": "속초코다리냉면&칼국수",
+  "lunch": "yes",
+  "categories": [
+   "냉면",
+   "칼국수"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1289029944",
+  "place_name": "우민숯불갈비 서해구점",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "996766277",
+  "place_name": "아라꼬마김밥",
+  "lunch": "yes",
+  "categories": [
+   "김밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "2007522091",
+  "place_name": "하진옛날통닭 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "791162451",
+  "place_name": "한가족순대국",
+  "lunch": "yes",
+  "categories": [
+   "국밥",
+   "순대국"
+  ],
+  "reason": null
+ },
+ {
+  "id": "128695734",
+  "place_name": "금화정남원추어탕",
+  "lunch": "yes",
+  "categories": [
+   "추어탕"
+  ],
+  "reason": null
+ },
+ {
+  "id": "16659316",
+  "place_name": "우리돈 생돼지김치찌개",
+  "lunch": "yes",
+  "categories": [
+   "찌개"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1559403956",
+  "place_name": "핏쏘잇",
+  "lunch": "unsure",
+  "categories": [
+   "피자"
+  ],
+  "reason": "피자 전문, 매장 식사·점심 영업 불명"
+ },
+ {
+  "id": "935575629",
+  "place_name": "자담치킨 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "379977115",
+  "place_name": "젤리젤리",
+  "lunch": "no",
+  "categories": [
+   "디저트"
+  ],
+  "reason": "젤리 등 간식 가게로 보임"
+ },
+ {
+  "id": "11779304",
+  "place_name": "천수반각",
+  "lunch": "yes",
+  "categories": [
+   "중식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "132187512",
+  "place_name": "24시 누름돌생고기김치찌개 검암점",
+  "lunch": "yes",
+  "categories": [
+   "찌개"
+  ],
+  "reason": null
+ },
+ {
+  "id": "606533197",
+  "place_name": "박승광해물손칼국수 검암점",
+  "lunch": "yes",
+  "categories": [
+   "칼국수"
+  ],
+  "reason": null
+ },
+ {
+  "id": "878953959",
+  "place_name": "더기운센풍천장어",
+  "lunch": "unsure",
+  "categories": [
+   "장어"
+  ],
+  "reason": "장어구이집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "802053998",
+  "place_name": "멕시카나치킨 검암해피점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "566189043",
+  "place_name": "이자카야쉼",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "117498211",
+  "place_name": "돌메닭",
+  "lunch": "unsure",
+  "categories": [
+   "닭요리"
+  ],
+  "reason": "이름만으로 메뉴·점심 영업 불명"
+ },
+ {
+  "id": "2004170835",
+  "place_name": "기억집",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "1257119220",
+  "place_name": "60계치킨 인천검암연희점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "1173157908",
+  "place_name": "뚝배기양평해장국 검암점",
+  "lunch": "yes",
+  "categories": [
+   "해장",
+   "국밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "392215278",
+  "place_name": "어시장회 검암2호점",
+  "lunch": "unsure",
+  "categories": [
+   "회"
+  ],
+  "reason": "횟집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "206333901",
+  "place_name": "라두라화덕피자",
+  "lunch": "yes",
+  "categories": [
+   "피자"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1896984127",
+  "place_name": "짱김밥",
+  "lunch": "yes",
+  "categories": [
+   "김밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1253615701",
+  "place_name": "깨솔솔꼬마김밥 검암점",
+  "lunch": "yes",
+  "categories": [
+   "김밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "10855681",
+  "place_name": "청라도회수산",
+  "lunch": "unsure",
+  "categories": [
+   "회"
+  ],
+  "reason": "횟집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "282419810",
+  "place_name": "가윤떡집",
+  "lunch": "no",
+  "categories": [
+   "떡"
+  ],
+  "reason": "떡집(간식)"
+ },
+ {
+  "id": "2087325796",
+  "place_name": "모미락 검암점",
+  "lunch": "yes",
+  "categories": [
+   "돈까스",
+   "우동"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1143675767",
+  "place_name": "마라연구소",
+  "lunch": "yes",
+  "categories": [
+   "마라"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1070083912",
+  "place_name": "닭상회 본점",
+  "lunch": "unsure",
+  "categories": [
+   "닭요리"
+  ],
+  "reason": "이름만으로 메뉴·점심 영업 불명"
+ },
+ {
+  "id": "722364607",
+  "place_name": "맘스돈까스",
+  "lunch": "yes",
+  "categories": [
+   "돈까스"
+  ],
+  "reason": null
+ },
+ {
+  "id": "248065260",
+  "place_name": "역전할머니맥주 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "23258911",
+  "place_name": "진천토종순대 검암점",
+  "lunch": "yes",
+  "categories": [
+   "국밥",
+   "순대국"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1226641755",
+  "place_name": "금복돈육식당",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "231763495",
+  "place_name": "계양동태탕동태찜 검암점",
+  "lunch": "yes",
+  "categories": [
+   "동태탕"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1647596806",
+  "place_name": "봉평메밀마당 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "메밀국수"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1383327347",
+  "place_name": "고기만월 검암직영점",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "347848613",
+  "place_name": "유안푸드",
+  "lunch": "no",
+  "categories": [
+   "기타"
+  ],
+  "reason": "카카오 세부 분류 없음, 식자재·납품 업체로 보임"
+ },
+ {
+  "id": "892168048",
+  "place_name": "지코바 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "80262963",
+  "place_name": "참숯한우천국 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "353775515",
+  "place_name": "통티치킨닭강정 경서점",
+  "lunch": "no",
+  "categories": [
+   "닭강정"
+  ],
+  "reason": "닭강정 간식 전문"
+ },
+ {
+  "id": "803521949",
+  "place_name": "정서진메밀면옥",
+  "lunch": "yes",
+  "categories": [
+   "메밀국수"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1726192461",
+  "place_name": "삼정오리회관",
+  "lunch": "unsure",
+  "categories": [
+   "오리"
+  ],
+  "reason": "오리 요리집, 점심 1인 메뉴 유무 불명"
+ },
+ {
+  "id": "1614468642",
+  "place_name": "안동갈비국밥 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "국밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1299704260",
+  "place_name": "봉자비어 검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "24071205",
+  "place_name": "왕솥뚜껑",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "8038784",
+  "place_name": "유천가든",
+  "lunch": "unsure",
+  "categories": [
+   "한식"
+  ],
+  "reason": "가든형 한식, 메뉴 불명"
+ },
+ {
+  "id": "68632113",
+  "place_name": "알이아리랑 검암본점",
+  "lunch": "unsure",
+  "categories": [
+   "해물"
+  ],
+  "reason": "이름만으로 메뉴 불명(알탕·알찜 추정)"
+ },
+ {
+  "id": "537278896",
+  "place_name": "처갓집양념치킨 검암경서점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "304185848",
+  "place_name": "숯돌이네닭갈비구이 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "닭갈비"
+  ],
+  "reason": "숯불 닭갈비 구이집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "942114565",
+  "place_name": "올리앤 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "파스타"
+  ],
+  "reason": null
+ },
+ {
+  "id": "21582222",
+  "place_name": "육시락",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "메뉴·영업 형태 불명(배달 도시락 추정)"
+ },
+ {
+  "id": "594729601",
+  "place_name": "시골손만두",
+  "lunch": "yes",
+  "categories": [
+   "만두"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1912802024",
+  "place_name": "솥부심",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1643237845",
+  "place_name": "불쭈꾸야 검암점",
+  "lunch": "yes",
+  "categories": [
+   "쭈꾸미"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1178924657",
+  "place_name": "경성꽈배기 검암점",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "꽈배기 간식 전문"
+ },
+ {
+  "id": "159621911",
+  "place_name": "검바위추어탕",
+  "lunch": "yes",
+  "categories": [
+   "추어탕"
+  ],
+  "reason": null
+ },
+ {
+  "id": "228983328",
+  "place_name": "JUNE궁물떡볶이",
+  "lunch": "yes",
+  "categories": [
+   "떡볶이"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1511342496",
+  "place_name": "오징어나라 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "회"
+  ],
+  "reason": "오징어 횟집(안주형), 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "157663715",
+  "place_name": "빵모아",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "베이커리(간식)"
+ },
+ {
+  "id": "1838511662",
+  "place_name": "옛날통닭",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "카카오 분류 호프, 통닭 술집"
+ },
+ {
+  "id": "1586786445",
+  "place_name": "효자오리바베큐 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "오리"
+  ],
+  "reason": "오리바베큐(배달 위주로 보임), 점심 영업 불명"
+ },
+ {
+  "id": "2057279993",
+  "place_name": "피자헛 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "피자"
+  ],
+  "reason": "배달 위주 피자, 매장 점심 불명"
+ },
+ {
+  "id": "821779298",
+  "place_name": "푸라닭치킨 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "1349215738",
+  "place_name": "등갈비애꼬치다 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "등갈비집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "14566376",
+  "place_name": "오형제 특허손짜장마을 인천점",
+  "lunch": "yes",
+  "categories": [
+   "중식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1134972030",
+  "place_name": "행복떡방",
+  "lunch": "no",
+  "categories": [
+   "떡"
+  ],
+  "reason": "떡집(간식)"
+ },
+ {
+  "id": "27288153",
+  "place_name": "백리향",
+  "lunch": "yes",
+  "categories": [
+   "중식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1282892711",
+  "place_name": "한결통아구찜 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "아구찜"
+  ],
+  "reason": "아구찜 전문, 점심 1인 메뉴 유무 불명"
+ },
+ {
+  "id": "20059274",
+  "place_name": "굽네치킨 검암지구점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "12309323",
+  "place_name": "김밥천국 검암점",
+  "lunch": "yes",
+  "categories": [
+   "김밥",
+   "분식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "920098926",
+  "place_name": "본죽&비빔밥cafe 인천검암점",
+  "lunch": "yes",
+  "categories": [
+   "죽",
+   "비빔밥"
+  ],
+  "reason": null
+ },
+ {
+  "id": "112298516",
+  "place_name": "아빠소곱창",
+  "lunch": "unsure",
+  "categories": [
+   "곱창"
+  ],
+  "reason": "곱창구이집, 점심 영업 불명"
+ },
+ {
+  "id": "444826428",
+  "place_name": "쌈빠찹쌀강정",
+  "lunch": "no",
+  "categories": [
+   "닭강정"
+  ],
+  "reason": "강정 간식 전문"
+ },
+ {
+  "id": "941278905",
+  "place_name": "아부찌부대찌개 검암점",
+  "lunch": "yes",
+  "categories": [
+   "부대찌개",
+   "찌개"
+  ],
+  "reason": null
+ },
+ {
+  "id": "107610599",
+  "place_name": "청송회관",
+  "lunch": "unsure",
+  "categories": [
+   "한식"
+  ],
+  "reason": "이름만으로 메뉴 불명"
+ },
+ {
+  "id": "21223707",
+  "place_name": "김밥나라 검암점",
+  "lunch": "yes",
+  "categories": [
+   "김밥",
+   "분식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1524398981",
+  "place_name": "심봉사도로케 검암점",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "고로케 간식 전문"
+ },
+ {
+  "id": "1531768539",
+  "place_name": "고집",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "7891512",
+  "place_name": "보드람치킨 검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "531679681",
+  "place_name": "땅스부대찌개 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "부대찌개",
+   "찌개"
+  ],
+  "reason": "포장 전문 브랜드로 알고 있음, 매장 식사 가능 여부 불명"
+ },
+ {
+  "id": "412936494",
+  "place_name": "밀밀사골칼국수",
+  "lunch": "yes",
+  "categories": [
+   "칼국수"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1385635577",
+  "place_name": "국민족발보쌈",
+  "lunch": "unsure",
+  "categories": [
+   "족발",
+   "보쌈"
+  ],
+  "reason": "족발·보쌈집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "8124645",
+  "place_name": "파리바게뜨 검암2지구점",
+  "lunch": "no",
+  "categories": [
+   "빵"
+  ],
+  "reason": "베이커리(간식)"
+ },
+ {
+  "id": "1766552129",
+  "place_name": "79대포 검암점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "1856819022",
+  "place_name": "진미홍어",
+  "lunch": "unsure",
+  "categories": [
+   "홍어"
+  ],
+  "reason": "홍어 전문(안주형), 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1742594051",
+  "place_name": "투다리 검암2지구 크크점",
+  "lunch": "no",
+  "categories": [
+   "술집"
+  ],
+  "reason": "술집"
+ },
+ {
+  "id": "1041783113",
+  "place_name": "땅스떡볶이 검암점",
+  "lunch": "unsure",
+  "categories": [
+   "떡볶이"
+  ],
+  "reason": "포장·배달 위주 브랜드로 보임, 매장 식사 불명"
+ },
+ {
+  "id": "1806865011",
+  "place_name": "진짜배기명태촌플러스 인천서구드림파크점",
+  "lunch": "yes",
+  "categories": [
+   "명태조림"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1511964741",
+  "place_name": "풍년감자탕",
+  "lunch": "yes",
+  "categories": [
+   "감자탕"
+  ],
+  "reason": null
+ },
+ {
+  "id": "16764096",
+  "place_name": "돈사모",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "19021327",
+  "place_name": "그린분식",
+  "lunch": "yes",
+  "categories": [
+   "분식"
+  ],
+  "reason": null
+ },
+ {
+  "id": "291319272",
+  "place_name": "국대푸드",
+  "lunch": "no",
+  "categories": [
+   "한식"
+  ],
+  "reason": "이름상 식자재·배달 전문 업체로 보임(확인 안 됨)"
+ },
+ {
+  "id": "734071303",
+  "place_name": "호치킨 인천검암점",
+  "lunch": "no",
+  "categories": [
+   "치킨"
+  ],
+  "reason": "치킨 전문(저녁·배달 위주)"
+ },
+ {
+  "id": "788418505",
+  "place_name": "두찜 인천검암점",
+  "lunch": "unsure",
+  "categories": [
+   "찜닭"
+  ],
+  "reason": "배달 위주 찜닭 브랜드, 매장 점심 불명"
+ },
+ {
+  "id": "2105849045",
+  "place_name": "웰빙한돈한우",
+  "lunch": "unsure",
+  "categories": [
+   "고기"
+  ],
+  "reason": "고깃집 또는 정육점, 점심 메뉴 유무 불명"
+ },
+ {
+  "id": "1011671155",
+  "place_name": "벌교꼬막정식&삼겹살",
+  "lunch": "yes",
+  "categories": [
+   "꼬막",
+   "고기"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1588919639",
+  "place_name": "명동칼국수 샤브샤브",
+  "lunch": "yes",
+  "categories": [
+   "칼국수",
+   "샤브샤브"
+  ],
+  "reason": null
+ },
+ {
+  "id": "1758442345",
+  "place_name": "변동춘명동칼국수 검로푸점",
+  "lunch": "yes",
+  "categories": [
+   "칼국수"
+  ],
+  "reason": null
+ }
+]

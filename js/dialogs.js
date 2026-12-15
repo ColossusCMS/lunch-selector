@@ -1,6 +1,6 @@
-import { buildFeedbackBody, feedbackStarLabel } from './feedback.js?v=6b50fc8441a8';
-import { parseNoticeMarkup } from './notice-markup.js?v=6b50fc8441a8';
-import { starLabel } from './rating.js?v=6b50fc8441a8';
+import { buildFeedbackBody, feedbackStarLabel } from './feedback.js?v=e71ae46fb585';
+import { parseNoticeMarkup } from './notice-markup.js?v=e71ae46fb585';
+import { starLabel } from './rating.js?v=e71ae46fb585';
 
 const element = (tag, className, textContent = '') =>
   Object.assign(document.createElement(tag), { className, textContent });

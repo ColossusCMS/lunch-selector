@@ -1,0 +1,835 @@
+[
+ {
+  "id": "1349215738",
+  "place_name": "등갈비애꼬치다 검암점",
+  "closedDays": [],
+  "hours": "월~금 17:00~24:00, 토·일 16:00~24:00",
+  "menus": [
+   {
+    "name": "등갈비소금구이",
+    "price": 16000
+   },
+   {
+    "name": "등갈비양념구이",
+    "price": 17000
+   },
+   {
+    "name": "숯불무뼈닭발",
+    "price": 17000
+   },
+   {
+    "name": "숯불오돌뼈",
+    "price": 17000
+   }
+  ],
+  "priceRange": "1인 17,000원 안팎(저녁 전용)",
+  "categories": [
+   "등갈비",
+   "고기",
+   "술집"
+  ],
+  "summary": "치즈 추가가 인기인 숯불 등갈비 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/1349215738",
+   "https://m.place.naver.com/restaurant/1281523703/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "high"
+  },
+  "note": "저녁 영업만 해서 점심 대상이 아님. 카카오·네이버 모두 7일 영업으로 표시(연중무휴 문구는 없음). 주말 개점 시각은 카카오 16:00, 네이버 17:00로 다름."
+ },
+ {
+  "id": "19021327",
+  "place_name": "그린분식",
+  "closedDays": [
+   "일"
+  ],
+  "hours": "월~금 11:30~19:00, 토 11:00~15:00",
+  "menus": [
+   {
+    "name": "톳김밥",
+    "price": 5500
+   },
+   {
+    "name": "쫄면",
+    "price": null
+   },
+   {
+    "name": "쫄볶이",
+    "price": null
+   },
+   {
+    "name": "순대",
+    "price": null
+   }
+  ],
+  "priceRange": "5,000~8,000원(추정)",
+  "categories": [
+   "분식",
+   "김밥"
+  ],
+  "summary": "톳김밥이 유명한 동네 김밥·분식집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/19021327",
+   "https://m.place.naver.com/restaurant/1021252275/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "low"
+  },
+  "note": "네이버 플레이스: 매주 일요일 정기휴무 + 매월 2·4주 토요일 휴무. 조회일(2026-11-27 금)은 '오늘 휴무'로 표시돼 임시휴무로 보임. 카카오 상세에는 영업시간·메뉴가 비어 있음. 톳김밥 외 메뉴는 방문자 리뷰 언급만 확인(가격 미확인)."
+ },
+ {
+  "id": "1383327347",
+  "place_name": "고기만월 검암직영점",
+  "closedDays": [],
+  "hours": "매일 11:00~22:30 (라스트오더 21:40)",
+  "menus": [
+   {
+    "name": "돼지불백",
+    "price": 11000
+   },
+   {
+    "name": "직화 제육볶음",
+    "price": 11000
+   },
+   {
+    "name": "생고기 김치찌개",
+    "price": 10000
+   },
+   {
+    "name": "한돈 모듬(생삼겹+생목살+생가브리살)",
+    "price": 51000
+   }
+  ],
+  "priceRange": "10,000~15,000원(식사 메뉴)",
+  "categories": [
+   "고기",
+   "제육",
+   "찌개"
+  ],
+  "summary": "셀프바가 있는 고깃집으로 점심 식사 메뉴도 있어요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/1383327347",
+   "https://m.place.naver.com/restaurant/1441733718/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "high"
+  },
+  "note": "네이버는 '매일 11:00~22:30', 카카오는 11:00~23:00(라스트오더 22:10)로 종료 시각이 다름. 연중무휴 문구는 없고 '매일' 표기로 판단."
+ },
+ {
+  "id": "1226641755",
+  "place_name": "금복돈육식당",
+  "closedDays": [
+   "토"
+  ],
+  "hours": "11:00~21:30",
+  "menus": [
+   {
+    "name": "제육볶음(정식)",
+    "price": 12000
+   },
+   {
+    "name": "생고기김치찌개",
+    "price": 9000
+   },
+   {
+    "name": "얼큰 순두부찌개",
+    "price": 9000
+   },
+   {
+    "name": "생삼겹살(국내산 200g)",
+    "price": 15000
+   }
+  ],
+  "priceRange": "9,000~12,000원",
+  "categories": [
+   "제육",
+   "찌개",
+   "고기"
+  ],
+  "summary": "불향 나는 제육정식으로 점심에 붐비는 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/1226641755",
+   "https://m.place.naver.com/restaurant/1202716881/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "high"
+  },
+  "note": "네이버 '정기휴무(매주 토요일)', 카카오·블로그 다수 일치. 리뷰에 제육 1인분 주문이 안 된다는 언급과 재료 소진 시 조기 마감 언급 있음."
+ },
+ {
+  "id": "80262963",
+  "place_name": "참숯한우천국 인천검암점",
+  "closedDays": [],
+  "hours": "11:00~21:40",
+  "menus": [
+   {
+    "name": "갈비탕",
+    "price": 10000
+   },
+   {
+    "name": "한우설렁탕",
+    "price": 11000
+   },
+   {
+    "name": "한우육회비빔밥",
+    "price": 12000
+   },
+   {
+    "name": "수제돼지갈비(1인분)",
+    "price": 13000
+   }
+  ],
+  "priceRange": "10,000~12,000원(식사 메뉴)",
+  "categories": [
+   "고기",
+   "갈비탕",
+   "설렁탕"
+  ],
+  "summary": "한우 구이와 갈비탕·설렁탕을 파는 고깃집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/80262963",
+   "https://m.place.naver.com/restaurant/1359077793/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "medium"
+  },
+  "note": "영업시간 상충: 카카오·블로그(2026-03) 11:00~21:40, 네이버 '매일 10:30~22:30'. 메뉴 가격은 카카오 등록값(2025-09 수정)이라 인상됐을 수 있음. 네이버 상호는 '참숯 한우천국'."
+ },
+ {
+  "id": "531679681",
+  "place_name": "땅스부대찌개 인천검암점",
+  "closedDays": [],
+  "hours": "월~토 10:00~20:45, 일 10:00~19:45",
+  "menus": [
+   {
+    "name": "짬뽕부대찌개",
+    "price": 12900
+   },
+   {
+    "name": "치즈 부대찌개",
+    "price": 12900
+   },
+   {
+    "name": "깡통햄 부대찌개",
+    "price": 14900
+   },
+   {
+    "name": "모둠 부대찌개",
+    "price": 17900
+   }
+  ],
+  "priceRange": "13,000~18,000원(2~3인분 포장 기준, 추정)",
+  "categories": [
+   "부대찌개",
+   "찌개"
+  ],
+  "summary": "부대찌개를 포장해 가는 전문점이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/531679681",
+   "https://m.place.naver.com/restaurant/1974896502/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "medium"
+  },
+  "note": "영업시간 상충: 카카오 10:00~21:00(수요일만 14:00 시작, 일 ~20:00), 네이버 10:00~20:45(일 ~19:45). 가격도 상충: 카카오(2026-11-05 수정) 값을 썼고 네이버는 치즈 11,000·깡통햄 12,900·모듬 14,900원. 포장 위주 브랜드로 매장 식사 가능 여부는 확인 못 함(추정)."
+ },
+ {
+  "id": "68632113",
+  "place_name": "알이아리랑 검암본점",
+  "closedDays": [],
+  "hours": "11:30~22:00 (브레이크 15:00~17:00, 일요일은 21:00까지)",
+  "menus": [
+   {
+    "name": "아구찜(소)",
+    "price": 29000
+   },
+   {
+    "name": "명태알곤이찜(소)",
+    "price": 29000
+   },
+   {
+    "name": "알곤이찜(소)",
+    "price": 27000
+   },
+   {
+    "name": "모두모아찜(소)",
+    "price": 36000
+   }
+  ],
+  "priceRange": "1인 15,000~20,000원(찜·탕 2인 이상 기준, 추정)",
+  "categories": [
+   "아구찜",
+   "해물",
+   "탕"
+  ],
+  "summary": "아구찜과 알곤이찜이 대표인 해물찜 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/68632113",
+   "https://m.place.naver.com/restaurant/38402002/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "medium"
+  },
+  "note": "네이버 상호는 '알이 아리랑 아구찜'. 가격은 카카오 등록값(일부 2024-08 수정)이라 현재와 다를 수 있음. 1인 점심 메뉴는 확인 못 함."
+ },
+ {
+  "id": "1236526908",
+  "place_name": "만나정",
+  "closedDays": [
+   "일"
+  ],
+  "hours": "11:00~22:00 (라스트오더 20:30)",
+  "menus": [
+   {
+    "name": "제육쌈밥(2인 이상)",
+    "price": 11000
+   },
+   {
+    "name": "불낙전골(2인 이상)",
+    "price": 15000
+   },
+   {
+    "name": "묵은지김치찌개(2인 이상)",
+    "price": 10000
+   },
+   {
+    "name": "육개장",
+    "price": 10000
+   }
+  ],
+  "priceRange": "10,000~15,000원",
+  "categories": [
+   "제육",
+   "찌개",
+   "고기"
+  ],
+  "summary": "제육쌈밥과 불낙전골이 인기인 고깃집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/1236526908",
+   "https://m.place.naver.com/restaurant/20780564/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "high"
+  },
+  "note": "블로그(2026-03)에 브레이크타임 14:30~16:30 언급이 있으나 지도 서비스에는 없음. 점심 메뉴 상당수가 2인 이상 주문."
+ },
+ {
+  "id": "231763495",
+  "place_name": "계양동태탕동태찜 검암점",
+  "closedDays": null,
+  "hours": null,
+  "menus": [
+   {
+    "name": "동태탕",
+    "price": 9000
+   },
+   {
+    "name": "알탕",
+    "price": 10000
+   },
+   {
+    "name": "내장탕",
+    "price": 10000
+   },
+   {
+    "name": "황태해장국",
+    "price": 8000
+   }
+  ],
+  "priceRange": "8,000~11,000원",
+  "categories": [
+   "동태탕",
+   "해장",
+   "탕"
+  ],
+  "summary": "솥밥과 함께 나오는 동태탕·알탕 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/231763495",
+   "https://m.place.naver.com/restaurant/1225584473/home"
+  ],
+  "confidence": {
+   "closedDays": "low",
+   "menus": "low"
+  },
+  "note": "네이버 상호는 '이정혁계양동태탕동태찜 검암점'. 카카오·네이버 모두 영업시간·휴무 미등록. 블로그 1건이 '매일 10:00~24:00(변동 가능)'이라 적었으나 확인 못 해 null. 가격 상충: 카카오(2025-05) 동태탕 9,000·알탕 10,000원, 네이버 동태탕 8,000·알탕 9,000·내장탕 10,000·황태해장국 8,000원."
+ },
+ {
+  "id": "11779304",
+  "place_name": "천수반각",
+  "closedDays": [
+   "월"
+  ],
+  "hours": "10:30~19:00",
+  "menus": [
+   {
+    "name": "짜장면",
+    "price": 7000
+   },
+   {
+    "name": "짬뽕",
+    "price": 8000
+   },
+   {
+    "name": "간짜장",
+    "price": 8000
+   },
+   {
+    "name": "우동",
+    "price": 8500
+   }
+  ],
+  "priceRange": "7,000~9,000원",
+  "categories": [
+   "중식",
+   "짜장면",
+   "짬뽕"
+  ],
+  "summary": "옛날식 짜장면·짬뽕을 파는 동네 중국집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/11779304",
+   "https://m.place.naver.com/restaurant/21604569/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "medium"
+  },
+  "note": "네이버 '정기휴무(매주 월요일)', 카카오도 월요일 휴무. 카카오는 토·일 영업시간 '정보없음', 네이버는 토·일 10:30~19:00. 최근 방문 후기가 드물어(확인한 리뷰 최신 2025-06) 영업 여부는 지도 서비스 표시에 의존."
+ },
+ {
+  "id": "12127750",
+  "place_name": "롯데리아 인천검암점",
+  "closedDays": [],
+  "hours": "09:00~22:00 (카카오) / 07:00~익일 01:00 (네이버)",
+  "menus": [
+   {
+    "name": "한우불고기버거",
+    "price": 9200
+   },
+   {
+    "name": "데리버거",
+    "price": 3800
+   },
+   {
+    "name": "리아 새우",
+    "price": 5100
+   },
+   {
+    "name": "리아 불고기",
+    "price": 5100
+   }
+  ],
+  "priceRange": "7,000~10,000원(세트 기준, 추정)",
+  "categories": [
+   "햄버거",
+   "패스트푸드"
+  ],
+  "summary": "검암역 근처 롯데리아 매장이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/12127750",
+   "https://m.place.naver.com/restaurant/16674404/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "high"
+  },
+  "note": "영업시간이 카카오(09:00~22:00)와 네이버(매일 07:00~01:00, 홈서비스 07:00~00:50)에서 크게 다름. 어느 쪽이 맞는지 확인 못 함. 가격은 단품 기준."
+ },
+ {
+  "id": "17015311",
+  "place_name": "국수나무 인천검암점",
+  "closedDays": [
+   "일"
+  ],
+  "hours": "월~토 10:30~21:00",
+  "menus": [
+   {
+    "name": "잔치(생면)국수",
+    "price": 6500
+   },
+   {
+    "name": "옛날왕돈까스",
+    "price": 10500
+   },
+   {
+    "name": "국수나무알밥",
+    "price": 9000
+   },
+   {
+    "name": "베트남소고기쌀국수",
+    "price": 8500
+   }
+  ],
+  "priceRange": "7,000~11,000원",
+  "categories": [
+   "국수",
+   "돈까스",
+   "분식"
+  ],
+  "summary": "국수·돈까스·알밥을 고루 파는 분식형 식당이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/17015311",
+   "https://m.place.naver.com/restaurant/21214900/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "high"
+  },
+  "note": "네이버 '정기휴무(매주 일요일)', 카카오·블로그 일치. 네이버 전화번호(032-566-5767)가 입력의 안심번호와 다름."
+ },
+ {
+  "id": "920098926",
+  "place_name": "본죽&비빔밥cafe 인천검암점",
+  "closedDays": [
+   "일"
+  ],
+  "hours": "월~토 09:00~20:30 (라스트오더 20:25)",
+  "menus": [
+   {
+    "name": "쇠고기야채죽",
+    "price": null
+   },
+   {
+    "name": "전복죽",
+    "price": null
+   },
+   {
+    "name": "낙지김치죽",
+    "price": null
+   },
+   {
+    "name": "장조림버터비빔밥",
+    "price": null
+   }
+  ],
+  "priceRange": "12,000~15,000원(추정)",
+  "categories": [
+   "죽",
+   "비빔밥"
+  ],
+  "summary": "죽과 비빔밥을 파는 본죽 매장이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/920098926",
+   "https://m.place.naver.com/restaurant/37801320/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "low"
+  },
+  "note": "네이버 상호는 '본죽&비빔밥 인천검암점(2지구)'. 영업시간 상충: 카카오 10:00~21:00, 네이버 09:00~20:30. 매장 가격은 확인 못 해 null — 카카오 등록값(2024-10)은 전복죽 13,000·쇠고기야채죽 11,500원, 네이버에 노출된 배달앱 가격은 전복죽 14,500·쇠고기야채죽 14,000원."
+ },
+ {
+  "id": "1647596806",
+  "place_name": "봉평메밀마당 인천검암점",
+  "closedDays": [],
+  "hours": "11:00~21:00 (브레이크 15:00~16:30)",
+  "menus": [
+   {
+    "name": "냉메밀막국수",
+    "price": 9000
+   },
+   {
+    "name": "들깨칼국수",
+    "price": 10000
+   },
+   {
+    "name": "통영굴국밥",
+    "price": 9000
+   },
+   {
+    "name": "매생이굴국밥",
+    "price": 10000
+   }
+  ],
+  "priceRange": "9,000~11,000원",
+  "categories": [
+   "막국수",
+   "칼국수",
+   "국밥"
+  ],
+  "summary": "국산 메밀 생면 막국수와 굴국밥을 파는 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/1647596806",
+   "https://m.place.naver.com/restaurant/49594953/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "medium"
+  },
+  "note": "매달 2·4번째 토요일 정기휴무(네이버·블로그 다수). 매주 쉬는 요일은 없어 배열은 비움. 영업시간 상충: 카카오 10:30~20:30(휴게 15:00~16:00), 네이버 11:00~21:00(휴게 15:00~16:30). 메뉴 가격은 카카오 등록값(대부분 2024-08 수정)."
+ },
+ {
+  "id": "1793540899",
+  "place_name": "소노야 검암역점",
+  "closedDays": [],
+  "hours": "11:00~21:00 (라스트오더 20:30)",
+  "menus": [
+   {
+    "name": "소노야우동",
+    "price": 5000
+   },
+   {
+    "name": "돈코츠라멘",
+    "price": 7000
+   },
+   {
+    "name": "새우냄비까스",
+    "price": 7500
+   },
+   {
+    "name": "냉모밀",
+    "price": 9000
+   }
+  ],
+  "priceRange": "5,000~12,500원",
+  "categories": [
+   "우동",
+   "돈까스",
+   "일식"
+  ],
+  "summary": "1인석이 많아 혼밥하기 좋은 우동·돈부리 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/1793540899",
+   "https://m.place.naver.com/restaurant/1505771230/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "medium"
+  },
+  "note": "카카오에 '연중무휴' 명시, 블로그도 '휴무 없음'. 개점 시각 상충: 카카오 11:00, 네이버·블로그 09:00. 네이버 상호는 '소노야 검암점'. 가격은 네이버 등록값(수정 시점 미확인)."
+ },
+ {
+  "id": "159621911",
+  "place_name": "검바위추어탕",
+  "closedDays": [
+   "일"
+  ],
+  "hours": "월~토 11:00~20:00",
+  "menus": [
+   {
+    "name": "추어탕",
+    "price": 10000
+   },
+   {
+    "name": "우렁추어탕",
+    "price": 11000
+   },
+   {
+    "name": "추어튀김",
+    "price": 10000
+   },
+   {
+    "name": "수제돈까스",
+    "price": 9000
+   }
+  ],
+  "priceRange": "9,000~11,000원",
+  "categories": [
+   "추어탕",
+   "해장",
+   "탕"
+  ],
+  "summary": "진한 추어탕과 추어튀김을 파는 동네 식당이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/159621911",
+   "https://m.place.naver.com/restaurant/1213390190/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "medium"
+  },
+  "note": "네이버 '정기휴무(매주 일요일)', 카카오 일치. 가격 상충: 카카오 추어탕 10,000·우렁추어탕 11,000(2026-06 수정)·돈까스 9,000원, 네이버 추어탕 9,000·우렁추어탕 10,000·돈가스 7,000원. 수정일이 더 최근인 카카오 값을 씀."
+ },
+ {
+  "id": "123414733",
+  "place_name": "검암한우육회",
+  "closedDays": [],
+  "hours": "매일 17:00~익일 01:00",
+  "menus": [
+   {
+    "name": "한우육회",
+    "price": 28000
+   },
+   {
+    "name": "육사시미",
+    "price": 35000
+   },
+   {
+    "name": "육회비빔밥",
+    "price": 12000
+   },
+   {
+    "name": "육전",
+    "price": 18000
+   }
+  ],
+  "priceRange": "12,000원(육회비빔밥)~, 안주류 28,000원 이상",
+  "categories": [
+   "육회",
+   "고기",
+   "술집"
+  ],
+  "summary": "당일 도축 한우 육회·육사시미 전문점이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/123414733",
+   "https://m.place.naver.com/restaurant/1373176980/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "high"
+  },
+  "note": "저녁 영업만 해서 점심 대상이 아님. 네이버 안내: 도축이 없거나 고기 소진 시 영업 종료. 사업자 등록 상호는 '검암한우육회.연어'로 보임."
+ },
+ {
+  "id": "117498211",
+  "place_name": "돌메닭",
+  "closedDays": [
+   "월"
+  ],
+  "hours": "16:00~23:00 (배달·포장은 24:00까지)",
+  "menus": [
+   {
+    "name": "한방 돌메닭 한마리",
+    "price": 17500
+   },
+   {
+    "name": "마늘 누룽지 돌메닭 한마리",
+    "price": 17500
+   },
+   {
+    "name": "마늘 치즈닭",
+    "price": 19500
+   },
+   {
+    "name": "쫄뱅이",
+    "price": 17000
+   }
+  ],
+  "priceRange": "1마리 17,500원~(저녁 전용)",
+  "categories": [
+   "치킨",
+   "통닭",
+   "술집"
+  ],
+  "summary": "기름 뺀 전기구이 누룽지 통닭 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/117498211",
+   "https://m.place.naver.com/restaurant/1759670267/home"
+  ],
+  "confidence": {
+   "closedDays": "low",
+   "menus": "high"
+  },
+  "note": "휴무 상충: 카카오(2026-11 수정)·블로그(2024-12)는 월요일 정기휴무, 네이버는 월요일 포함 매일 16:00~24:00. 저녁 영업만 해서 점심 대상이 아님. 네이버 상호는 '돌메닭 바베큐'."
+ },
+ {
+  "id": "16969195",
+  "place_name": "황소돌곱창구이",
+  "closedDays": [],
+  "hours": "매일 13:00~23:00",
+  "menus": [
+   {
+    "name": "한우곱창구이(1인분)",
+    "price": 22000
+   },
+   {
+    "name": "막창구이(1인분)",
+    "price": 22000
+   },
+   {
+    "name": "한우대창구이(1인분)",
+    "price": 22000
+   },
+   {
+    "name": "곱창전골(소)",
+    "price": 39000
+   }
+  ],
+  "priceRange": "1인 22,000원 이상",
+  "categories": [
+   "곱창",
+   "고기"
+  ],
+  "summary": "초벌 한우곱창을 굽는 오래된 곱창집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/16969195",
+   "https://m.place.naver.com/restaurant/13188876/home"
+  ],
+  "confidence": {
+   "closedDays": "medium",
+   "menus": "high"
+  },
+  "note": "13:00 개점이라 이른 점심은 불가. 네이버 '매일' 표기, 카카오 7일 영업(연중무휴 문구는 없음). 점심용 1인 식사 메뉴는 확인 못 함."
+ },
+ {
+  "id": "2087325796",
+  "place_name": "모미락 검암점",
+  "closedDays": [
+   "월"
+  ],
+  "hours": "화~금 11:00~20:30, 토·일 11:00~20:00 (라스트오더 30분 전)",
+  "menus": [
+   {
+    "name": "생등심돈까스",
+    "price": 10900
+   },
+   {
+    "name": "경양식 왕돈까스",
+    "price": 12900
+   },
+   {
+    "name": "냉모밀소바",
+    "price": 8900
+   },
+   {
+    "name": "모미락 국수",
+    "price": 6900
+   }
+  ],
+  "priceRange": "7,000~13,000원",
+  "categories": [
+   "돈까스",
+   "국수",
+   "우동"
+  ],
+  "summary": "돈까스와 국수·모밀을 함께 파는 집이에요.",
+  "status": "open",
+  "sources": [
+   "https://place.map.kakao.com/2087325796",
+   "https://m.place.naver.com/restaurant/1138728555/home"
+  ],
+  "confidence": {
+   "closedDays": "high",
+   "menus": "high"
+  },
+  "note": "휴무·시간 상충: 네이버 '정기휴무(매주 월요일)'와 블로그(2026-09) 일치, 카카오는 7일 11:00~22:00(가격도 2024-08 값으로 오래됨). 네이버 값을 채택."
+ }
+]

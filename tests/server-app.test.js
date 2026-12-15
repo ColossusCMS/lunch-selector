@@ -4,57 +4,54 @@ import test from 'node:test';
 import { createApp } from '../server/app.js';
 
 const MINUTE = 60_000;
-const SHEET_URL = 'https://example.com/sheet.csv';
-const CSV = '가게명,업종,지역\n첫째,국밥,검암\n둘째,돈까스,검암\n셋째,쌀국수,을지로\n넷째,마라탕,검암';
-const rain = {
-  hourly: {
-    time: ['2026-11-26T11:00'], apparent_temperature: [10],
-    precipitation_probability: [60], precipitation: [0], weather_code: [0],
-  },
+const API = 'http://api.test';
+const TOKEN = 'test-token-0123456789';
+const START = Date.parse('2026-12-15T02:10:00.000Z');
+const ORIGIN = 'https://colossuscms.github.io';
+const REGIONS = { regions: [
+  { name: '검암', nx: 55, ny: 127, categories: 26 },
+  { name: '서울역', nx: 60, ny: 126, categories: 20 },
+] };
+const PICK = {
+  region: '검암', date: '2026-12-15', meal: 'lunch', state: 'ready',
+  categories: ['동태탕', '뼈해장국', '우동', '마라'], message: '…', weather_class: 'cold',
 };
+const LEGACY_CONFIG = {
+  sheetCsvUrl: 'https://example.com/sheet.csv',
+  regions: { 검암: { lat: 37, lon: 126 }, 을지로: { lat: 38, lon: 127 } },
+  weatherModel: 'ecmwf_ifs025', lunchHours: [11], classifier: 'off', recommender: 'off',
+  logToken: 'x'.repeat(16), logDir: '/tmp/lunch-logs', tagsFile: 'old-tag-file.txt',
+};
+const LEGACY_HEALTH_FIELDS = ['untagged', 'lastClassifyError', 'classifier', 'tagsFileError', 'recommendations', 'lastRecommendError', 'ai'];
 
 function createFixture({
-  classify, classifier = classify ? 'claude' : 'off', logger = console,
-  csv = CSV, recommender = { recommender: 'off' }, tagStore, start = '2026-11-26T01:00:00Z',
+  recoApi = { url: API, token: TOKEN }, config = {}, logger = { error() {}, warn() {} },
+  routes = {}, start = START, recoTimeout = 50, readStoreRows,
 } = {}) {
-  let time = Date.parse(start);
-  let tags = { 국밥: ['warm_soup'], 돈까스: ['greasy'], 쌀국수: ['warm_soup'] };
-  const failures = new Set();
-  const requests = [];
-  let hourly = rain.hourly;
-  const { handler, warmUp } = createApp({
-    config: {
-      allowedOrigins: ['https://colossuscms.github.io'],
-      regions: { 검암: { lat: 37, lon: 126 }, 을지로: { lat: 38, lon: 127 } },
-      lunchHours: [11], sheetCsvUrl: SHEET_URL, classifier, ...recommender,
-    },
+  let time = start;
+  const calls = [];
+  const defaultPick = (url) => Response.json({ ...PICK, region: new URL(url).searchParams.get('region') });
+  const { handler } = createApp({
+    config: { allowedOrigins: [ORIGIN], ...(recoApi ? { recoApi } : {}), ...config },
     now: () => time,
-    fetchFn: async (url) => {
-      const source = url === SHEET_URL ? 'sheet' : 'weather';
-      requests.push(source);
-      if (failures.has(source)) return new Response('', { status: 503 });
-      if (source === 'sheet') return new Response(csv);
-      const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(time);
-      return Response.json({ hourly: { ...hourly, time: [day + 'T11:00'] } });
+    fetchFn: (url, init) => {
+      calls.push({ url, init });
+      const path = new URL(url).pathname;
+      if (path === '/v1/regions') return (routes.regions ?? (() => Response.json(REGIONS)))();
+      if (path === '/v1/pick') return (routes.pick ?? defaultPick)(url);
+      assert.fail('예상하지 않은 외부 요청: ' + url);
     },
-    tagStore: tagStore ?? {
-      read: async () => tags,
-      merge: async (additions) => { tags = { ...tags, ...additions }; },
-    },
-    classify,
-    logger,
+    logger, recoTimeout, readStoreRows,
   });
-
   return {
-    requests, failures, warmUp,
-    setCsv: (value) => { csv = value; },
-    setWeather: (value) => { hourly = { ...rain.hourly, ...value }; },
+    calls, routes,
     tick: (milliseconds) => { time += milliseconds; },
-    async request(url, { origin, method = 'GET' } = {}) {
+    async request(url, { origin, method = 'GET', headers: requestHeaders = {} } = {}) {
       const headers = {};
       const result = { headers };
       await handler({
-        url: encodeURI(url), method, headers: { origin },
+        url: url === 'http://[' ? url : encodeURI(url), method,
+        headers: { origin, ...requestHeaders },
       }, {
         setHeader: (name, value) => { headers[name] = value; },
         writeHead: (status) => { result.status = status; },
@@ -65,191 +62,355 @@ function createFixture({
   };
 }
 
-test('응답은 시트에 적힌 해당 지역 업종만 포함하고 중복 요청은 원본을 공유한다', async () => {
+function assertFailure(result, status, reason) {
+  assert.equal(result.status, status);
+  assert.deepEqual(result.body, { ok: false, reason });
+}
+
+const pickCalls = (fixture) => fixture.calls.filter(({ url }) => new URL(url).pathname === '/v1/pick');
+const regionCalls = (fixture) => fixture.calls.filter(({ url }) => new URL(url).pathname === '/v1/regions');
+const health = async (fixture) => (await fixture.request('/health')).body;
+
+test('정상 추천은 업종·문구·날씨와 공통 헤더를 반환한다', async () => {
   const fixture = createFixture();
-  const [first, second] = await Promise.all([
-    fixture.request('/recommend?region=검암'), fixture.request('/recommend?region=검암'),
-  ]);
-  assert.equal(first.status, 200);
-  assert.deepEqual(first.body, second.body);
-  assert.deepEqual(first.body.categories, ['국밥', '돈까스']);
-  assert.deepEqual(first.body.weather.conditions, ['rain']);
-  assert.deepEqual(first.body.basis, ['weather']);
-  assert.deepEqual(fixture.requests, ['weather', 'sheet']);
-  const other = await fixture.request('/recommend?region=을지로');
-  assert.deepEqual(other.body.categories, ['쌀국수']);
-  assert.deepEqual(fixture.requests, ['weather', 'sheet', 'weather']);
-});
-
-test('지역 누락, 모르는 지역, CORS 허용·거부와 OPTIONS 응답을 처리한다', async () => {
-  const warnings = [];
-  const fixture = createFixture({ logger: { warn: (message) => warnings.push(message) } });
-  const allowed = 'https://colossuscms.github.io';
-  const missing = await fixture.request('/recommend', { origin: allowed });
-  assert.equal(missing.status, 400);
-  assert.deepEqual(missing.body, { ok: false, reason: 'bad-request' });
-  assert.equal(missing.headers['Access-Control-Allow-Origin'], allowed);
-  assert.equal(missing.headers.Vary, 'Origin');
-  assert.equal(missing.headers['Content-Type'], 'application/json; charset=utf-8');
-  assert.equal(missing.headers['Cache-Control'], 'no-store');
-
-  const unknown = await fixture.request('/recommend?region=없는곳', { origin: 'https://example.com' });
-  assert.equal(unknown.status, 404);
-  assert.deepEqual(unknown.body, { ok: false, reason: 'unknown-region' });
-  assert.equal(unknown.headers['Access-Control-Allow-Origin'], undefined);
-  assert.equal(unknown.headers.Vary, undefined);
-  assert.deepEqual(warnings, ['좌표 없음: 없는곳']);
-
-  const options = await fixture.request('/recommend', { origin: allowed, method: 'OPTIONS' });
-  assert.equal(options.status, 204);
-  assert.equal(options.body, undefined);
-  assert.equal(options.headers['Access-Control-Allow-Origin'], allowed);
-  assert.equal((await fixture.request('/recommend', { method: 'POST' })).status, 405);
-  assert.deepEqual(fixture.requests, []);
-});
-
-test('새로 읽기 실패 시 6시간까지 캐시를 쓰고 날씨 수신 시각을 보존한다', async () => {
-  const fixture = createFixture();
-  const get = () => fixture.request('/recommend?region=검암');
-  const fresh = await get();
-  fixture.failures.add('weather');
-  fixture.failures.add('sheet');
-  fixture.tick(10 * MINUTE);
-  assert.equal((await get()).status, 200);
-  assert.deepEqual(fixture.requests, ['weather', 'sheet', 'sheet']);
-  fixture.tick(350 * MINUTE);
-  assert.deepEqual((await get()).body, fresh.body);
-  fixture.tick(1);
-  assert.deepEqual((await get()).body, { ok: false, reason: 'weather-unavailable' });
-  fixture.failures.delete('weather');
-  fixture.tick(5 * MINUTE);
-  assert.deepEqual((await get()).body, { ok: false, reason: 'sheet-unavailable' });
-});
-
-test('시트 갱신 때만 백그라운드 분류하고 실패 후 한 시간 동안 재시도하지 않는다', async () => {
-  let attempts = 0;
-  const first = Promise.withResolvers();
-  const fixture = createFixture({ classify: (prompt) => {
-    assert.match(prompt, /업종: \["마라탕"\]$/);
-    return ++attempts === 1 ? first.promise : '{"마라탕":["warm_soup"]}';
-  } });
-  const get = () => fixture.request('/recommend?region=검암');
-  const health = async () => (await fixture.request('/health')).body;
-
-  assert.deepEqual(await health(), { ok: true, untagged: 0, lastClassifyError: null, classifier: 'claude', tagsFileError: null, lastRecommendError: null, recommendations: {},
-    ai: { today: { calls: 0, ok: 0, failed: 0 }, lastCallAt: null, lastOkAt: null,
-      credentialExpiresAt: null, logError: null, served: {} },
-  });
-  assert.deepEqual((await get()).body.categories, ['국밥', '돈까스']);
-  assert.equal((await health()).untagged, 1);
-  fixture.tick(10 * MINUTE);
-  await get();
-  assert.equal(attempts, 1);
-  first.reject(new Error('가짜 실패'));
-  await setImmediate();
-  assert.equal((await health()).lastClassifyError, '가짜 실패');
-  fixture.tick(50 * MINUTE);
-  await get();
-  assert.equal(attempts, 1);
-  fixture.tick(10 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal(attempts, 2);
-  assert.deepEqual(await health(), {
-    ok: true, untagged: 0, lastClassifyError: null, classifier: 'claude', tagsFileError: null,
-    lastRecommendError: null, recommendations: { 검암: { key: '2026-11-26|rain', source: 'rule', attempts: 0, error: null } },
-    ai: { today: { calls: 2, ok: 1, failed: 1 },
-      lastCallAt: '2026-11-26T02:10:00.000Z', lastOkAt: '2026-11-26T02:10:00.000Z',
-      credentialExpiresAt: null, logError: null, served: { 검암: { ai: 0, rule: 4 } } },
-  });
-  assert.deepEqual((await get()).body.categories, ['국밥', '돈까스', '마라탕']);
-});
-
-test('빈 분류 결과는 실패로 기록하고 한 시간 동안 재호출하지 않는다', async () => {
-  const prompts = [];
-  const fixture = createFixture({ classify: (prompt) => { prompts.push(prompt); return '{}'; } });
-  const get = () => fixture.request('/recommend?region=검암');
-  await get();
-  await setImmediate();
-  assert.match((await fixture.request('/health')).body.lastClassifyError, /유효한 업종 분류 결과 없음/);
-  fixture.tick(10 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal(prompts.length, 1);
-  fixture.tick(50 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal(prompts.length, 2);
-});
-
-test('부분 분류는 저장하고 누락 업종만 한 시간 뒤 다시 보낸다', async () => {
-  const prompts = [];
-  const fixture = createFixture({
-    csv: CSV + '\n다섯째,냉면,검암\n여섯째,수제비,검암',
-    classify: (prompt) => {
-      prompts.push(prompt);
-      return '{"마라탕":["warm_soup"],"냉면":"cold"}';
+  const result = await fixture.request('/recommend?region=검암', { origin: ORIGIN });
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body, {
+    ok: true, region: '검암', basis: ['weather'], source: 'ai',
+    weather: {
+      conditions: ['cold'], badge: '🥶 오늘 쌀쌀',
+      apparentMin: null, apparentMax: null, precipitationProbabilityMax: null,
     },
+    message: '…', categories: ['동태탕', '마라', '뼈해장국', '우동'],
+    updatedAt: new Date(START).toISOString(),
   });
-  const get = () => fixture.request('/recommend?region=검암');
-  await get();
-  await setImmediate();
-  assert.deepEqual((await get()).body.categories, ['국밥', '돈까스', '마라탕']);
-  assert.equal((await fixture.request('/health')).body.untagged, 2);
-  fixture.tick(10 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal(prompts.length, 1);
-  fixture.tick(50 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal(prompts.length, 2);
-  assert.match(prompts[1], /업종: \["냉면","수제비"\]$/);
+  assert.deepEqual(result.headers, {
+    'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': ORIGIN, Vary: 'Origin',
+  });
 });
 
-test('21자 업종을 제외하고 한 번만 경고하며 분류를 끄면 호출하지 않는다', async () => {
+test('API 주소와 인증 머리말을 정확히 보내고 끝 슬래시를 제거한다', async () => {
+  for (const url of [API, API + '/']) {
+    const fixture = createFixture({ recoApi: { url, token: TOKEN } });
+    assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+    assert.deepEqual(fixture.calls.map((call) => call.url), [
+      'http://api.test/v1/regions',
+      'http://api.test/v1/pick?region=%EA%B2%80%EC%95%94&meal=lunch',
+    ]);
+    for (const call of fixture.calls) {
+      assert.deepEqual(call.init.headers, { Authorization: 'Bearer test-token-0123456789' });
+      assert.ok(call.init.signal instanceof AbortSignal);
+      assert.equal(call.url.includes(TOKEN), false);
+    }
+  }
+});
+
+test('추천 없음은 503이고 정상으로 받은 빈 업종 상태를 기록한다', async () => {
+  const fixture = createFixture({ routes: { pick: () => Response.json({
+    ...PICK, state: 'pending', categories: [], message: null, weather_class: null,
+  }) } });
+  assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+  assert.deepEqual((await health(fixture)).recommend.picks.검암, {
+    state: 'pending', weatherClass: null, count: 0,
+    receivedAt: new Date(START).toISOString(), error: null,
+  });
+});
+
+test('검사에서 업종이 모두 버려져도 추천 없음으로 답한다', async () => {
+  const fixture = createFixture({ routes: { pick: () => Response.json({
+    ...PICK, categories: [1, '가'.repeat(21)],
+  }) } });
+  assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+  assert.equal((await health(fixture)).recommend.picks.검암.count, 0);
+});
+
+for (const [name, route, label] of [
+  ['503 응답', () => new Response('', { status: 503 }), 'http-503'],
+  ['401 응답', () => new Response('', { status: 401 }), 'http-401'],
+  ['네트워크 오류', () => { throw new Error('연결 실패'); }, 'network'],
+  ['깨진 JSON', () => new Response('{'), 'shape'],
+  ['배열 본문', () => Response.json([]), 'shape'],
+  ['다른 지역', () => Response.json({ ...PICK, region: '서울역' }), 'region-mismatch'],
+  ['다른 끼니', () => Response.json({ ...PICK, meal: 'dinner' }), 'meal-mismatch'],
+  ['어제 날짜', () => Response.json({ ...PICK, date: '2026-12-14' }), 'date-mismatch'],
+]) {
+  test(`추천 API의 ${name}는 503과 오류 라벨만 남긴다`, async () => {
+    const fixture = createFixture({ routes: { pick: route } });
+    assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+    assert.equal((await health(fixture)).recommend.picks.검암.error, label);
+  });
+}
+
+for (const [name, route] of [
+  ['응답', () => new Promise(() => {})],
+  ['본문', () => ({ ok: true, json: () => new Promise(() => {}) })],
+]) {
+  test(`API ${name}이 끝나지 않으면 중단하고 시간 초과로 답한다`, async () => {
+    const fixture = createFixture({ recoTimeout: 20, routes: { pick: route } });
+    assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+    assert.equal(pickCalls(fixture).length, 1);
+    assert.equal(pickCalls(fixture)[0].init.signal.aborted, true);
+    assert.equal((await health(fixture)).recommend.picks.검암.error, 'timeout');
+  });
+}
+
+test('미등록 지역은 목록만 조회하고 경고하며 허용되지 않은 출처에는 CORS가 없다', async () => {
   const warnings = [];
-  const prompts = [];
-  const category = '가'.repeat(21);
-  const options = {
-    csv: CSV + '\n다섯째,' + category + ',검암',
-    classify: (prompt) => { prompts.push(prompt); return '{"마라탕":[]}'; },
-    logger: { warn: (warning) => warnings.push(warning) },
-  };
-  const fixture = createFixture(options);
-  await fixture.request('/recommend?region=검암');
-  await setImmediate();
-  fixture.tick(10 * MINUTE);
-  await fixture.request('/recommend?region=검암');
-  await setImmediate();
-  assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /업종 이름 20자 초과/);
-  assert.equal(prompts.length, 1);
-  assert.match(prompts[0], /업종: \["마라탕"\]$/);
-
-  const off = createFixture({ ...options, classifier: 'off' });
-  await off.request('/recommend?region=검암');
-  await setImmediate();
-  assert.equal(prompts.length, 1);
+  const fixture = createFixture({ logger: { warn: (line) => warnings.push(line) } });
+  const result = await fixture.request('/recommend?region=없는곳', { origin: 'https://example.com' });
+  assertFailure(result, 404, 'unknown-region');
+  assert.equal(regionCalls(fixture).length, 1);
+  assert.equal(pickCalls(fixture).length, 0);
+  assert.equal(fixture.calls.length, 1);
+  assert.deepEqual(warnings, ['등록되지 않은 지역: 없는곳']);
+  assert.equal(result.headers['Access-Control-Allow-Origin'], undefined);
+  assert.equal(result.headers.Vary, undefined);
 });
 
-test('알 수 없는 경로는 404, 핸들러 예외는 한 요청에만 500을 반환한다', async () => {
-  let attempts = 0;
+test('지역이 없거나 빈 글자면 API를 부르지 않고 400으로 답한다', async () => {
+  const fixture = createFixture();
+  for (const url of ['/recommend', '/recommend?region=']) {
+    assertFailure(await fixture.request(url), 400, 'bad-request');
+  }
+  assert.deepEqual(fixture.calls, []);
+});
+
+test('API 설정이 없으면 지역과 관계없이 404이고 상태에는 기본 키만 있다', async () => {
+  const fixture = createFixture({ recoApi: null });
+  for (const url of ['/recommend?region=검암', '/recommend']) {
+    assertFailure(await fixture.request(url), 404, 'not-found');
+  }
+  assert.deepEqual(await health(fixture), { ok: true });
+  assert.deepEqual(fixture.calls, []);
+});
+
+for (const [name, route, label] of [
+  ['503 응답', () => new Response('', { status: 503 }), 'http-503'],
+  ['잘못된 모양', () => Response.json({ regions: 'x' }), 'shape'],
+]) {
+  test(`지역 목록의 ${name}는 추천을 조회하지 않고 503으로 답한다`, async () => {
+    const fixture = createFixture({ routes: { regions: route } });
+    assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+    assert.equal(regionCalls(fixture).length, 1);
+    assert.equal(pickCalls(fixture).length, 0);
+    assert.deepEqual((await health(fixture)).recommend.regions,
+      { count: null, loadedAt: null, error: label });
+  });
+}
+
+test('지역 목록은 여러 지역이 공유하고 5분 뒤 다시 읽는다', async () => {
+  const fixture = createFixture();
+  assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+  fixture.tick(2 * MINUTE);
+  assert.equal((await fixture.request('/recommend?region=서울역')).status, 200);
+  fixture.tick(2 * MINUTE);
+  assertFailure(await fixture.request('/recommend?region=없는곳'), 404, 'unknown-region');
+  assert.equal(regionCalls(fixture).length, 1);
+  assert.equal(pickCalls(fixture).length, 2);
+  fixture.tick(MINUTE);
+  await fixture.request('/recommend?region=검암');
+  await setImmediate();
+  assert.equal(regionCalls(fixture).length, 2);
+});
+
+test('추천은 5분간 재사용하고 갱신 요청에는 옛 값과 받은 시각을 돌려준다', async () => {
+  const fixture = createFixture();
+  const get = () => fixture.request('/recommend?region=검암');
+  const first = await get();
+  fixture.tick(5 * MINUTE - 1);
+  assert.deepEqual((await get()).body, first.body);
+  assert.equal(pickCalls(fixture).length, 1);
+  fixture.routes.pick = () => Response.json({ ...PICK, categories: ['국밥'], message: '새 추천' });
+  fixture.tick(1);
+  assert.deepEqual((await get()).body, first.body);
+  await setImmediate();
+  assert.equal(pickCalls(fixture).length, 2);
+  const refreshed = await get();
+  assert.equal(refreshed.status, 200);
+  assert.deepEqual(refreshed.body, {
+    ...first.body, categories: ['국밥'], message: '새 추천',
+    updatedAt: new Date(START + 5 * MINUTE).toISOString(),
+  });
+  assert.equal(pickCalls(fixture).length, 2);
+});
+
+test('동시에 온 첫 추천 요청 둘은 API 요청 한 건을 공유한다', async () => {
+  const pending = Promise.withResolvers();
+  const fixture = createFixture({ routes: { pick: () => pending.promise } });
+  const first = fixture.request('/recommend?region=검암');
+  const second = fixture.request('/recommend?region=검암');
+  await setImmediate();
+  assert.equal(pickCalls(fixture).length, 1);
+  pending.resolve(Response.json(PICK));
+  const results = await Promise.all([first, second]);
+  assert.equal(results[0].status, 200);
+  assert.deepEqual(results[0].body, results[1].body);
+  assert.equal(regionCalls(fixture).length, 1);
+  assert.equal(pickCalls(fixture).length, 1);
+});
+
+test('같은 날 API 실패 때 옛 추천과 상태를 유지하고 오류만 기록한다', async () => {
+  const fixture = createFixture();
+  const first = await fixture.request('/recommend?region=검암');
+  fixture.routes.pick = () => new Response('', { status: 503 });
+  fixture.tick(5 * MINUTE);
+  const stale = await fixture.request('/recommend?region=검암');
+  assert.equal(stale.status, 200);
+  assert.deepEqual(stale.body, first.body);
+  await setImmediate();
+  assert.deepEqual((await health(fixture)).recommend.picks.검암, {
+    state: 'ready', weatherClass: 'cold', count: 4,
+    receivedAt: new Date(START).toISOString(), error: 'http-503',
+  });
+  assert.deepEqual((await fixture.request('/recommend?region=검암')).body, first.body);
+});
+
+test('정상으로 받은 추천 없음은 읽어 둔 추천을 덮어쓴다', async () => {
+  const fixture = createFixture();
+  const first = await fixture.request('/recommend?region=검암');
+  fixture.routes.pick = () => Response.json({
+    ...PICK, state: 'pending', categories: [], message: null, weather_class: null,
+  });
+  fixture.tick(5 * MINUTE);
+  const stale = await fixture.request('/recommend?region=검암');
+  assert.equal(stale.status, 200);
+  assert.deepEqual(stale.body, first.body);
+  await setImmediate();
+  assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+  assert.deepEqual((await health(fixture)).recommend.picks.검암, {
+    state: 'pending', weatherClass: null, count: 0,
+    receivedAt: new Date(START + 5 * MINUTE).toISOString(), error: null,
+  });
+});
+
+test('서울 자정을 넘기면 5분 안의 어제 추천도 버리고 오늘 지역만 기록한다', async () => {
+  const start = Date.parse('2026-12-15T14:58:00.000Z');
+  const fixture = createFixture({ start });
+  assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+  assert.equal((await fixture.request('/recommend?region=서울역')).status, 200);
+  fixture.tick(2 * MINUTE);
+  assert.deepEqual((await health(fixture)).recommend.picks, {});
+  fixture.routes.pick = () => Response.json({ ...PICK, date: '2026-12-16', categories: ['국밥'] });
+  const result = await fixture.request('/recommend?region=검암');
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body.categories, ['국밥']);
+  assert.equal(result.body.updatedAt, new Date(start + 2 * MINUTE).toISOString());
+  assert.equal(pickCalls(fixture).filter(({ url }) => new URL(url).searchParams.get('region') === '검암').length, 2);
+  assert.deepEqual(Object.keys((await health(fixture)).recommend.picks), ['검암']);
+});
+
+for (const [name, route, label] of [
+  ['API 실패', () => new Response('', { status: 503 }), 'http-503'],
+  ['어제 응답', () => Response.json(PICK), 'date-mismatch'],
+]) {
+  test(`서울 자정 뒤 ${name}에는 어제 캐시를 내보내지 않는다`, async () => {
+    const fixture = createFixture({ start: Date.parse('2026-12-15T14:58:00.000Z') });
+    assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+    fixture.tick(2 * MINUTE);
+    fixture.routes.pick = route;
+    assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+    assert.equal(pickCalls(fixture).length, 2);
+    assert.equal((await health(fixture)).recommend.picks.검암.error, label);
+  });
+}
+
+test('추천 실패 로그는 토큰과 제어문자를 가리고 응답과 상태에는 노출하지 않는다', async () => {
   const errors = [];
   const fixture = createFixture({
-    tagStore: { read: async () => {
-      if (++attempts === 1) throw new Error('일시 오류');
-      return {};
-    } },
-    logger: { error: (error) => errors.push(error.message) },
+    routes: { pick: () => { throw new Error('connect failed test-token-0123456789\nretry'); } },
+    logger: { error: (line) => errors.push(line) },
   });
-  assert.deepEqual((await fixture.request('/foo')).body, { ok: false, reason: 'not-found' });
-  assert.equal((await fixture.request('/foo')).status, 404);
-  const failure = await fixture.request('/health');
-  assert.equal(failure.status, 500);
-  assert.deepEqual(failure.body, { ok: false, reason: 'internal-error' });
-  assert.equal((await fixture.request('/health')).status, 200);
-  assert.deepEqual(errors, ['일시 오류']);
+  const result = await fixture.request('/recommend?region=검암');
+  assertFailure(result, 503, 'recommend-unavailable');
+  assert.deepEqual(errors, ['[recommend] 검암 추천 실패: network connect failed *** retry']);
+  assert.equal(JSON.stringify(result.body).includes(TOKEN), false);
+  const state = JSON.stringify(await health(fixture));
+  assert.equal(state.includes(TOKEN), false);
+  assert.equal(state.includes(API), false);
+  assert.equal(state.includes('connect failed'), false);
+});
+
+test('지역 목록 실패 로그도 토큰을 가리고 응답과 상태에는 노출하지 않는다', async () => {
+  const errors = [];
+  const fixture = createFixture({
+    routes: { regions: () => { throw new Error('connect failed test-token-0123456789\nretry'); } },
+    logger: { error: (line) => errors.push(line) },
+  });
+  const result = await fixture.request('/recommend?region=검암');
+  assertFailure(result, 503, 'recommend-unavailable');
+  assert.deepEqual(errors, ['[recommend] 지역 목록 실패: network connect failed *** retry']);
+  assert.equal(JSON.stringify(result.body).includes(TOKEN), false);
+  assert.equal(JSON.stringify(await health(fixture)).includes(TOKEN), false);
+});
+
+for (const [name, logger] of [
+  ['함수가 없어도', {}],
+  ['함수가 예외를 던져도', { error() { throw new Error('기록 실패'); } }],
+]) {
+  test(`오류 로그 ${name} API 실패는 503으로 끝난다`, async () => {
+    const fixture = createFixture({ logger, routes: { pick: () => { throw new Error('연결 실패'); } } });
+    assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+  });
+}
+
+test('옛 설정은 무시하고 API에 등록된 지역만 추천하며 옛 상태 필드는 없다', async () => {
+  const fixture = createFixture({ config: LEGACY_CONFIG });
+  assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+  assertFailure(await fixture.request('/recommend?region=을지로'), 404, 'unknown-region');
+  assert.equal(pickCalls(fixture).length, 1);
+  assert.ok(fixture.calls.every(({ url }) => url.startsWith('http://api.test/')));
+  const body = await health(fixture);
+  for (const field of LEGACY_HEALTH_FIELDS) assert.equal(Object.hasOwn(body, field), false, field);
+});
+
+test('옛 기록 경로는 쿼리와 인증 머리말을 보내도 404다', async () => {
+  const fixture = createFixture({ config: LEGACY_CONFIG });
+  for (const [url, options] of [
+    ['/logs', {}], ['/logs?token=xxxxxxxxxxxxxxxx', {}],
+    ['/logs', { headers: { authorization: 'Bearer xxxxxxxxxxxxxxxx' } }],
+  ]) {
+    assertFailure(await fixture.request(url, options), 404, 'not-found');
+  }
+  assert.deepEqual(fixture.calls, []);
+});
+
+test('상태는 최초 빈 값과 마지막 지역·추천 상태를 공개하고 가게 키 순서를 지킨다', async () => {
+  const fixture = createFixture();
+  assert.deepEqual(await health(fixture), {
+    ok: true, recommend: { regions: { count: null, loadedAt: null, error: null }, picks: {} },
+  });
+  assert.deepEqual(fixture.calls, []);
+  await fixture.request('/recommend?region=검암');
+  assert.deepEqual(await health(fixture), {
+    ok: true, recommend: {
+      regions: { count: 2, loadedAt: new Date(START).toISOString(), error: null },
+      picks: { 검암: {
+        state: 'ready', weatherClass: 'cold', count: 4,
+        receivedAt: new Date(START).toISOString(), error: null,
+      } },
+    },
+  });
+  const both = createFixture({ readStoreRows: () => assert.fail('상태 조회는 DB를 읽으면 안 된다') });
+  assert.deepEqual(Object.keys(await health(both)), ['ok', 'stores', 'recommend']);
+  assert.deepEqual(both.calls, []);
+});
+
+test('사전 요청·지원하지 않는 메서드·없는 경로·잘못된 주소를 공통 처리한다', async () => {
+  const errors = [];
+  const fixture = createFixture({ logger: { error: (error) => errors.push(error) } });
+  const options = await fixture.request('/recommend', { origin: ORIGIN, method: 'OPTIONS' });
+  assert.equal(options.status, 204);
+  assert.equal(options.body, undefined);
+  assert.equal(options.headers['Access-Control-Allow-Origin'], ORIGIN);
+  assert.equal(options.headers['Access-Control-Allow-Methods'], 'GET, OPTIONS');
+  const post = await fixture.request('/recommend', { method: 'POST' });
+  assertFailure(post, 405, 'method-not-allowed');
+  assert.equal(post.headers.Allow, 'GET, OPTIONS');
+  assertFailure(await fixture.request('/foo'), 404, 'not-found');
+  assertFailure(await fixture.request('http://['), 500, 'internal-error');
+  assert.equal(errors.length, 1);
+  assert.deepEqual(fixture.calls, []);
 });
 
 test('모르는 지역 로그의 제어문자와 길이를 제한하고 10분간 중복을 막는다', async () => {
@@ -259,21 +420,11 @@ test('모르는 지역 로그의 제어문자와 길이를 제한하고 10분간
   await request();
   fixture.tick(10 * MINUTE - 1);
   await request();
-  const expected = '좌표 없음: 가  ' + '나'.repeat(37);
+  const expected = '등록되지 않은 지역: 가  ' + '나'.repeat(37);
   assert.deepEqual(warnings, [expected]);
   fixture.tick(1);
   await request();
   assert.deepEqual(warnings, [expected, expected]);
-});
-
-test('서울 자정이 지나면 TTL 안의 어제 날씨도 반환하지 않는다', async () => {
-  const fixture = createFixture({ start: '2026-11-26T14:59:00Z' });
-  const get = () => fixture.request('/recommend?region=검암');
-  assert.equal((await get()).status, 200);
-  fixture.tick(MINUTE);
-  fixture.failures.add('weather');
-  assert.deepEqual((await get()).body, { ok: false, reason: 'weather-unavailable' });
-  assert.deepEqual(fixture.requests, ['weather', 'sheet', 'weather']);
 });
 
 test('모르는 지역은 최근 200개 경고만 기억한다', async () => {
@@ -286,215 +437,5 @@ test('모르는 지역은 최근 200개 경고만 기억한다', async () => {
   assert.equal(warnings.length, 201);
   await fixture.request('/recommend?region=가짜0');
   assert.equal(warnings.length, 202);
-  assert.equal(warnings.at(-1), '좌표 없음: 가짜0');
-});
-
-test('기본 추천은 백그라운드 작업 하나만 시작하고 같은 날씨에서는 AI 결과를 재사용한다', async () => {
-  const pending = Promise.withResolvers();
-  const prompts = [];
-  const fixture = createFixture({
-    classifier: 'off', recommender: {}, classify: (prompt) => {
-      prompts.push(prompt);
-      return pending.promise;
-    },
-  });
-  const url = '/recommend?region=검암';
-  const results = await Promise.all(Array.from({ length: 12 }, () => fixture.request(url)));
-  assert.equal(prompts.length, 1);
-  assert.ok(results.every(({ body }) => body.source === 'rule'));
-  pending.resolve('{"categories":["없는업종","돈까스","국밥"],"message":"뜨끈한 국밥 어때?"}');
-  await setImmediate();
-  const { body } = await fixture.request(url);
-  assert.equal(body.source, 'ai');
-  assert.equal(body.message, '뜨끈한 국밥 어때?');
-  assert.equal(body.weather.badge, '☔ 오늘 비');
-  assert.deepEqual(body.categories, ['국밥', '돈까스']);
-
-  fixture.setWeather({ apparent_temperature: [11] });
-  fixture.tick(30 * MINUTE);
-  await fixture.request(url);
-  await setImmediate();
-  assert.equal((await fixture.request(url)).body.source, 'ai');
-  assert.equal(prompts.length, 1);
-  const health = (await fixture.request('/health')).body;
-  assert.equal(health.lastRecommendError, null);
-  assert.deepEqual(health.recommendations, { 검암: { key: '2026-11-26|rain', source: 'ai', attempts: 1, error: null } });
-});
-
-test('날씨 분류가 바뀌거나 서울 자정을 넘기면 새 키로 작업한다', async () => {
-  let calls = 0;
-  const fixture = createFixture({
-    classifier: 'off', recommender: {}, start: '2026-11-26T14:00:00Z',
-    classify: () => { calls += 1; return '{"categories":["돈까스"]}'; },
-  });
-  const get = () => fixture.request('/recommend?region=검암');
-  await get();
-  await setImmediate();
-  fixture.setWeather({ precipitation_probability: [0] });
-  fixture.tick(30 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal((await get()).body.source, 'rule');
-  await setImmediate();
-  assert.equal((await get()).body.source, 'ai');
-  assert.equal(calls, 2);
-  fixture.tick(30 * MINUTE);
-  assert.deepEqual((await fixture.request('/health')).body.recommendations, {});
-  assert.equal((await get()).body.source, 'rule');
-  await setImmediate();
-  assert.equal((await get()).body.source, 'ai');
-  assert.equal(calls, 3);
-  assert.equal((await fixture.request('/health')).body.recommendations.검암.key, '2026-11-27|mild');
-});
-
-test('추천 실패는 30분 간격으로 같은 키에 하루 세 번까지만 시도한다', async () => {
-  let calls = 0;
-  const fixture = createFixture({
-    classifier: 'off', recommender: {}, classify: () => { calls += 1; throw new Error('실패'.repeat(100)); },
-  });
-  const get = async () => {
-    assert.equal((await fixture.request('/recommend?region=검암')).body.source, 'rule');
-    await setImmediate();
-  };
-  await get();
-  fixture.tick(30 * MINUTE - 1);
-  await get();
-  assert.equal(calls, 1);
-  fixture.tick(1);
-  await get();
-  assert.equal(calls, 2);
-  fixture.tick(30 * MINUTE);
-  await get();
-  assert.equal(calls, 3);
-  fixture.tick(60 * MINUTE);
-  await get();
-  assert.equal(calls, 3);
-  const health = (await fixture.request('/health')).body;
-  assert.equal(health.lastRecommendError.length, 120);
-  assert.deepEqual(health.recommendations.검암, { key: '2026-11-26|rain', source: 'rule', attempts: 3, error: '실패'.repeat(60) });
-});
-
-test('시작 미리 돌리기와 요청 및 태그 분류가 겹쳐도 CLI 작업은 직렬이다', async () => {
-  const calls = [];
-  let active = 0;
-  const fixture = createFixture({
-    recommender: {}, classify: async (prompt) => {
-      const deferred = Promise.withResolvers();
-      const type = prompt.startsWith('너는 점심 메뉴 업종 분류기') ? 'tags' : 'pick';
-      calls.push({ ...deferred, type });
-      assert.equal(++active, 1);
-      try {
-        return await deferred.promise;
-      } finally {
-        active -= 1;
-      }
-    },
-  });
-  fixture.warmUp();
-  const result = await fixture.request('/recommend?region=검암');
-  assert.equal(result.body.source, 'rule');
-  await setImmediate();
-  for (let i = 0; i < 3; i += 1) {
-    assert.equal(calls.length, i + 1);
-    calls[i].resolve(calls[i].type === 'tags'
-      ? '{"마라탕":["warm_soup"]}' : '{"categories":["국밥","쌀국수"]}');
-    await setImmediate();
-  }
-  assert.deepEqual(calls.map(({ type }) => type).sort(), ['pick', 'pick', 'tags']);
-  assert.equal(active, 0);
-  assert.equal((await fixture.request('/recommend?region=을지로')).body.source, 'ai');
-});
-
-test('시트에서 사라진 업종을 걸러내고 전부 사라지면 새 추천을 시작한다', async () => {
-  let calls = 0;
-  const fixture = createFixture({
-    classifier: 'off', recommender: {}, classify: () => ++calls === 1
-      ? '{"categories":["국밥","돈까스"],"message":""}' : '{"categories":["마라탕"]}',
-  });
-  const get = async () => (await fixture.request('/recommend?region=검암')).body;
-  await get();
-  await setImmediate();
-  fixture.setCsv(CSV.split('\n').filter((line) => !line.includes('국밥')).join('\n'));
-  fixture.tick(10 * MINUTE);
-  await get();
-  await setImmediate();
-  const partial = await get();
-  assert.deepEqual(partial.categories, ['돈까스']);
-  assert.equal(partial.message, '비 오는 날엔 국물이나 튀김 어때요?');
-  assert.equal(calls, 1);
-  fixture.setCsv(CSV.split('\n').filter((line) => !/국밥|돈까스/.test(line)).join('\n'));
-  fixture.tick(10 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal((await get()).source, 'rule');
-  await setImmediate();
-  assert.deepEqual((await get()).categories, ['마라탕']);
-  assert.equal(calls, 2);
-});
-
-test('추천을 끄면 워밍업과 요청에서 추천 CLI를 호출하지 않는다', async () => {
-  let calls = 0;
-  const fixture = createFixture({ classifier: 'off', classify: () => { calls += 1; } });
-  fixture.warmUp();
-  assert.deepEqual(fixture.requests, []);
-  assert.equal((await fixture.request('/recommend?region=검암')).body.source, 'rule');
-  await setImmediate();
-  assert.equal(calls, 0);
-});
-
-test('시작할 때 날씨 조회에 실패하면 조용히 넘기고 이후 요청에서 AI 추천을 준비한다', async () => {
-  let calls = 0;
-  const fixture = createFixture({
-    classifier: 'off', recommender: {}, classify: () => { calls += 1; return '{"categories":["국밥"]}'; },
-  });
-  fixture.failures.add('weather');
-  fixture.warmUp();
-  await setImmediate();
-  assert.equal(calls, 0);
-  fixture.failures.clear();
-  fixture.tick(5 * MINUTE);
-  assert.equal((await fixture.request('/recommend?region=검암')).body.source, 'rule');
-  await setImmediate();
-  assert.equal(calls, 1);
-  assert.equal((await fixture.request('/recommend?region=검암')).body.source, 'ai');
-});
-
-test('안전장치로 전부 제외되면 규칙으로 답하고 성공한 재시도는 오류를 지운다', async () => {
-  const tags = { 냉면: ['cold'], 국밥: ['warm_soup'] };
-  let calls = 0;
-  const fixture = createFixture({
-    recommender: {}, classifier: 'off', csv: CSV + '\n다섯째,냉면,검암',
-    tagStore: { read: async () => tags },
-    classify: () => ++calls === 1 ? '{"categories":["냉면"]}' : '{"categories":["국밥"]}',
-  });
-  const get = async () => (await fixture.request('/recommend?region=검암')).body;
-  await get();
-  await setImmediate();
-  assert.deepEqual((await get()).categories, ['국밥']);
-  assert.equal((await get()).source, 'rule');
-  assert.match((await fixture.request('/health')).body.lastRecommendError, /날씨에 맞는 추천 업종 없음/);
-  fixture.tick(30 * MINUTE);
-  await get();
-  await setImmediate();
-  assert.equal((await get()).source, 'ai');
-  assert.equal((await fixture.request('/health')).body.lastRecommendError, null);
-});
-
-test('지역에 보낼 업종이 없으면 추천 작업을 시작하지 않는다', async () => {
-  let calls = 0;
-  const fixture = createFixture({
-    classifier: 'off', recommender: {},
-    csv: '가게명,업종,지역\n첫째,' + '면'.repeat(21) + ',검암',
-    classify: () => { calls += 1; },
-  });
-  assert.equal((await fixture.request('/recommend?region=검암')).body.source, 'rule');
-  await setImmediate();
-  assert.equal(calls, 0);
-});
-
-test('설명문이 붙은 업종 분류 결과도 JSON 객체에서 태그를 반영한다', async () => {
-  const fixture = createFixture({ classify: () => '여기 있어:\n{"마라탕":["warm_soup"]}\n끝' });
-  await fixture.request('/recommend?region=검암');
-  await setImmediate();
-  assert.equal((await fixture.request('/health')).body.untagged, 0);
+  assert.equal(warnings.at(-1), '등록되지 않은 지역: 가짜0');
 });

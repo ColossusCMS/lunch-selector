@@ -1,7 +1,3 @@
-const updatedAtFormatter = new Intl.DateTimeFormat('ko-KR', {
-  timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-});
-
 export function buildRecommendUrl(base, region) {
   return `${base}/recommend?region=${encodeURIComponent(region)}`;
 }
@@ -53,10 +49,6 @@ export async function fetchRecommendation(url, fetchFn = fetch, { timeout = 3000
 export function pickVisibleCategories(recommended, visible) {
   const categories = new Set(recommended);
   return visible.filter((category) => categories.has(category));
-}
-
-export function formatUpdatedAt(iso) {
-  return updatedAtFormatter.format(new Date(iso));
 }
 
 export function formatRecommendationAnnouncement(message, appliedCount) {

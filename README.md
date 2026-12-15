@@ -14,8 +14,8 @@ AI 메뉴 추천을 켜면 오늘 날씨에 어울리는 업종을 골라드려�
 ![Backend 선택 — AI 추천](https://img.shields.io/badge/Backend-%EC%84%A0%ED%83%9D_%28AI_%EC%B6%94%EC%B2%9C%29-2f9e44)
 ![No Build](https://img.shields.io/badge/Build-없음-2f9e44)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-2f9e44)
-![Tests](https://img.shields.io/badge/tests-245_passing-2f9e44)
-![Version](https://img.shields.io/badge/version-v2.7-e8590c)
+![Tests](https://img.shields.io/badge/tests-295_passing-2f9e44)
+![Version](https://img.shields.io/badge/version-v2.8-e8590c)
 
 <img src="docs/images/demo.gif" alt="카드 안 룰렛이 상위 등급 공개 창으로 이어지고, 업종·등급 단서와 1순위 결과를 본 뒤 양쪽에서 축포가 터지며 결과 카드와 지도를 보여주는 모습" width="320">
 
@@ -44,11 +44,11 @@ AI 메뉴 추천을 켜면 오늘 날씨에 어울리는 업종을 골라드려�
 | 🚦 **혼잡도 표시** | 모든 결과 카드에 여유·보통·혼잡을 표시해 다음 후보로 갈지 판단할 수 있어요. 추첨 확률에는 영향을 주지 않아요. |
 | 📅 **정기휴무 자동 제외** | 시트에 `월`, `토,일`, `토요일 일요일`처럼 편하게 적어두면 오늘 쉬는 곳은 후보에서 빠지고 화면 아래에 따로 알려줘요. |
 | 👥 **지역 · 그룹 · 업종 필터** | 먼저 지역을 고르고 3층/4층처럼 그룹을 고르거나 [전체]로 볼 수 있고, 업종은 여러 개 골라 OR로 걸러요. 한 가게가 여러 그룹·업종에 속할 수 있어요. |
-| 🤖 **AI 메뉴 추천** | 제목 아래 `추천` 줄에서 켤 수 있고, 기본값은 꺼짐이에요. AI는 지역별 점심시간 날씨를 보고 업종 2~6개와 한 줄 문구를 골라요. 무난한 날에도 추천하고, 메뉴는 날마다 조금씩 달라질 수 있어요. AI 결과가 준비되지 않거나 실패하면 날씨 규칙으로 답하고, 안내 아래 작은 글씨에 출처를 표시해요. 추천을 꺼둬도 비·더위·추위에는 날씨 배지가 보이고, 업종은 언제든 직접 바꿀 수 있어요. |
+| 🤖 **AI 메뉴 추천** | 제목 아래 `추천` 줄에서 켤 수 있고, 기본값은 꺼짐이에요. 날씨 추천 서비스(ai-selector-module)가 지역별 점심시간 예보를 보고 미리 만든 업종과 한 줄 문구를 보여줘요. 추천이 없는 날에는 추천 줄이 숨고, 추천을 꺼둬도 추천이 있는 날 비·눈·더위·추위에는 날씨 배지가 보여요. 업종은 언제든 직접 바꿀 수 있어요. |
 | 📣 **공지 · 의견 보내기** | 시트에서 관리하는 공지를 접속할 때 차례로 보여드려요. 공지마다 `오늘 하루 안 보기`와 `다시 띄우지 않기`를 고를 수 있어요. AI 추천을 켜고 처음 룰렛 결과를 보면 피드백 창이 한 번 뜨고, 이후에는 하단 `의견 보내기` 버튼에서 서비스 전반에 대한 별점과 의견을 보낼 수 있어요. |
 | 🗺️ **지도에 1·2·3순위 표시** | 주소를 좌표로 바꿔 순위 핀을 찍고, 세 곳이 한 화면에 들어오게 맞춰요. 카드마다 카카오맵 바로가기가 있어 휴대폰에서 바로 길찾기로 이어져요. |
 | ☕ **점심 ↔ 카페 전환** | 같은 양식의 시트 탭만 하나 더 만들면, 버튼 하나로 "오늘 카페 어디 가지?"가 돼요. |
-| ✏️ **누구나 고치는 목록** | 가게 목록은 구글 시트예요. 개발자가 아니어도 시트만 고치면 몇 분 안에 반영돼요. |
+| ✏️ **누구나 고치는 목록** | 가게 목록은 추천 서버의 DB에서 읽어요. 시트는 그대로 편집 창구로 쓰고, 고친 내용을 DB에 반영해야 사이트에 보여요. 서버가 멈추면 시트를 읽어요. |
 | 🌗 **테마 · 접근성** | 오른쪽 위에서 🖥️ 시스템 · ☀️ 라이트 · 🌙 다크를 고를 수 있고, 고른 테마는 기억해요. 움직임 줄이기 설정을 존중하고, 화면 낭독기에는 회전 중 이름이 아닌 최종 결과만 읽어줘요. |
 
 ## 📸 화면
@@ -90,7 +90,7 @@ AI 메뉴 추천을 켜면 오늘 날씨에 어울리는 업종을 골라드려�
     <th>의견 보내기</th>
   </tr>
   <tr>
-    <td><img src="docs/images/ai-recommend.png" alt="점심 화면에서 AI 추천을 켜 안내 문구와 서울 시각 갱신 표시, 자동 선택된 업종 칩이 보이는 모습" width="240"></td>
+    <td><img src="docs/images/ai-recommend.png" alt="점심 화면에서 AI 추천을 켜 안내 문구와 자동 선택된 업종 칩이 보이는 모습" width="240"></td>
     <td><img src="docs/images/notice.png" alt="점심 화면 위에 열린 AI 메뉴 추천 베타 공지와 오늘 하루 안 보기 및 다시 띄우지 않기 버튼" width="240"></td>
     <td><img src="docs/images/feedback.png" alt="전반적인 만족도와 뽑힌 결과에 각각 별을 고르고 별점 설명이 표시된 의견 보내기 창" width="240"></td>
   </tr>
@@ -98,7 +98,7 @@ AI 메뉴 추천을 켜면 오늘 날씨에 어울리는 업종을 골라드려�
 
 ## ⚙️ 어떻게 동작하나요
 
-룰렛과 필터는 별도 서버 없이 브라우저에서 돌아가요. 정적 파일은 GitHub Pages가, 데이터는 구글 시트가, 지도는 카카오가 맡아요. AI 메뉴 추천을 사용하려면 리눅스 서버에 선택형 추천 서버를 띄워요. Docker에서 Node 22의 내장 HTTP 서버로 실행하고, Open-Meteo와 Claude Code CLI를 사용해요. 외부 npm 패키지는 필요 없어요.
+룰렛과 필터는 별도 서버 없이 브라우저에서 돌아가요. 정적 파일은 GitHub Pages가, 가게 목록은 MariaDB가, 평점·공지는 구글 시트가, 지도는 카카오가 맡아요. AI 메뉴 추천을 사용하려면 리눅스 서버에 선택형 추천 서버를 띄워요. 이 서버는 가게 목록도 내어 주고, 목록을 받지 못하면 사이트는 시트 CSV를 읽어요. Docker에서 Node 22의 내장 HTTP 서버로 실행하고, 추천은 내부망의 날씨 추천 API(ai-selector-module)에서 받아 와요. DB 연결에 `mysql2` 하나를 써요.
 
 ```mermaid
 flowchart LR
@@ -134,29 +134,13 @@ flowchart LR
     K -- "좌표 · 핀" --> A
 ```
 
-브라우저는 지역이 정해지면 추천 API에 날씨와 업종을 요청해요. 서버는 해당 지역의 결과를 먼저 메모리에서 찾고, 결과가 준비되기 전에는 날씨 규칙으로 바로 답해요.
+브라우저는 지역이 정해지면 추천 API에 날씨와 업종을 요청해요. 서버는 지역별로 5분 동안 받아 둔 값을 쓰고, 없으면 날씨 추천 API에서 그 지역의 오늘 점심 추천을 받아 와요. 추천이 없는 날에는 추천 줄을 숨겨요.
 
 ```mermaid
 flowchart LR
-    Browser["브라우저"] -- "GET /recommend" --> API
-    OpenMeteo["Open-Meteo"] --> Weather
-    Lunch["점심 시트 CSV"] --> Categories
-    subgraph Server["선택형 AI 추천 서버"]
-        Weather["점심시간 날씨 판정"]
-        Categories["지역 업종 목록"]
-        API["추천 응답"]
-        AI["Claude Code CLI<br/>업종 · 문구 선택"]
-        Cache[("메모리 캐시<br/>지역 · 날짜 · 날씨 분류")]
-        Rule["날씨 규칙 추천"]
-        Weather --> AI
-        Categories --> AI
-        Weather --> Rule
-        Categories --> Rule
-        AI --> Cache
-        Cache -- "AI 결과" --> API
-        Rule -- "AI 결과가 준비되기 전" --> API
-    end
-    API -- "출처 · 업종 · 안내 문구" --> Browser
+    Browser["브라우저"] -- "GET /recommend" --> Server["추천 서버<br/>지역 목록 · 추천 캐시 5분"]
+    Server -- "GET /v1/regions · /v1/pick" --> API["날씨 추천 API<br/>ai-selector-module"]
+    Server -- "업종 · 문구 · 날씨 배지" --> Browser
 ```
 
 ## 🧠 고민했던 것들
@@ -265,6 +249,8 @@ v2.5에서는 AI가 업종과 한 줄 문구를 직접 골라요. 날짜에 따�
 - 실패한 작업은 30분 뒤 다시 시도할 수 있고, 같은 지역·날짜·날씨 분류 조합은 하루 최대 3번만 시도해요.
 - 프롬프트의 시트 데이터는 업종 이름만 전달해요. CLI의 도구를 끄고, 결과 업종은 보낸 목록과 대조하고, 안내 문구는 길이를 제한해요.
 
+v2.8부터는 날씨 수집과 AI 추천을 별도 서비스(ai-selector-module)로 옮겼어요. 그쪽이 하루 일정에 따라 지역별 추천을 미리 만들어 두고, 이 서버는 그 값을 받아 화면에 맞게 바꿔 건네기만 해요.
+
 </details>
 
 <details>
@@ -302,9 +288,9 @@ v2.5에서는 AI가 업종과 한 줄 문구를 직접 골라요. 날짜에 따�
 | 영역 | 사용한 것 |
 |---|---|
 | 화면 | HTML · CSS (커스텀 프로퍼티로 라이트/다크 토큰) · Vanilla JS ES Modules |
-| 데이터 | Google Sheets "웹에 게시" CSV, 직접 작성한 RFC 4180 CSV 파서, 평가 기록은 Google Forms |
+| 데이터 | 가게 목록은 MariaDB(추천 서버 경유, 실패 시 시트 CSV), Google Sheets "웹에 게시" CSV, 직접 작성한 RFC 4180 CSV 파서, 평가 기록은 Google Forms |
 | 지도 | Kakao Maps JavaScript SDK (지도 · 주소 검색) |
-| AI 추천 서버 | Node 22 `node:http` (외부 npm 패키지 없음) · Open-Meteo · Claude Code CLI (`claude -p`) · Docker |
+| AI 추천 서버 | Node 22 `node:http` · mysql2 · 날씨 추천 API(ai-selector-module) · Docker |
 | 테스트 | Node 내장 테스트 러너 `node:test` (외부 의존성 0) |
 | 배포 | GitHub Pages (빌드 단계 없음) |
 
@@ -318,7 +304,7 @@ lunch-selector/
 │  ├─ config.js        # 시트 주소 · 모드 · 카카오 키 · 추천·공지·폼 설정
 │  ├─ csv.js           # CSV 파서
 │  ├─ stores.js        # 행 → 가게 정규화 (휴무·다중 값 파싱)
-│  ├─ data.js          # 불러오기 (10초 제한 시간, 최신 요청만 반영)
+│  ├─ data.js          # 서버 → 시트 순서로 불러오기 (시트 10초 제한 시간, 최신 요청만 반영)
 │  ├─ select.js        # 지역·그룹·업종·휴무 필터, 추첨
 │  ├─ rating.js        # 평점 집계 · 카드 등급 · 평가 시점 판정
 │  ├─ exclude.js       # 기기별 제외 기록 만료 · 후보 제외 · 전부 제외 시 대체
@@ -329,26 +315,23 @@ lunch-selector/
 │  ├─ sound.js         # Web Audio 합성 효과음 · 재생/정지
 │  ├─ map.js           # 지오코딩 캐시 · 지도 핀 · 카카오맵 링크
 │  ├─ theme.js         # 시스템 · 라이트 · 다크 테마
-│  ├─ recommend.js     # 추천 API 응답 · 시간 표시 · 업종 교집합
+│  ├─ recommend.js     # 추천 API 응답 · 업종 교집합
+│  ├─ store-server.js  # 가게 목록 서버 응답 검사 · 3초 제한
 │  ├─ notice.js        # 공지 CSV · 표시 기간 · 숨김 설정
 │  ├─ feedback.js      # 의견 보내기(피드백) 본문과 맥락
 │  ├─ dialogs.js       # 공지·피드백 창 및 공용 별점 버튼
 │  └─ app.js           # 화면 상태와 이벤트
 ├─ server/             # 선택형 AI 추천 서버
-│  ├─ index.js         # 설정 읽기 · HTTP 서버 시작 · 추천 미리 준비
-│  ├─ app.js           # /recommend · /health · CLI 대기열
-│  ├─ weather.js       # Open-Meteo 조회 · 점심시간 날씨 캐시
-│  ├─ sheet.js         # 점심 시트 CSV · 지역별 업종 캐시
+│  ├─ index.js         # 설정 읽기 · HTTP 서버 시작
+│  ├─ app.js           # /recommend · /stores · /health
+│  ├─ stores.js        # DB 행 → 가게 표 변환
+│  ├─ store-db.js      # MariaDB 조회 · 3초 제한
+│  ├─ reco.js          # 추천 API 응답 검사 · 날씨 분류 → 배지
+│  ├─ package.json     # 서버 전용 의존성
 │  ├─ cache.js         # 갱신 중 기존 값 재사용 · 실패 후 재시도
-│  ├─ rules.js         # 날씨 분류 · 배지 · 규칙 추천
-│  ├─ tags.js          # 업종 태그 검사 · 파일 저장
-│  ├─ recommender.js   # 추천 프롬프트 · 결과 검증 · 날씨 안전장치
-│  ├─ pick-jobs.js     # 추천 결과 캐시 · 작업 상태 · 재시도
-│  ├─ classifier.js    # Claude Code CLI 실행
 │  ├─ config.example.json # 서버 설정 예제
-│  ├─ Dockerfile       # Node 22 · Claude Code CLI 이미지
-│  ├─ compose.example.yml # 컨테이너 · 볼륨 · 상태 확인 예제
-│  └─ data/category-tags.json # 초기 업종 태그
+│  ├─ Dockerfile       # Node 22 이미지
+│  └─ compose.example.yml # 컨테이너 · 상태 확인 예제
 ├─ tests/              # node:test 단위 테스트 178개
 └─ docs/SETUP.md       # 설치·운영 가이드
 ```

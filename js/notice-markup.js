@@ -1,4 +1,4 @@
-import { httpsLink } from './notice.js?v=6b50fc8441a8';
+import { httpsLink } from './notice.js?v=e71ae46fb585';
 
 const KINDS = new Map([
   ['굵게', { type: 'style', tag: 'strong', className: 'notice-bold' }],

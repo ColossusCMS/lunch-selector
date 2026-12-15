@@ -1,0 +1,8 @@
+{
+  "name": "lunch-selector-server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mysql2": "3.26.7"
+  }
+}

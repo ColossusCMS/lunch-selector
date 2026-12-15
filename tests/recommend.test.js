@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  buildRecommendUrl, fetchRecommendation, formatRecommendationAnnouncement, formatUpdatedAt, parseRecommendation, pickVisibleCategories,
+  buildRecommendUrl, fetchRecommendation, formatRecommendationAnnouncement, parseRecommendation, pickVisibleCategories,
 } from '../js/recommend.js';
 
 const payload = {
@@ -70,11 +70,6 @@ test('교집합은 화면 순서를 유지하고 일치 항목이 없으면 비�
 test('추천 URL의 한글 지역을 인코딩한다', () => {
   assert.equal(buildRecommendUrl('https://example.com', '검암'),
     'https://example.com/recommend?region=%EA%B2%80%EC%95%94');
-});
-
-test('UTC 시각을 서울 시각으로 표시하며 자정은 00시다', () => {
-  assert.equal(formatUpdatedAt('2026-11-26T01:30:00.000Z'), '10:30');
-  assert.equal(formatUpdatedAt('2026-11-26T15:05:00Z'), '00:05');
 });
 
 test('추천 안내는 실제로 적용한 경우에만 적용 업종 수를 읽는다', () => {

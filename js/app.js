@@ -2,30 +2,30 @@
 
 import {
   APP_VERSION, ABOUT_URL, modes, initialMode, dataUrl, editUrl, KAKAO_MAP_KEY, RATING, ratingEnabled,
-  RECOMMEND_URL, RECOMMEND_MODE, PUBLISH_URL, NOTICE, FEEDBACK, feedbackEnabled,
-} from './config.js?v=6b50fc8441a8';
-import { loadStores, fetchCsvRows, createRequestCounter } from './data.js?v=6b50fc8441a8';
-import { listRegions, listGroups, listCategories, filterCandidates, closedToday, pickTop } from './select.js?v=6b50fc8441a8';
-import { celebrationPlan } from './celebrate-plan.js?v=6b50fc8441a8';
-import { celebrate, reducedMotion } from './animation.js?v=6b50fc8441a8';
-import { playFirstPick, showFirstPick } from './reveal.js?v=6b50fc8441a8';
-import { canReplay } from './reveal-plan.js?v=6b50fc8441a8';
-import { createSound } from './sound.js?v=6b50fc8441a8';
-import { createMap, kakaoLink } from './map.js?v=6b50fc8441a8';
-import { THEME_KEY, THEMES, parseTheme, applyTheme } from './theme.js?v=6b50fc8441a8';
+  RECOMMEND_URL, RECOMMEND_MODE, STORES_URL, PUBLISH_URL, NOTICE, FEEDBACK, feedbackEnabled,
+} from './config.js?v=e71ae46fb585';
+import { loadStoresWithFallback, fetchCsvRows, createRequestCounter } from './data.js?v=e71ae46fb585';
+import { listRegions, listGroups, listCategories, filterCandidates, closedToday, pickTop } from './select.js?v=e71ae46fb585';
+import { celebrationPlan } from './celebrate-plan.js?v=e71ae46fb585';
+import { celebrate, reducedMotion } from './animation.js?v=e71ae46fb585';
+import { playFirstPick, showFirstPick } from './reveal.js?v=e71ae46fb585';
+import { canReplay } from './reveal-plan.js?v=e71ae46fb585';
+import { createSound } from './sound.js?v=e71ae46fb585';
+import { createMap, kakaoLink } from './map.js?v=e71ae46fb585';
+import { THEME_KEY, THEMES, parseTheme, applyTheme } from './theme.js?v=e71ae46fb585';
 import { PICK_KEY, ratingKey, aggregateRatings, cardTier, formatStatLine, parsePick, pickStatus,
   buildRatingBody, applySendResults, dropIfSame, ratingModeLabel,
-  shouldCheckRatings, shouldRefreshRatings } from './rating.js?v=6b50fc8441a8';
+  shouldCheckRatings, shouldRefreshRatings } from './rating.js?v=e71ae46fb585';
 
-import { EXCLUDE_KEY, EXCLUDE_DAYS, readExcluded, withoutExcluded } from './exclude.js?v=6b50fc8441a8';
+import { EXCLUDE_KEY, EXCLUDE_DAYS, readExcluded, withoutExcluded } from './exclude.js?v=e71ae46fb585';
 
 import {
-  buildRecommendUrl, fetchRecommendation, formatRecommendationAnnouncement, formatUpdatedAt, pickVisibleCategories,
-} from './recommend.js?v=6b50fc8441a8';
+  buildRecommendUrl, fetchRecommendation, formatRecommendationAnnouncement, pickVisibleCategories,
+} from './recommend.js?v=e71ae46fb585';
 
-import { activeNotices, hideNotice, parseNotices, readHidden, todayInSeoul } from './notice.js?v=6b50fc8441a8';
-import { feedbackContext, shouldAutoPrompt } from './feedback.js?v=6b50fc8441a8';
-import { createStarControl, showFeedback, showNotice } from './dialogs.js?v=6b50fc8441a8';
+import { activeNotices, hideNotice, parseNotices, readHidden, todayInSeoul } from './notice.js?v=e71ae46fb585';
+import { feedbackContext, shouldAutoPrompt } from './feedback.js?v=e71ae46fb585';
+import { createStarControl, showFeedback, showNotice } from './dialogs.js?v=e71ae46fb585';
 
 const NOTICE_KEY = 'lunch-selector:notice-hidden';
 const FEEDBACK_KEY = 'lunch-selector:feedback-prompted';
@@ -81,9 +81,9 @@ const els = {
 };
 
 const state = {
-  /** @type {import('./config.js?v=6b50fc8441a8').Mode} */
+  /** @type {import('./config.js?v=e71ae46fb585').Mode} */
   mode: null,
-  /** @type {import('./stores.js?v=6b50fc8441a8').Store[]} */
+  /** @type {import('./stores.js?v=e71ae46fb585').Store[]} */
   stores: [],
   /** @type {string | null} null이면 지역 미선택, ''는 하위 호환 지역 */
   region: null,
@@ -530,7 +530,7 @@ function renderRecommendation({ pending = false } = {}) {
   els.recommendMessage.hidden = !result || !enabled;
   els.recommendSummary.textContent = enabled ? result?.message ?? '' : '';
   els.recommendDetails.textContent = result && enabled
-    ? `${result.source === 'ai' ? '🤖 AI 추천' : '날씨 기준'} · ${result.region} 점심시간 날씨${result.source === 'ai' ? ' 기준' : ''} · ${formatUpdatedAt(result.updatedAt)} 갱신`
+    ? `🤖 AI 추천 · ${result.region} 점심시간 날씨 기준`
     : '';
   if (!enabled || (!result && !pending)) els.recommendGuide.hidden = true;
 }
@@ -864,7 +864,8 @@ async function load() {
   els.includeExcluded.disabled = true;
   let stores;
   try {
-    stores = storeCache.get(mode.id) ?? (await loadStores(dataUrl(mode)));
+    stores = storeCache.get(mode.id)
+      ?? (await loadStoresWithFallback({ serverUrl: STORES_URL, modeId: mode.id, sheetUrl: dataUrl(mode) }));
   } catch (err) {
     if (!loads.isLatest(id)) return; // 그사이 새 불러오기가 시작됨
     console.error(err);
@@ -877,7 +878,7 @@ async function load() {
 
   const regions = listRegions(stores);
   if (regions.length === 0) {
-    setMessage('시트에 가게가 없어요');
+    setMessage('가게가 없어요');
     els.retry.hidden = false;
     return;
   }

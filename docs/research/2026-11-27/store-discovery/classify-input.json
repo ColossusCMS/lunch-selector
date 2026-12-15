@@ -1,0 +1,1622 @@
+[
+ {
+  "id": "32662583",
+  "place_name": "오마이스위티 검암점",
+  "category_name": "음식점 > 간식 > 제과,베이커리",
+  "road_address_name": "인천 서해구 검바위로 26",
+  "phone": "032-567-2603",
+  "place_url": "http://place.map.kakao.com/32662583",
+  "distance": 35
+ },
+ {
+  "id": "1580159943",
+  "place_name": "새참",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 검바위로 26",
+  "phone": "032-565-7902",
+  "place_url": "http://place.map.kakao.com/1580159943",
+  "distance": 35
+ },
+ {
+  "id": "1057108321",
+  "place_name": "파리바게뜨 검암역점",
+  "category_name": "음식점 > 간식 > 제과,베이커리 > 파리바게뜨",
+  "road_address_name": "인천 서해구 검바위로 26",
+  "phone": "032-564-8281",
+  "place_url": "http://place.map.kakao.com/1057108321",
+  "distance": 88
+ },
+ {
+  "id": "1793540899",
+  "place_name": "소노야 검암역점",
+  "category_name": "음식점 > 일식 > 돈까스,우동 > 소노야",
+  "road_address_name": "인천 서해구 검바위로 26",
+  "phone": "032-567-1035",
+  "place_url": "http://place.map.kakao.com/1793540899",
+  "distance": 88
+ },
+ {
+  "id": "883908154",
+  "place_name": "아라횟집",
+  "category_name": "음식점 > 한식 > 해물,생선 > 회",
+  "road_address_name": "인천 서해구 정서진로 651",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/883908154",
+  "distance": 214
+ },
+ {
+  "id": "932129938",
+  "place_name": "88토스트김밥&카페",
+  "category_name": "음식점 > 간식 > 토스트",
+  "road_address_name": "인천 서해구 승학로599번길 57",
+  "phone": "010-5077-8892",
+  "place_url": "http://place.map.kakao.com/932129938",
+  "distance": 340
+ },
+ {
+  "id": "929345790",
+  "place_name": "오부장치킨 검암점",
+  "category_name": "음식점 > 치킨",
+  "road_address_name": "인천 서해구 승학로495번길 4-1",
+  "phone": "032-568-5585",
+  "place_url": "http://place.map.kakao.com/929345790",
+  "distance": 345
+ },
+ {
+  "id": "26427338",
+  "place_name": "호식이두마리치킨 검암점",
+  "category_name": "음식점 > 치킨 > 호식이두마리치킨",
+  "road_address_name": "인천 서해구 승학로495번길 16",
+  "phone": "032-561-9985",
+  "place_url": "http://place.map.kakao.com/26427338",
+  "distance": 350
+ },
+ {
+  "id": "14719376",
+  "place_name": "검암 뒷고기&숯불꼼장어",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로495번길 4-1",
+  "phone": "032-565-1292",
+  "place_url": "http://place.map.kakao.com/14719376",
+  "distance": 353
+ },
+ {
+  "id": "1852083324",
+  "place_name": "고등어와갈치",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 승학로495번길 14",
+  "phone": "032-274-0809",
+  "place_url": "http://place.map.kakao.com/1852083324",
+  "distance": 359
+ },
+ {
+  "id": "13578789",
+  "place_name": "용화루",
+  "category_name": "음식점 > 중식 > 중국요리",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-564-0017",
+  "place_url": "http://place.map.kakao.com/13578789",
+  "distance": 379
+ },
+ {
+  "id": "1096216678",
+  "place_name": "본죽&비빔밥cafe 인천검암1지구점",
+  "category_name": "음식점 > 퓨전요리 > 퓨전한식 > 본죽&비빔밥cafe",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-562-8394",
+  "place_url": "http://place.map.kakao.com/1096216678",
+  "distance": 386
+ },
+ {
+  "id": "1020371669",
+  "place_name": "이화마라",
+  "category_name": "음식점 > 중식",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-568-1832",
+  "place_url": "http://place.map.kakao.com/1020371669",
+  "distance": 387
+ },
+ {
+  "id": "1879761594",
+  "place_name": "미태리 인천검암점",
+  "category_name": "음식점 > 양식 > 이탈리안 > 미태리",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-561-3357",
+  "place_url": "http://place.map.kakao.com/1879761594",
+  "distance": 389
+ },
+ {
+  "id": "2040265403",
+  "place_name": "이고식당",
+  "category_name": "음식점 > 술집 > 일본식주점",
+  "road_address_name": "인천 서해구 승학로 491",
+  "phone": "0502-5550-0942",
+  "place_url": "http://place.map.kakao.com/2040265403",
+  "distance": 390
+ },
+ {
+  "id": "19159978",
+  "place_name": "닭이봉춘천닭갈비 검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 닭요리",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "070-4406-5707",
+  "place_url": "http://place.map.kakao.com/19159978",
+  "distance": 390
+ },
+ {
+  "id": "26620413",
+  "place_name": "봉구비어 인천검암점",
+  "category_name": "음식점 > 술집 > 호프,요리주점 > 봉구비어",
+  "road_address_name": "인천 서해구 승학로495번길 4-6",
+  "phone": "032-563-2801",
+  "place_url": "http://place.map.kakao.com/26620413",
+  "distance": 390
+ },
+ {
+  "id": "8116545",
+  "place_name": "파리바게뜨 검암1지구점",
+  "category_name": "음식점 > 간식 > 제과,베이커리 > 파리바게뜨",
+  "road_address_name": "인천 서해구 승학로 493",
+  "phone": "032-561-8288",
+  "place_url": "http://place.map.kakao.com/8116545",
+  "distance": 391
+ },
+ {
+  "id": "1317091547",
+  "place_name": "오븐마루치킨 인천검암점",
+  "category_name": "음식점 > 치킨 > 오븐마루치킨",
+  "road_address_name": "인천 서해구 서곶로 543",
+  "phone": "032-561-5008",
+  "place_url": "http://place.map.kakao.com/1317091547",
+  "distance": 391
+ },
+ {
+  "id": "12330951",
+  "place_name": "와우왕불족발",
+  "category_name": "음식점 > 한식 > 육류,고기 > 족발,보쌈",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-562-7988",
+  "place_url": "http://place.map.kakao.com/12330951",
+  "distance": 392
+ },
+ {
+  "id": "879795771",
+  "place_name": "숯불에닭 검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 닭요리 > 숯불에닭",
+  "road_address_name": "인천 서해구 승학로 491",
+  "phone": "032-564-8856",
+  "place_url": "http://place.map.kakao.com/879795771",
+  "distance": 394
+ },
+ {
+  "id": "12163365",
+  "place_name": "배스킨라빈스 인천검암점",
+  "category_name": "음식점 > 간식 > 아이스크림 > 배스킨라빈스",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-562-3031",
+  "place_url": "http://place.map.kakao.com/12163365",
+  "distance": 394
+ },
+ {
+  "id": "8934911",
+  "place_name": "떡고을",
+  "category_name": "음식점 > 간식 > 떡,한과",
+  "road_address_name": "인천 서해구 승학로 491",
+  "phone": "032-563-4002",
+  "place_url": "http://place.map.kakao.com/8934911",
+  "distance": 396
+ },
+ {
+  "id": "17015311",
+  "place_name": "국수나무 인천검암점",
+  "category_name": "음식점 > 한식 > 국수 > 국수나무",
+  "road_address_name": "인천 서해구 승학로 491",
+  "phone": "0502-5553-6528",
+  "place_url": "http://place.map.kakao.com/17015311",
+  "distance": 397
+ },
+ {
+  "id": "305193904",
+  "place_name": "샐러드박스 검암점",
+  "category_name": "음식점 > 샐러드",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-566-7123",
+  "place_url": "http://place.map.kakao.com/305193904",
+  "distance": 398
+ },
+ {
+  "id": "1233161501",
+  "place_name": "금야레스토랑",
+  "category_name": "음식점 > 양식",
+  "road_address_name": "인천 서해구 서곶로 543",
+  "phone": "0507-1385-9732",
+  "place_url": "http://place.map.kakao.com/1233161501",
+  "distance": 398
+ },
+ {
+  "id": "23737879",
+  "place_name": "봉구스밥버거 검암점",
+  "category_name": "음식점 > 한식 > 주먹밥 > 봉구스밥버거",
+  "road_address_name": "인천 서해구 승학로 497",
+  "phone": "032-565-5689",
+  "place_url": "http://place.map.kakao.com/23737879",
+  "distance": 399
+ },
+ {
+  "id": "24074773",
+  "place_name": "함흥면옥",
+  "category_name": "음식점 > 한식 > 냉면",
+  "road_address_name": "인천 서해구 승학로495번길 4-10",
+  "phone": "032-563-5122",
+  "place_url": "http://place.map.kakao.com/24074773",
+  "distance": 401
+ },
+ {
+  "id": "2003032287",
+  "place_name": "검암동연탄집 Part2",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로495번길 3-11",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/2003032287",
+  "distance": 403
+ },
+ {
+  "id": "1697773032",
+  "place_name": "대박횟집",
+  "category_name": "음식점 > 한식 > 해물,생선 > 회",
+  "road_address_name": "인천 서해구 승학로 491",
+  "phone": "032-561-0201",
+  "place_url": "http://place.map.kakao.com/1697773032",
+  "distance": 405
+ },
+ {
+  "id": "406116129",
+  "place_name": "나들목참나무누룽지통닭구이 검암본점",
+  "category_name": "음식점 > 치킨",
+  "road_address_name": "인천 서해구 승학로495번길 4-14",
+  "phone": "032-564-9233",
+  "place_url": "http://place.map.kakao.com/406116129",
+  "distance": 410
+ },
+ {
+  "id": "1913846271",
+  "place_name": "주전부리",
+  "category_name": "음식점 > 술집",
+  "road_address_name": "인천 서해구 승학로 503",
+  "phone": "032-565-0011",
+  "place_url": "http://place.map.kakao.com/1913846271",
+  "distance": 411
+ },
+ {
+  "id": "123414733",
+  "place_name": "검암한우육회",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 503",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/123414733",
+  "distance": 412
+ },
+ {
+  "id": "1030835017",
+  "place_name": "육식사관학교 인천검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 육식사관학교",
+  "road_address_name": "인천 서해구 승학로 515",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1030835017",
+  "distance": 416
+ },
+ {
+  "id": "1092352263",
+  "place_name": "대홍훠궈샤브샤브 인천검암점",
+  "category_name": "음식점 > 샤브샤브",
+  "road_address_name": "인천 서해구 승학로 505",
+  "phone": "032-719-9932",
+  "place_url": "http://place.map.kakao.com/1092352263",
+  "distance": 417
+ },
+ {
+  "id": "12127750",
+  "place_name": "롯데리아 인천검암점",
+  "category_name": "음식점 > 패스트푸드 > 롯데리아",
+  "road_address_name": "인천 서해구 승학로 505",
+  "phone": "032-566-7009",
+  "place_url": "http://place.map.kakao.com/12127750",
+  "distance": 419
+ },
+ {
+  "id": "1313314949",
+  "place_name": "신의주찹쌀순대 검암점",
+  "category_name": "음식점 > 한식 > 순대 > 신의주찹쌀순대",
+  "road_address_name": "인천 서해구 승학로 507",
+  "phone": "032-564-7677",
+  "place_url": "http://place.map.kakao.com/1313314949",
+  "distance": 419
+ },
+ {
+  "id": "732210582",
+  "place_name": "정담",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 서해구 승학로 507",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/732210582",
+  "distance": 419
+ },
+ {
+  "id": "13055572",
+  "place_name": "피자스쿨 인천검암점",
+  "category_name": "음식점 > 양식 > 피자 > 피자스쿨",
+  "road_address_name": "인천 서해구 승학로 494",
+  "phone": "032-561-4744",
+  "place_url": "http://place.map.kakao.com/13055572",
+  "distance": 423
+ },
+ {
+  "id": "2071304934",
+  "place_name": "청년다방 인천검암점",
+  "category_name": "음식점 > 분식 > 떡볶이 > 청년다방",
+  "road_address_name": "인천 서해구 승학로 509",
+  "phone": "032-567-1200",
+  "place_url": "http://place.map.kakao.com/2071304934",
+  "distance": 426
+ },
+ {
+  "id": "1776718814",
+  "place_name": "경성술집 인천검암점",
+  "category_name": "음식점 > 술집 > 호프,요리주점 > 경성술집",
+  "road_address_name": "인천 서해구 승학로483번길 2",
+  "phone": "032-563-5183",
+  "place_url": "http://place.map.kakao.com/1776718814",
+  "distance": 431
+ },
+ {
+  "id": "8223875",
+  "place_name": "네네치킨 검암점",
+  "category_name": "음식점 > 치킨 > 네네치킨",
+  "road_address_name": "인천 서해구 도요지로189번길 104",
+  "phone": "032-567-4479",
+  "place_url": "http://place.map.kakao.com/8223875",
+  "distance": 433
+ },
+ {
+  "id": "13302176",
+  "place_name": "투다리 검암점",
+  "category_name": "음식점 > 술집 > 오뎅바 > 투다리",
+  "road_address_name": "인천 서해구 승학로 494",
+  "phone": "032-566-9005",
+  "place_url": "http://place.map.kakao.com/13302176",
+  "distance": 433
+ },
+ {
+  "id": "24071193",
+  "place_name": "주먹다짐",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 498",
+  "phone": "0507-1320-0791",
+  "place_url": "http://place.map.kakao.com/24071193",
+  "distance": 434
+ },
+ {
+  "id": "27491915",
+  "place_name": "맘스터치 인천검암점",
+  "category_name": "음식점 > 패스트푸드 > 맘스터치",
+  "road_address_name": "인천 서해구 승학로 515",
+  "phone": "032-562-8488",
+  "place_url": "http://place.map.kakao.com/27491915",
+  "distance": 438
+ },
+ {
+  "id": "1860788145",
+  "place_name": "돌돌마라 인천",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 498",
+  "phone": "032-567-5558",
+  "place_url": "http://place.map.kakao.com/1860788145",
+  "distance": 445
+ },
+ {
+  "id": "16969195",
+  "place_name": "황소돌곱창구이",
+  "category_name": "음식점 > 한식 > 육류,고기 > 곱창,막창",
+  "road_address_name": "인천 서해구 승학로483번길 21-14",
+  "phone": "032-567-0021",
+  "place_url": "http://place.map.kakao.com/16969195",
+  "distance": 449
+ },
+ {
+  "id": "1244050761",
+  "place_name": "마라공방 인천검암점",
+  "category_name": "음식점 > 중식 > 중국요리",
+  "road_address_name": "인천 서해구 승학로 488",
+  "phone": "032-715-5288",
+  "place_url": "http://place.map.kakao.com/1244050761",
+  "distance": 449
+ },
+ {
+  "id": "920556749",
+  "place_name": "미주식당",
+  "category_name": "음식점 > 뷔페 > 한식뷔페",
+  "road_address_name": "인천 서해구 승학로 502",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/920556749",
+  "distance": 454
+ },
+ {
+  "id": "27288106",
+  "place_name": "정가네김밥나라",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로483번길 1",
+  "phone": "032-563-7791",
+  "place_url": "http://place.map.kakao.com/27288106",
+  "distance": 456
+ },
+ {
+  "id": "27146410",
+  "place_name": "전주콩나물국밥 본점직영점",
+  "category_name": "음식점 > 한식 > 국밥",
+  "road_address_name": "인천 서해구 승학로 486",
+  "phone": "032-562-7201",
+  "place_url": "http://place.map.kakao.com/27146410",
+  "distance": 458
+ },
+ {
+  "id": "1100003244",
+  "place_name": "버거킹 인천검암점",
+  "category_name": "음식점 > 패스트푸드 > 버거킹",
+  "road_address_name": "인천 서해구 승학로 504",
+  "phone": "070-7459-7352",
+  "place_url": "http://place.map.kakao.com/1100003244",
+  "distance": 460
+ },
+ {
+  "id": "296460659",
+  "place_name": "으뜸쭈꾸미",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 승학로 481",
+  "phone": "032-761-8289",
+  "place_url": "http://place.map.kakao.com/296460659",
+  "distance": 461
+ },
+ {
+  "id": "2044483511",
+  "place_name": "이삭토스트 인천검암점",
+  "category_name": "음식점 > 간식 > 토스트 > 이삭토스트",
+  "road_address_name": "인천 서해구 승학로512번길 2",
+  "phone": "032-565-3338",
+  "place_url": "http://place.map.kakao.com/2044483511",
+  "distance": 464
+ },
+ {
+  "id": "8170457",
+  "place_name": "왕코등갈비 검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 갈비",
+  "road_address_name": "인천 서해구 승학로 482",
+  "phone": "032-565-2994",
+  "place_url": "http://place.map.kakao.com/8170457",
+  "distance": 465
+ },
+ {
+  "id": "920707584",
+  "place_name": "노랑통닭 인천검암점",
+  "category_name": "음식점 > 치킨 > 노랑통닭",
+  "road_address_name": "인천 서해구 승학로 482",
+  "phone": "032-565-2292",
+  "place_url": "http://place.map.kakao.com/920707584",
+  "distance": 473
+ },
+ {
+  "id": "1930658884",
+  "place_name": "1984할범 생맥주",
+  "category_name": "음식점 > 술집 > 호프,요리주점",
+  "road_address_name": "인천 서해구 승학로512번길 2",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1930658884",
+  "distance": 473
+ },
+ {
+  "id": "803252323",
+  "place_name": "검암동 부추곱창 본점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 곱창,막창",
+  "road_address_name": "인천 서해구 승학로 482",
+  "phone": "032-567-7373",
+  "place_url": "http://place.map.kakao.com/803252323",
+  "distance": 476
+ },
+ {
+  "id": "930987471",
+  "place_name": "퍼쟁이김밥 검암점",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 482",
+  "phone": "032-562-3084",
+  "place_url": "http://place.map.kakao.com/930987471",
+  "distance": 477
+ },
+ {
+  "id": "20100353",
+  "place_name": "동대문엽기떡볶이 인천검암점",
+  "category_name": "음식점 > 분식 > 떡볶이 > 동대문엽기떡볶이",
+  "road_address_name": "인천 서해구 승학로 482",
+  "phone": "032-567-8591",
+  "place_url": "http://place.map.kakao.com/20100353",
+  "distance": 479
+ },
+ {
+  "id": "75219263",
+  "place_name": "크라운호프 검암점",
+  "category_name": "음식점 > 술집 > 호프,요리주점 > 크라운호프",
+  "road_address_name": "인천 서해구 승학로 482",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/75219263",
+  "distance": 484
+ },
+ {
+  "id": "18910732",
+  "place_name": "BHC치킨 검암점",
+  "category_name": "음식점 > 치킨 > BHC치킨",
+  "road_address_name": "인천 서해구 승학로 479",
+  "phone": "032-566-3341",
+  "place_url": "http://place.map.kakao.com/18910732",
+  "distance": 485
+ },
+ {
+  "id": "2125172273",
+  "place_name": "홍콩반점0410 인천검암점",
+  "category_name": "음식점 > 중식 > 중국요리 > 홍콩반점0410",
+  "road_address_name": "인천 서해구 승학로 479",
+  "phone": "032-299-0410",
+  "place_url": "http://place.map.kakao.com/2125172273",
+  "distance": 492
+ },
+ {
+  "id": "1796572750",
+  "place_name": "천지순대국소머리",
+  "category_name": "음식점 > 한식 > 순대",
+  "road_address_name": "인천 검단구 아라로 19",
+  "phone": "032-565-5566",
+  "place_url": "http://place.map.kakao.com/1796572750",
+  "distance": 501
+ },
+ {
+  "id": "1258595702",
+  "place_name": "튀넛",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 477",
+  "phone": "032-569-1885",
+  "place_url": "http://place.map.kakao.com/1258595702",
+  "distance": 511
+ },
+ {
+  "id": "1894749128",
+  "place_name": "튀김&도넛",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 477",
+  "phone": "032-569-1885",
+  "place_url": "http://place.map.kakao.com/1894749128",
+  "distance": 511
+ },
+ {
+  "id": "1819759596",
+  "place_name": "족발야시장 인천검암역점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 족발,보쌈 > 족발야시장",
+  "road_address_name": "인천 서해구 승학로 477",
+  "phone": "032-568-4969",
+  "place_url": "http://place.map.kakao.com/1819759596",
+  "distance": 519
+ },
+ {
+  "id": "200533213",
+  "place_name": "별난포차",
+  "category_name": "음식점 > 술집 > 실내포장마차",
+  "road_address_name": "인천 서해구 승학로 531",
+  "phone": "010-5237-4250",
+  "place_url": "http://place.map.kakao.com/200533213",
+  "distance": 520
+ },
+ {
+  "id": "866504987",
+  "place_name": "명태마을 검암점",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 승학로 528",
+  "phone": "032-221-1922",
+  "place_url": "http://place.map.kakao.com/866504987",
+  "distance": 522
+ },
+ {
+  "id": "21297583",
+  "place_name": "바지락칼국수",
+  "category_name": "음식점 > 한식 > 국수 > 칼국수",
+  "road_address_name": "인천 서해구 승학로483번길 21-3",
+  "phone": "032-566-5712",
+  "place_url": "http://place.map.kakao.com/21297583",
+  "distance": 525
+ },
+ {
+  "id": "1566660224",
+  "place_name": "동원양꼬치",
+  "category_name": "음식점 > 중식 > 양꼬치",
+  "road_address_name": "인천 서해구 승학로 528",
+  "phone": "010-2835-2679",
+  "place_url": "http://place.map.kakao.com/1566660224",
+  "distance": 530
+ },
+ {
+  "id": "1790626070",
+  "place_name": "진수우동",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 서해구 승학로 531",
+  "phone": "0503-7154-5661",
+  "place_url": "http://place.map.kakao.com/1790626070",
+  "distance": 531
+ },
+ {
+  "id": "16637170",
+  "place_name": "빠샥",
+  "category_name": "음식점 > 술집 > 호프,요리주점",
+  "road_address_name": "인천 서해구 승학로 531",
+  "phone": "032-562-2827",
+  "place_url": "http://place.map.kakao.com/16637170",
+  "distance": 536
+ },
+ {
+  "id": "1203449086",
+  "place_name": "냠냠족발보쌈 인천검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 족발,보쌈",
+  "road_address_name": "인천 서해구 승학로 528",
+  "phone": "070-8657-1171",
+  "place_url": "http://place.map.kakao.com/1203449086",
+  "distance": 537
+ },
+ {
+  "id": "441320379",
+  "place_name": "꽁냥꽁양고기",
+  "category_name": "음식점 > 중식 > 양꼬치",
+  "road_address_name": "인천 서해구 승학로 531",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/441320379",
+  "distance": 539
+ },
+ {
+  "id": "12736849",
+  "place_name": "도르리칼국수묵밥 검암점",
+  "category_name": "음식점 > 한식 > 국수 > 칼국수",
+  "road_address_name": "인천 서해구 승학로 536",
+  "phone": "032-567-7737",
+  "place_url": "http://place.map.kakao.com/12736849",
+  "distance": 563
+ },
+ {
+  "id": "2118724321",
+  "place_name": "두부랑콩비지",
+  "category_name": "음식점 > 한식 > 두부전문점",
+  "road_address_name": "인천 검단구 아라로 31",
+  "phone": "032-876-8111",
+  "place_url": "http://place.map.kakao.com/2118724321",
+  "distance": 579
+ },
+ {
+  "id": "1860093271",
+  "place_name": "돈워리",
+  "category_name": "음식점 > 일식 > 돈까스,우동",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "070-7543-0731",
+  "place_url": "http://place.map.kakao.com/1860093271",
+  "distance": 582
+ },
+ {
+  "id": "1392191251",
+  "place_name": "뚜레쥬르 카페검암1지구점",
+  "category_name": "음식점 > 간식 > 제과,베이커리 > 뚜레쥬르",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "032-565-2017",
+  "place_url": "http://place.map.kakao.com/1392191251",
+  "distance": 583
+ },
+ {
+  "id": "1346699519",
+  "place_name": "빽보이피자 인천검암점",
+  "category_name": "음식점 > 양식 > 피자 > 빽보이피자",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "1668-4769",
+  "place_url": "http://place.map.kakao.com/1346699519",
+  "distance": 583
+ },
+ {
+  "id": "1236526908",
+  "place_name": "만나정",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 검암로19번길 12",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1236526908",
+  "distance": 585
+ },
+ {
+  "id": "1104113096",
+  "place_name": "호아마라탕 인천검암점",
+  "category_name": "음식점 > 중식 > 중국요리",
+  "road_address_name": "인천 서해구 승학로 543",
+  "phone": "010-9818-6634",
+  "place_url": "http://place.map.kakao.com/1104113096",
+  "distance": 587
+ },
+ {
+  "id": "141479287",
+  "place_name": "속초코다리냉면&칼국수",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 서해구 승학로 538",
+  "phone": "032-568-8233",
+  "place_url": "http://place.map.kakao.com/141479287",
+  "distance": 589
+ },
+ {
+  "id": "1289029944",
+  "place_name": "우민숯불갈비 서해구점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 갈비",
+  "road_address_name": "인천 서해구 승학로 538",
+  "phone": "070-7576-2939",
+  "place_url": "http://place.map.kakao.com/1289029944",
+  "distance": 589
+ },
+ {
+  "id": "996766277",
+  "place_name": "아라꼬마김밥",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "070-7543-7930",
+  "place_url": "http://place.map.kakao.com/996766277",
+  "distance": 590
+ },
+ {
+  "id": "2007522091",
+  "place_name": "하진옛날통닭 검암점",
+  "category_name": "음식점 > 치킨",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "032-566-3868",
+  "place_url": "http://place.map.kakao.com/2007522091",
+  "distance": 596
+ },
+ {
+  "id": "791162451",
+  "place_name": "한가족순대국",
+  "category_name": "음식점 > 한식 > 순대",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/791162451",
+  "distance": 598
+ },
+ {
+  "id": "128695734",
+  "place_name": "금화정남원추어탕",
+  "category_name": "음식점 > 한식 > 해물,생선 > 추어",
+  "road_address_name": "인천 서해구 승학로512번길 17",
+  "phone": "032-564-9919",
+  "place_url": "http://place.map.kakao.com/128695734",
+  "distance": 598
+ },
+ {
+  "id": "16659316",
+  "place_name": "우리돈 생돼지김치찌개",
+  "category_name": "음식점 > 한식 > 찌개,전골",
+  "road_address_name": "인천 서해구 검암로19번길 10",
+  "phone": "032-566-0456",
+  "place_url": "http://place.map.kakao.com/16659316",
+  "distance": 601
+ },
+ {
+  "id": "1559403956",
+  "place_name": "핏쏘잇",
+  "category_name": "음식점 > 양식 > 피자",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "0503-7152-5093",
+  "place_url": "http://place.map.kakao.com/1559403956",
+  "distance": 604
+ },
+ {
+  "id": "935575629",
+  "place_name": "자담치킨 인천검암점",
+  "category_name": "음식점 > 치킨 > 자담치킨",
+  "road_address_name": "인천 서해구 검암로 38",
+  "phone": "032-568-8733",
+  "place_url": "http://place.map.kakao.com/935575629",
+  "distance": 605
+ },
+ {
+  "id": "379977115",
+  "place_name": "젤리젤리",
+  "category_name": "음식점 > 간식",
+  "road_address_name": "인천 서해구 검암로 27",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/379977115",
+  "distance": 613
+ },
+ {
+  "id": "11779304",
+  "place_name": "천수반각",
+  "category_name": "음식점 > 중식 > 중국요리",
+  "road_address_name": "인천 서해구 검암로 27",
+  "phone": "032-567-8331",
+  "place_url": "http://place.map.kakao.com/11779304",
+  "distance": 614
+ },
+ {
+  "id": "132187512",
+  "place_name": "24시 누름돌생고기김치찌개 검암점",
+  "category_name": "음식점 > 한식 > 찌개,전골",
+  "road_address_name": "인천 서해구 승학로 470",
+  "phone": "032-568-5821",
+  "place_url": "http://place.map.kakao.com/132187512",
+  "distance": 615
+ },
+ {
+  "id": "606533197",
+  "place_name": "박승광해물손칼국수 검암점",
+  "category_name": "음식점 > 한식 > 국수 > 칼국수",
+  "road_address_name": "인천 서해구 승학로 544",
+  "phone": "032-563-8253",
+  "place_url": "http://place.map.kakao.com/606533197",
+  "distance": 623
+ },
+ {
+  "id": "878953959",
+  "place_name": "더기운센풍천장어",
+  "category_name": "음식점 > 한식 > 해물,생선 > 장어",
+  "road_address_name": "인천 서해구 승학로 464",
+  "phone": "032-561-6222",
+  "place_url": "http://place.map.kakao.com/878953959",
+  "distance": 632
+ },
+ {
+  "id": "802053998",
+  "place_name": "멕시카나치킨 검암해피점",
+  "category_name": "음식점 > 치킨 > 멕시카나치킨",
+  "road_address_name": "인천 서해구 검암로 21",
+  "phone": "032-212-5656",
+  "place_url": "http://place.map.kakao.com/802053998",
+  "distance": 637
+ },
+ {
+  "id": "566189043",
+  "place_name": "이자카야쉼",
+  "category_name": "음식점 > 술집 > 일본식주점",
+  "road_address_name": "인천 서해구 승학로 551",
+  "phone": "010-6839-9933",
+  "place_url": "http://place.map.kakao.com/566189043",
+  "distance": 638
+ },
+ {
+  "id": "117498211",
+  "place_name": "돌메닭",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 551",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/117498211",
+  "distance": 638
+ },
+ {
+  "id": "2004170835",
+  "place_name": "기억집",
+  "category_name": "음식점 > 술집 > 호프,요리주점",
+  "road_address_name": "인천 서해구 승학로 464",
+  "phone": "032-262-5726",
+  "place_url": "http://place.map.kakao.com/2004170835",
+  "distance": 644
+ },
+ {
+  "id": "1257119220",
+  "place_name": "60계치킨 인천검암연희점",
+  "category_name": "음식점 > 치킨 > 60계치킨",
+  "road_address_name": "인천 서해구 승학로 464",
+  "phone": "032-561-2711",
+  "place_url": "http://place.map.kakao.com/1257119220",
+  "distance": 651
+ },
+ {
+  "id": "1173157908",
+  "place_name": "뚝배기양평해장국 검암점",
+  "category_name": "음식점 > 한식 > 해장국 > 뚝배기양평해장국",
+  "road_address_name": "인천 서해구 승학로 551",
+  "phone": "032-564-8870",
+  "place_url": "http://place.map.kakao.com/1173157908",
+  "distance": 651
+ },
+ {
+  "id": "392215278",
+  "place_name": "어시장회 검암2호점",
+  "category_name": "음식점 > 한식 > 해물,생선 > 회",
+  "road_address_name": "인천 서해구 승학로 464",
+  "phone": "032-567-8844",
+  "place_url": "http://place.map.kakao.com/392215278",
+  "distance": 652
+ },
+ {
+  "id": "206333901",
+  "place_name": "라두라화덕피자",
+  "category_name": "음식점 > 양식 > 피자",
+  "road_address_name": "인천 서해구 검암로 21",
+  "phone": "032-565-6569",
+  "place_url": "http://place.map.kakao.com/206333901",
+  "distance": 654
+ },
+ {
+  "id": "1896984127",
+  "place_name": "짱김밥",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 검암로 21",
+  "phone": "032-563-3633",
+  "place_url": "http://place.map.kakao.com/1896984127",
+  "distance": 654
+ },
+ {
+  "id": "1253615701",
+  "place_name": "깨솔솔꼬마김밥 검암점",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 551",
+  "phone": "032-562-1123",
+  "place_url": "http://place.map.kakao.com/1253615701",
+  "distance": 654
+ },
+ {
+  "id": "10855681",
+  "place_name": "청라도회수산",
+  "category_name": "음식점 > 한식 > 해물,생선 > 회",
+  "road_address_name": "인천 서해구 승학로 551",
+  "phone": "032-563-4555",
+  "place_url": "http://place.map.kakao.com/10855681",
+  "distance": 657
+ },
+ {
+  "id": "282419810",
+  "place_name": "가윤떡집",
+  "category_name": "음식점 > 간식 > 떡,한과",
+  "road_address_name": "인천 서해구 검암로40번길 5-1",
+  "phone": "032-424-7779",
+  "place_url": "http://place.map.kakao.com/282419810",
+  "distance": 662
+ },
+ {
+  "id": "2087325796",
+  "place_name": "모미락 검암점",
+  "category_name": "음식점 > 일식 > 돈까스,우동",
+  "road_address_name": "인천 서해구 검암로20번길 1",
+  "phone": "032-561-6950",
+  "place_url": "http://place.map.kakao.com/2087325796",
+  "distance": 664
+ },
+ {
+  "id": "1143675767",
+  "place_name": "마라연구소",
+  "category_name": "음식점 > 중식 > 중국요리",
+  "road_address_name": "인천 서해구 검암로20번길 1",
+  "phone": "070-8621-7887",
+  "place_url": "http://place.map.kakao.com/1143675767",
+  "distance": 667
+ },
+ {
+  "id": "1070083912",
+  "place_name": "닭상회 본점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 닭요리",
+  "road_address_name": "인천 서해구 승학로 464",
+  "phone": "032-710-2848",
+  "place_url": "http://place.map.kakao.com/1070083912",
+  "distance": 673
+ },
+ {
+  "id": "722364607",
+  "place_name": "맘스돈까스",
+  "category_name": "음식점 > 일식 > 돈까스,우동",
+  "road_address_name": "인천 서해구 검암로40번길 5-1",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/722364607",
+  "distance": 675
+ },
+ {
+  "id": "248065260",
+  "place_name": "역전할머니맥주 인천검암점",
+  "category_name": "음식점 > 술집 > 호프,요리주점 > 역전할머니맥주",
+  "road_address_name": "인천 서해구 승학로 464",
+  "phone": "032-562-4322",
+  "place_url": "http://place.map.kakao.com/248065260",
+  "distance": 678
+ },
+ {
+  "id": "23258911",
+  "place_name": "진천토종순대 검암점",
+  "category_name": "음식점 > 한식 > 순대",
+  "road_address_name": "인천 서해구 검암로30번길 10",
+  "phone": "032-579-9879",
+  "place_url": "http://place.map.kakao.com/23258911",
+  "distance": 696
+ },
+ {
+  "id": "1226641755",
+  "place_name": "금복돈육식당",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 검암로30번길 10",
+  "phone": "032-567-2593",
+  "place_url": "http://place.map.kakao.com/1226641755",
+  "distance": 698
+ },
+ {
+  "id": "231763495",
+  "place_name": "계양동태탕동태찜 검암점",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 검암로20번길 5",
+  "phone": "032-567-4785",
+  "place_url": "http://place.map.kakao.com/231763495",
+  "distance": 698
+ },
+ {
+  "id": "1647596806",
+  "place_name": "봉평메밀마당 인천검암점",
+  "category_name": "음식점 > 한식 > 국수",
+  "road_address_name": "인천 서해구 검암로30번길 10",
+  "phone": "032-569-3833",
+  "place_url": "http://place.map.kakao.com/1647596806",
+  "distance": 703
+ },
+ {
+  "id": "1383327347",
+  "place_name": "고기만월 검암직영점",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 458",
+  "phone": "032-562-3777",
+  "place_url": "http://place.map.kakao.com/1383327347",
+  "distance": 704
+ },
+ {
+  "id": "347848613",
+  "place_name": "유안푸드",
+  "category_name": "음식점",
+  "road_address_name": "인천 서해구 검암로30번길 10",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/347848613",
+  "distance": 708
+ },
+ {
+  "id": "892168048",
+  "place_name": "지코바 검암점",
+  "category_name": "음식점 > 치킨 > 지코바",
+  "road_address_name": "인천 서해구 승학로 556",
+  "phone": "032-562-5277",
+  "place_url": "http://place.map.kakao.com/892168048",
+  "distance": 724
+ },
+ {
+  "id": "80262963",
+  "place_name": "참숯한우천국 인천검암점",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 557",
+  "phone": "032-563-1680",
+  "place_url": "http://place.map.kakao.com/80262963",
+  "distance": 725
+ },
+ {
+  "id": "353775515",
+  "place_name": "통티치킨닭강정 경서점",
+  "category_name": "음식점 > 간식 > 닭강정",
+  "road_address_name": "인천 서해구 승학로 556",
+  "phone": "032-567-6923",
+  "place_url": "http://place.map.kakao.com/353775515",
+  "distance": 725
+ },
+ {
+  "id": "803521949",
+  "place_name": "정서진메밀면옥",
+  "category_name": "음식점 > 한식 > 국수",
+  "road_address_name": "인천 검단구 아라로51번길 3",
+  "phone": "032-566-3844",
+  "place_url": "http://place.map.kakao.com/803521949",
+  "distance": 732
+ },
+ {
+  "id": "1726192461",
+  "place_name": "삼정오리회관",
+  "category_name": "음식점 > 한식 > 육류,고기 > 오리",
+  "road_address_name": "인천 서해구 승학로 458",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1726192461",
+  "distance": 736
+ },
+ {
+  "id": "1614468642",
+  "place_name": "안동갈비국밥 인천검암점",
+  "category_name": "음식점 > 한식 > 국밥 > 안동갈비국밥",
+  "road_address_name": "인천 서해구 승학로 458",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1614468642",
+  "distance": 736
+ },
+ {
+  "id": "1299704260",
+  "place_name": "봉자비어 검암점",
+  "category_name": "음식점 > 술집 > 호프,요리주점",
+  "road_address_name": "인천 서해구 승학로 558",
+  "phone": "032-565-1786",
+  "place_url": "http://place.map.kakao.com/1299704260",
+  "distance": 740
+ },
+ {
+  "id": "24071205",
+  "place_name": "왕솥뚜껑",
+  "category_name": "음식점 > 한식 > 육류,고기 > 삼겹살",
+  "road_address_name": "인천 서해구 승학로 458",
+  "phone": "032-562-7092",
+  "place_url": "http://place.map.kakao.com/24071205",
+  "distance": 742
+ },
+ {
+  "id": "8038784",
+  "place_name": "유천가든",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 검단구 아라로51번길 6",
+  "phone": "032-567-7723",
+  "place_url": "http://place.map.kakao.com/8038784",
+  "distance": 758
+ },
+ {
+  "id": "68632113",
+  "place_name": "알이아리랑 검암본점",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 승학로 452",
+  "phone": "032-566-4824",
+  "place_url": "http://place.map.kakao.com/68632113",
+  "distance": 759
+ },
+ {
+  "id": "537278896",
+  "place_name": "처갓집양념치킨 검암경서점",
+  "category_name": "음식점 > 치킨 > 처갓집양념치킨",
+  "road_address_name": "인천 서해구 승학로 452",
+  "phone": "032-566-2925",
+  "place_url": "http://place.map.kakao.com/537278896",
+  "distance": 772
+ },
+ {
+  "id": "304185848",
+  "place_name": "숯돌이네닭갈비구이 검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 닭요리",
+  "road_address_name": "인천 서해구 검암로20번길 13",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/304185848",
+  "distance": 780
+ },
+ {
+  "id": "942114565",
+  "place_name": "올리앤 인천검암점",
+  "category_name": "음식점 > 양식 > 이탈리안",
+  "road_address_name": "인천 서해구 검암로10번길 6",
+  "phone": "070-8648-0790",
+  "place_url": "http://place.map.kakao.com/942114565",
+  "distance": 782
+ },
+ {
+  "id": "21582222",
+  "place_name": "육시락",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 검암로30번길 21",
+  "phone": "032-563-8989",
+  "place_url": "http://place.map.kakao.com/21582222",
+  "distance": 787
+ },
+ {
+  "id": "594729601",
+  "place_name": "시골손만두",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 452",
+  "phone": "070-7711-9752",
+  "place_url": "http://place.map.kakao.com/594729601",
+  "distance": 791
+ },
+ {
+  "id": "1912802024",
+  "place_name": "솥부심",
+  "category_name": "음식점 > 한식 > 육류,고기 > 삼겹살",
+  "road_address_name": "인천 서해구 검암로30번길 20",
+  "phone": "070-4833-4290",
+  "place_url": "http://place.map.kakao.com/1912802024",
+  "distance": 791
+ },
+ {
+  "id": "1643237845",
+  "place_name": "불쭈꾸야 검암점",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 검암로30번길 20",
+  "phone": "032-212-9769",
+  "place_url": "http://place.map.kakao.com/1643237845",
+  "distance": 791
+ },
+ {
+  "id": "1178924657",
+  "place_name": "경성꽈배기 검암점",
+  "category_name": "음식점 > 간식 > 제과,베이커리",
+  "road_address_name": "인천 서해구 승학로 567",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1178924657",
+  "distance": 804
+ },
+ {
+  "id": "159621911",
+  "place_name": "검바위추어탕",
+  "category_name": "음식점 > 한식 > 해물,생선 > 추어",
+  "road_address_name": "인천 서해구 검암로40번길 22",
+  "phone": "032-561-8688",
+  "place_url": "http://place.map.kakao.com/159621911",
+  "distance": 804
+ },
+ {
+  "id": "228983328",
+  "place_name": "JUNE궁물떡볶이",
+  "category_name": "음식점 > 분식 > 떡볶이",
+  "road_address_name": "인천 서해구 승학로 446",
+  "phone": "032-569-3699",
+  "place_url": "http://place.map.kakao.com/228983328",
+  "distance": 813
+ },
+ {
+  "id": "1511342496",
+  "place_name": "오징어나라 검암점",
+  "category_name": "음식점 > 한식 > 해물,생선 > 오징어나라",
+  "road_address_name": "인천 서해구 승학로 587",
+  "phone": "032-565-5338",
+  "place_url": "http://place.map.kakao.com/1511342496",
+  "distance": 818
+ },
+ {
+  "id": "157663715",
+  "place_name": "빵모아",
+  "category_name": "음식점 > 간식 > 제과,베이커리",
+  "road_address_name": "인천 서해구 승학로 568",
+  "phone": "010-3369-1103",
+  "place_url": "http://place.map.kakao.com/157663715",
+  "distance": 821
+ },
+ {
+  "id": "1838511662",
+  "place_name": "옛날통닭",
+  "category_name": "음식점 > 술집 > 호프,요리주점",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1838511662",
+  "distance": 822
+ },
+ {
+  "id": "1586786445",
+  "place_name": "효자오리바베큐 검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 오리 > 효자오리바베큐",
+  "road_address_name": "인천 서해구 승학로 446",
+  "phone": "032-566-0588",
+  "place_url": "http://place.map.kakao.com/1586786445",
+  "distance": 823
+ },
+ {
+  "id": "2057279993",
+  "place_name": "피자헛 인천검암점",
+  "category_name": "음식점 > 양식 > 피자 > 피자헛",
+  "road_address_name": "인천 서해구 승학로 568",
+  "phone": "032-569-6026",
+  "place_url": "http://place.map.kakao.com/2057279993",
+  "distance": 827
+ },
+ {
+  "id": "821779298",
+  "place_name": "푸라닭치킨 인천검암점",
+  "category_name": "음식점 > 치킨 > 푸라닭치킨",
+  "road_address_name": "인천 서해구 승학로 446",
+  "phone": "032-565-9207",
+  "place_url": "http://place.map.kakao.com/821779298",
+  "distance": 829
+ },
+ {
+  "id": "1349215738",
+  "place_name": "등갈비애꼬치다 검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 갈비",
+  "road_address_name": "인천 서해구 승학로 587",
+  "phone": "032-564-9792",
+  "place_url": "http://place.map.kakao.com/1349215738",
+  "distance": 831
+ },
+ {
+  "id": "14566376",
+  "place_name": "오형제 특허손짜장마을 인천점",
+  "category_name": "음식점 > 중식",
+  "road_address_name": "인천 검단구 서곶로 658",
+  "phone": "032-561-1457",
+  "place_url": "http://place.map.kakao.com/14566376",
+  "distance": 833
+ },
+ {
+  "id": "1134972030",
+  "place_name": "행복떡방",
+  "category_name": "음식점 > 간식 > 떡,한과",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "032-746-8085",
+  "place_url": "http://place.map.kakao.com/1134972030",
+  "distance": 837
+ },
+ {
+  "id": "27288153",
+  "place_name": "백리향",
+  "category_name": "음식점 > 중식 > 중국요리",
+  "road_address_name": "인천 서해구 승학로 587",
+  "phone": "032-567-3008",
+  "place_url": "http://place.map.kakao.com/27288153",
+  "distance": 838
+ },
+ {
+  "id": "1282892711",
+  "place_name": "한결통아구찜 검암점",
+  "category_name": "음식점 > 한식 > 해물,생선 > 아구",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "0502-5553-4748",
+  "place_url": "http://place.map.kakao.com/1282892711",
+  "distance": 839
+ },
+ {
+  "id": "20059274",
+  "place_name": "굽네치킨 검암지구점",
+  "category_name": "음식점 > 치킨 > 굽네치킨",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "032-568-9492",
+  "place_url": "http://place.map.kakao.com/20059274",
+  "distance": 840
+ },
+ {
+  "id": "12309323",
+  "place_name": "김밥천국 검암점",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "032-564-3282",
+  "place_url": "http://place.map.kakao.com/12309323",
+  "distance": 844
+ },
+ {
+  "id": "920098926",
+  "place_name": "본죽&비빔밥cafe 인천검암점",
+  "category_name": "음식점 > 퓨전요리 > 퓨전한식 > 본죽&비빔밥cafe",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "032-568-6282",
+  "place_url": "http://place.map.kakao.com/920098926",
+  "distance": 845
+ },
+ {
+  "id": "112298516",
+  "place_name": "아빠소곱창",
+  "category_name": "음식점 > 한식 > 육류,고기 > 곱창,막창",
+  "road_address_name": "인천 서해구 승학로 577",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/112298516",
+  "distance": 847
+ },
+ {
+  "id": "444826428",
+  "place_name": "쌈빠찹쌀강정",
+  "category_name": "음식점 > 간식 > 닭강정",
+  "road_address_name": "인천 서해구 승학로 574",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/444826428",
+  "distance": 853
+ },
+ {
+  "id": "941278905",
+  "place_name": "아부찌부대찌개 검암점",
+  "category_name": "음식점 > 한식 > 찌개,전골 > 아부찌부대찌개",
+  "road_address_name": "인천 서해구 승학로 444",
+  "phone": "032-710-0652",
+  "place_url": "http://place.map.kakao.com/941278905",
+  "distance": 856
+ },
+ {
+  "id": "107610599",
+  "place_name": "청송회관",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 서해구 승학로 574",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/107610599",
+  "distance": 856
+ },
+ {
+  "id": "21223707",
+  "place_name": "김밥나라 검암점",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 574",
+  "phone": "032-563-9199",
+  "place_url": "http://place.map.kakao.com/21223707",
+  "distance": 862
+ },
+ {
+  "id": "1524398981",
+  "place_name": "심봉사도로케 검암점",
+  "category_name": "음식점 > 간식 > 제과,베이커리",
+  "road_address_name": "인천 서해구 승학로 444",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1524398981",
+  "distance": 865
+ },
+ {
+  "id": "1531768539",
+  "place_name": "고집",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 444",
+  "phone": "032-710-7787",
+  "place_url": "http://place.map.kakao.com/1531768539",
+  "distance": 865
+ },
+ {
+  "id": "7891512",
+  "place_name": "보드람치킨 검암점",
+  "category_name": "음식점 > 치킨 > 보드람치킨",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "032-561-9292",
+  "place_url": "http://place.map.kakao.com/7891512",
+  "distance": 865
+ },
+ {
+  "id": "531679681",
+  "place_name": "땅스부대찌개 인천검암점",
+  "category_name": "음식점 > 한식 > 찌개,전골 > 땅스부대찌개",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "032-561-8599",
+  "place_url": "http://place.map.kakao.com/531679681",
+  "distance": 865
+ },
+ {
+  "id": "412936494",
+  "place_name": "밀밀사골칼국수",
+  "category_name": "음식점 > 한식 > 국수 > 칼국수",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/412936494",
+  "distance": 867
+ },
+ {
+  "id": "1385635577",
+  "place_name": "국민족발보쌈",
+  "category_name": "음식점 > 한식 > 육류,고기 > 족발,보쌈",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1385635577",
+  "distance": 871
+ },
+ {
+  "id": "8124645",
+  "place_name": "파리바게뜨 검암2지구점",
+  "category_name": "음식점 > 간식 > 제과,베이커리 > 파리바게뜨",
+  "road_address_name": "인천 서해구 검암로20번길 35",
+  "phone": "032-566-8262",
+  "place_url": "http://place.map.kakao.com/8124645",
+  "distance": 873
+ },
+ {
+  "id": "1766552129",
+  "place_name": "79대포 검암점",
+  "category_name": "음식점 > 술집 > 실내포장마차 > 79대포",
+  "road_address_name": "인천 서해구 승학로 444",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1766552129",
+  "distance": 876
+ },
+ {
+  "id": "1856819022",
+  "place_name": "진미홍어",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "032-833-8771",
+  "place_url": "http://place.map.kakao.com/1856819022",
+  "distance": 876
+ },
+ {
+  "id": "1742594051",
+  "place_name": "투다리 검암2지구 크크점",
+  "category_name": "음식점 > 술집 > 오뎅바 > 투다리",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "070-7538-7654",
+  "place_url": "http://place.map.kakao.com/1742594051",
+  "distance": 876
+ },
+ {
+  "id": "1041783113",
+  "place_name": "땅스떡볶이 검암점",
+  "category_name": "음식점 > 분식 > 떡볶이 > 땅스떡볶이",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "032-561-8599",
+  "place_url": "http://place.map.kakao.com/1041783113",
+  "distance": 876
+ },
+ {
+  "id": "1806865011",
+  "place_name": "진짜배기명태촌플러스 인천서구드림파크점",
+  "category_name": "음식점 > 한식 > 해물,생선",
+  "road_address_name": "인천 검단구 한들로 78",
+  "phone": "0503-7152-0089",
+  "place_url": "http://place.map.kakao.com/1806865011",
+  "distance": 878
+ },
+ {
+  "id": "1511964741",
+  "place_name": "풍년감자탕",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 서해구 검암로20번길 35",
+  "phone": "032-568-8848",
+  "place_url": "http://place.map.kakao.com/1511964741",
+  "distance": 885
+ },
+ {
+  "id": "16764096",
+  "place_name": "돈사모",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 승학로 578",
+  "phone": "032-569-0035",
+  "place_url": "http://place.map.kakao.com/16764096",
+  "distance": 888
+ },
+ {
+  "id": "19021327",
+  "place_name": "그린분식",
+  "category_name": "음식점 > 분식",
+  "road_address_name": "인천 서해구 승학로 584",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/19021327",
+  "distance": 888
+ },
+ {
+  "id": "291319272",
+  "place_name": "국대푸드",
+  "category_name": "음식점 > 한식",
+  "road_address_name": "인천 서해구 승학로 584",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/291319272",
+  "distance": 889
+ },
+ {
+  "id": "734071303",
+  "place_name": "호치킨 인천검암점",
+  "category_name": "음식점 > 치킨 > 호치킨",
+  "road_address_name": "인천 서해구 서곶로 489",
+  "phone": "032-565-5727",
+  "place_url": "http://place.map.kakao.com/734071303",
+  "distance": 890
+ },
+ {
+  "id": "788418505",
+  "place_name": "두찜 인천검암점",
+  "category_name": "음식점 > 한식 > 육류,고기 > 닭요리 > 두찜",
+  "road_address_name": "인천 서해구 서곶로 489",
+  "phone": "032-565-2932",
+  "place_url": "http://place.map.kakao.com/788418505",
+  "distance": 890
+ },
+ {
+  "id": "2105849045",
+  "place_name": "웰빙한돈한우",
+  "category_name": "음식점 > 한식 > 육류,고기",
+  "road_address_name": "인천 서해구 검암로10번길 20",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/2105849045",
+  "distance": 896
+ },
+ {
+  "id": "1011671155",
+  "place_name": "벌교꼬막정식&삼겹살",
+  "category_name": "음식점 > 한식 > 육류,고기 > 삼겹살",
+  "road_address_name": "인천 검단구 한들로 74",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1011671155",
+  "distance": 896
+ },
+ {
+  "id": "1588919639",
+  "place_name": "명동칼국수 샤브샤브",
+  "category_name": "음식점 > 샤브샤브",
+  "road_address_name": "인천 검단구 한들로 74",
+  "phone": "032-561-2881",
+  "place_url": "http://place.map.kakao.com/1588919639",
+  "distance": 896
+ },
+ {
+  "id": "1758442345",
+  "place_name": "변동춘명동칼국수 검로푸점",
+  "category_name": "음식점 > 한식 > 국수 > 칼국수",
+  "road_address_name": "인천 검단구 한들로 74",
+  "phone": "",
+  "place_url": "http://place.map.kakao.com/1758442345",
+  "distance": 896
+ }
+]
