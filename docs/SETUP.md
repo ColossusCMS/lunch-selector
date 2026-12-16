@@ -125,8 +125,10 @@ Node 22 이상. 외부 의존성은 없습니다.
 
 ```sh
 cp server/config.example.json server/config.json
-docker compose -f server/compose.example.yml up -d --build
+docker compose -f server/compose.yml up -d --build
 ```
+
+홈서버에서만 쓸 Compose 설정이 필요하면 `server/compose.yml`을 고치지 말고 `server/compose.override.yml`에 적는다. 이 파일은 저장소에 올라가지 않는다. Compose는 `-f`를 주지 않았을 때만 이 파일을 함께 읽으므로, 이 파일을 쓸 때는 `server` 폴더에서 `docker compose up -d --build`로 실행한다.
 
 - 추천은 ai-selector-module이 예보 발표 시각마다 새로 만들어 둔 값을 받아 쓴다. 서버는 `/recommend?region=` 요청을 받으면 ai-selector-module API의 `GET /v1/pick?region=<지역>`를 부르고 값을 사이트의 모양으로 바꿔 건넨다. 서버는 스스로 AI를 부르거나 날씨를 받지 않는다. 날씨 분류(`cold`, `hot`, `rain`, `snow`, `mild`)는 배지로 바뀌며, 비·눈 → 더움 → 추움 순으로 하나를 표시한다. 단기예보가 발표될 때마다(하루 여덟 번) 다음 세 시각의 날씨로 추천을 만든다. 시간대가 있으면 `☔ 12~14시 비`, 없으면 `☔ 비`처럼 표시한다.
 - `server/config.json`에 `recoApi` 항목을 넣는다. `url`은 `http://` 또는 `https://`로 시작하며 끝 슬래시는 있어도 된다. 운영값은 `http://192.168.0.200:8788`이다. **토큰은 git에 올라가지 않는 `server/config.json`에만 둔다.** 화면 코드(`js/`)나 저장소의 다른 파일에 넣지 않는다. 형식이 틀리면 서버는 `추천 서버 설정 형식 오류`로 시작하지 않는다. `recoApi`가 없으면 `/recommend`는 404이고 화면의 추천 줄이 숨는다.
@@ -146,7 +148,7 @@ docker compose -f server/compose.example.yml up -d --build
 - 업종이 빈 정상 응답은 받아 둔 추천도 덮어쓴다. 업종이 비었거나 API 연결·응답 검사에 실패하면 503이다. 추천을 켜 둔 경우 토글이 켜진 채 빨간색으로 표시되고 글자가 `⚠️ AI 추천 오류`로 바뀐다. 토글 아래에는 “지금은 AI 추천을 불러올 수 없어요. 업종을 직접 골라 주세요”라고 안내한다. 저장된 설정은 유지한다. 꺼 둔 화면에서는 날씨 배지만 사라진다. 이때 토글을 끄면 업종 선택을 유지한 채 평소의 꺼진 모양으로 돌아가고, 다시 켜면 그 자리에서 추천을 새로 받는다. 미등록 지역(404 `unknown-region`)에서는 추천 줄을 숨긴다. 룰렛과 업종 선택은 그대로 쓸 수 있다.
 - 다른 탭이나 앱에서 돌아오거나 지역을 바꾸면 그 지역의 추천을 받은 지 10분이 넘었을 때 다시 받는다. 화면을 띄워 둔 동안 주기적으로 요청하지 않는다. 직접 고른 업종은 새 추천을 받아도 유지한다.
 - `curl http://localhost:8787/health`로 `recommend.regions`의 `count`(지역 수), `loadedAt`(목록을 받은 시각), `error`(마지막 오류)와 `recommend.picks.<지역>`의 `state`(API 추천 상태), `weatherClass`(날씨 분류), `baseAt`(예보 발표 시각, 옛 API면 null), `hours`(추천이 본 세 시각, 옛 API면 []), `count`(업종 수), `receivedAt`(받은 시각), `error`(마지막 오류)를 확인한다. `picks`에는 오늘 조회한 지역만 나오고 날짜가 바뀌면 비워진다. `error`는 `timeout`(3초 초과), `network`(연결 실패), `http-<상태 코드>`(API 오류 응답), `shape`(응답 형식 오류), `region-mismatch`(지역 불일치), `date-mismatch`(한국 날짜 불일치)다. `http-401`이면 토큰을 확인한다. 자세한 내용은 `docker logs lunch-recommend`의 `[recommend]` 줄에 있고 토큰은 `***`로 가려진다. 이어서 `curl -G 'http://localhost:8787/recommend' --data-urlencode 'region=검암'`으로 응답을 확인한다. 한글 지역 이름을 주소에 그대로 적어 보내면 서버가 내용 없는 400으로 끊으므로 `--data-urlencode`로 인코딩해 보낸다.
-- 038 배포 때 이전 버전의 Compose가 만든 Claude 로그인 볼륨과 업종 태그 볼륨을 한 번 정리한다. `docker volume ls`로 이름을 확인하고(`-f server/compose.example.yml`로 올렸다면 보통 `server_claude-config`, `server_category-tags`) 필요 없으면 `docker volume rm <이름>`으로 지운다. 호스트의 `server/data/logs/` 폴더(예전 AI 호출 기록)도 필요 없으면 지운다. 컨테이너는 `docker compose -f server/compose.example.yml up -d --build`로 다시 올린다.
+- 038 배포 때 이전 버전의 Compose가 만든 Claude 로그인 볼륨과 업종 태그 볼륨을 한 번 정리한다. `docker volume ls`로 이름을 확인하고(`-f server/compose.yml`로 올렸다면 보통 `server_claude-config`, `server_category-tags`) 필요 없으면 `docker volume rm <이름>`으로 지운다. 호스트의 `server/data/logs/` 폴더(예전 AI 호출 기록)도 필요 없으면 지운다. 컨테이너는 `docker compose -f server/compose.yml up -d --build`로 다시 올린다.
 - HTTPS 연결을 준비한 뒤 `js/config.js`의 `RECOMMEND_URL`에 서버 기본 주소를 끝 슬래시 없이 넣고 `npm run bump` 후 배포한다.
 
 ## 가게 목록 DB 연결
@@ -301,7 +303,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON lunch_selector_db.* TO 'lunch-selector-a
 
 ```sh
 sudo ufw allow from 192.168.0.0/24 to any port 8789 proto tcp
-docker compose -f server/compose.example.yml up -d --build
+docker compose -f server/compose.yml up -d --build
 ```
 
 집 안의 다른 기기에서 아래 세 요청이 차례대로 200, 401, 200인지 확인한다. 브라우저에서 토큰을 넣고 사용을 끈 시험 공지를 저장·수정·삭제해 본다. 휴대전화의 Wi-Fi를 끈 상태에서는 페이지에 접속할 수 없어야 한다.

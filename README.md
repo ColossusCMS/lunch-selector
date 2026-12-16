@@ -352,7 +352,7 @@ lunch-selector/
 │  ├─ cache.js         # 갱신 중 기존 값 재사용 · 실패 후 재시도
 │  ├─ config.example.json # 서버 설정 예제
 │  ├─ Dockerfile       # Node 22 이미지
-│  └─ compose.example.yml # 컨테이너 · 상태 확인 예제
+│  └─ compose.yml      # 컨테이너 · 상태 확인
 ├─ tests/              # node:test 단위 테스트 523개
 └─ docs/SETUP.md       # 설치·운영 가이드
 ```

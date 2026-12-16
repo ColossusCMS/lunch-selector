@@ -6,3 +6,4 @@
 .DS_Store
 /server/data/logs/
 /server/node_modules/
+/server/compose.override.yml
