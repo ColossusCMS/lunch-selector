@@ -46,7 +46,7 @@ export const NOTICE_ID = /^[A-Za-z0-9-]{1,40}$/;   // 지금의 const ID를 이 
 /**
  * 사이트가 공지를 버리는 이유를 칸별로 돌려준다. 값은 이미 앞뒤 공백을 지운 문자열이다.
  * @param {{ id: string, start: string, end: string, title: string, content: string }} fields
- * @returns {{ field: 'id'|'start'|'end'|'title'|'content', reason: 'required'|'format'|'before-start' }[]}
+ * @returns {Array<{ field: 'id'|'start'|'end'|'title'|'content', reason: 'required'|'format'|'before-start' }>}
  */
 export function noticeProblems({ id, start, end, title, content }) { … }
 ```
