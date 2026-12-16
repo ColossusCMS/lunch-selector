@@ -165,6 +165,10 @@ h1 {
 .recommend-message { margin: -4px 0 12px calc(4.05rem + 10px); overflow-wrap: anywhere; padding: 8px 12px; border-left: 3px solid var(--accent);
   border-radius: 0 8px 8px 0; background: var(--accent-soft); color: var(--text); font-size: .85rem; }
 .recommend-message small { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; }
+.recommend-toggle.is-warning { border-color: var(--notice-red); background: var(--surface); color: var(--notice-red); font-weight: 600; }
+.recommend-toggle.is-warning .recommend-switch { background: var(--notice-red); }
+.recommend-toggle[aria-busy='true'] { cursor: progress; opacity: .7; }
+.recommend-message.is-warning { border-left-color: var(--notice-red); }
 
 .recommend-guide { position: fixed; right: 16px; bottom: 16px; z-index: 10; width: min(300px, calc(100vw - 32px));
   padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);

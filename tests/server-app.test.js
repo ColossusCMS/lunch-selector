@@ -78,11 +78,11 @@ test('정상 추천은 업종·문구·날씨와 공통 헤더를 반환한다',
   assert.deepEqual(result.body, {
     ok: true, region: '검암', basis: ['weather'], source: 'ai',
     weather: {
-      conditions: ['cold'], badge: '🥶 오늘 쌀쌀',
+      conditions: ['cold'], badge: '🥶 쌀쌀', hours: [],
       apparentMin: null, apparentMax: null, precipitationProbabilityMax: null,
     },
     message: '…', categories: ['동태탕', '마라', '뼈해장국', '우동'],
-    updatedAt: new Date(START).toISOString(),
+    updatedAt: new Date(START).toISOString(), baseAt: null,
   });
   assert.deepEqual(result.headers, {
     'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
@@ -96,7 +96,7 @@ test('API 주소와 인증 머리말을 정확히 보내고 끝 슬래시를 제
     assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
     assert.deepEqual(fixture.calls.map((call) => call.url), [
       'http://api.test/v1/regions',
-      'http://api.test/v1/pick?region=%EA%B2%80%EC%95%94&meal=lunch',
+      'http://api.test/v1/pick?region=%EA%B2%80%EC%95%94',
     ]);
     for (const call of fixture.calls) {
       assert.deepEqual(call.init.headers, { Authorization: 'Bearer test-token-0123456789' });
@@ -112,7 +112,7 @@ test('추천 없음은 503이고 정상으로 받은 빈 업종 상태를 기록
   }) } });
   assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
   assert.deepEqual((await health(fixture)).recommend.picks.검암, {
-    state: 'pending', weatherClass: null, count: 0,
+    state: 'pending', weatherClass: null, baseAt: null, hours: [], count: 0,
     receivedAt: new Date(START).toISOString(), error: null,
   });
 });
@@ -132,7 +132,6 @@ for (const [name, route, label] of [
   ['깨진 JSON', () => new Response('{'), 'shape'],
   ['배열 본문', () => Response.json([]), 'shape'],
   ['다른 지역', () => Response.json({ ...PICK, region: '서울역' }), 'region-mismatch'],
-  ['다른 끼니', () => Response.json({ ...PICK, meal: 'dinner' }), 'meal-mismatch'],
   ['어제 날짜', () => Response.json({ ...PICK, date: '2026-12-14' }), 'date-mismatch'],
 ]) {
   test(`추천 API의 ${name}는 503과 오류 라벨만 남긴다`, async () => {
@@ -214,7 +213,7 @@ test('지역 목록은 여러 지역이 공유하고 5분 뒤 다시 읽는다',
   assert.equal(regionCalls(fixture).length, 2);
 });
 
-test('추천은 5분간 재사용하고 갱신 요청에는 옛 값과 받은 시각을 돌려준다', async () => {
+test('추천은 5분 미만 재사용하고 5분이 되면 새 값을 기다린다', async () => {
   const fixture = createFixture();
   const get = () => fixture.request('/recommend?region=검암');
   const first = await get();
@@ -223,15 +222,13 @@ test('추천은 5분간 재사용하고 갱신 요청에는 옛 값과 받은 �
   assert.equal(pickCalls(fixture).length, 1);
   fixture.routes.pick = () => Response.json({ ...PICK, categories: ['국밥'], message: '새 추천' });
   fixture.tick(1);
-  assert.deepEqual((await get()).body, first.body);
-  await setImmediate();
-  assert.equal(pickCalls(fixture).length, 2);
   const refreshed = await get();
   assert.equal(refreshed.status, 200);
   assert.deepEqual(refreshed.body, {
     ...first.body, categories: ['국밥'], message: '새 추천',
     updatedAt: new Date(START + 5 * MINUTE).toISOString(),
   });
+  await get();
   assert.equal(pickCalls(fixture).length, 2);
 });
 
@@ -250,36 +247,37 @@ test('동시에 온 첫 추천 요청 둘은 API 요청 한 건을 공유한다'
   assert.equal(pickCalls(fixture).length, 1);
 });
 
-test('같은 날 API 실패 때 옛 추천과 상태를 유지하고 오류만 기록한다', async () => {
+test('5분이 지난 뒤 API가 실패하면 옛 추천을 내보내지 않고 5분 동안 다시 부르지 않는다', async () => {
   const fixture = createFixture();
-  const first = await fixture.request('/recommend?region=검암');
+  assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
   fixture.routes.pick = () => new Response('', { status: 503 });
   fixture.tick(5 * MINUTE);
-  const stale = await fixture.request('/recommend?region=검암');
-  assert.equal(stale.status, 200);
-  assert.deepEqual(stale.body, first.body);
-  await setImmediate();
+  assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
   assert.deepEqual((await health(fixture)).recommend.picks.검암, {
-    state: 'ready', weatherClass: 'cold', count: 4,
+    state: 'ready', weatherClass: 'cold', baseAt: null, hours: [], count: 4,
     receivedAt: new Date(START).toISOString(), error: 'http-503',
   });
-  assert.deepEqual((await fixture.request('/recommend?region=검암')).body, first.body);
+  fixture.tick(5 * MINUTE - 1);
+  assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+  assert.equal(pickCalls(fixture).length, 2);
+  fixture.routes.pick = () => Response.json(PICK);
+  fixture.tick(1);
+  const recovered = await fixture.request('/recommend?region=검암');
+  assert.equal(recovered.status, 200);
+  assert.equal(recovered.body.updatedAt, new Date(START + 10 * MINUTE).toISOString());
+  assert.equal(pickCalls(fixture).length, 3);
 });
 
-test('정상으로 받은 추천 없음은 읽어 둔 추천을 덮어쓴다', async () => {
+test('정상으로 받은 추천 없음은 5분 뒤 바로 503이다', async () => {
   const fixture = createFixture();
-  const first = await fixture.request('/recommend?region=검암');
+  assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
   fixture.routes.pick = () => Response.json({
     ...PICK, state: 'pending', categories: [], message: null, weather_class: null,
   });
   fixture.tick(5 * MINUTE);
-  const stale = await fixture.request('/recommend?region=검암');
-  assert.equal(stale.status, 200);
-  assert.deepEqual(stale.body, first.body);
-  await setImmediate();
   assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
   assert.deepEqual((await health(fixture)).recommend.picks.검암, {
-    state: 'pending', weatherClass: null, count: 0,
+    state: 'pending', weatherClass: null, baseAt: null, hours: [], count: 0,
     receivedAt: new Date(START + 5 * MINUTE).toISOString(), error: null,
   });
 });
@@ -386,7 +384,7 @@ test('상태는 최초 빈 값과 마지막 지역·추천 상태를 공개하�
     ok: true, recommend: {
       regions: { count: 2, loadedAt: new Date(START).toISOString(), error: null },
       picks: { 검암: {
-        state: 'ready', weatherClass: 'cold', count: 4,
+        state: 'ready', weatherClass: 'cold', baseAt: null, hours: [], count: 4,
         receivedAt: new Date(START).toISOString(), error: null,
       } },
     },
@@ -438,4 +436,47 @@ test('모르는 지역은 최근 200개 경고만 기억한다', async () => {
   await fixture.request('/recommend?region=가짜0');
   assert.equal(warnings.length, 202);
   assert.equal(warnings.at(-1), '등록되지 않은 지역: 가짜0');
+});
+
+test('새 응답은 시간대·발표 시각을 본문과 상태에 담고 요청에는 region만 보낸다', async () => {
+  const baseAt = '2026-12-15T11:00:00+09:00';
+  const fixture = createFixture({ routes: { pick: () => Response.json({
+    region: '검암', date: '2026-12-15', state: 'ready', categories: ['중식', '국밥', '쌀국수'],
+    message: '비가 와요', weather_class: 'cold+rain', base_at: baseAt, hours: [12, 13, 14],
+  }) } });
+  const result = await fixture.request('/recommend?region=검암');
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body, {
+    ok: true, region: '검암', basis: ['weather'], source: 'ai',
+    weather: {
+      conditions: ['rain', 'cold'], badge: '☔ 12~14시 비', hours: [12, 13, 14],
+      apparentMin: null, apparentMax: null, precipitationProbabilityMax: null,
+    },
+    message: '비가 와요', categories: ['국밥', '쌀국수', '중식'],
+    updatedAt: new Date(START).toISOString(), baseAt,
+  });
+  assert.equal(pickCalls(fixture)[0].url, 'http://api.test/v1/pick?region=%EA%B2%80%EC%95%94');
+  assert.deepEqual((await health(fixture)).recommend.picks.검암, {
+    state: 'ready', weatherClass: 'cold+rain', baseAt, hours: [12, 13, 14],
+    count: 3, receivedAt: new Date(START).toISOString(), error: null,
+  });
+});
+
+test('끼니가 dinner 또는 숫자인 응답도 받는다', async () => {
+  for (const meal of ['dinner', 1]) {
+    const fixture = createFixture({ routes: { pick: () => Response.json({ ...PICK, meal }) } });
+    assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+  }
+});
+
+test('지역 목록도 5분 뒤 API가 실패하면 옛 목록을 내보내지 않는다', async () => {
+  const fixture = createFixture();
+  assert.equal((await fixture.request('/recommend?region=검암')).status, 200);
+  fixture.routes.regions = () => new Response('', { status: 503 });
+  fixture.tick(5 * MINUTE);
+  assertFailure(await fixture.request('/recommend?region=검암'), 503, 'recommend-unavailable');
+  assert.equal(pickCalls(fixture).length, 1);
+  assert.deepEqual((await health(fixture)).recommend.regions, {
+    count: 2, loadedAt: new Date(START).toISOString(), error: 'http-503',
+  });
 });

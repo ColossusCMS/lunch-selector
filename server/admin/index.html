@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>점심 룰렛 관리</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <h1>점심 룰렛 관리</h1>
+    <nav id="admin-sections" aria-label="관리 구역">
+      <button type="button" aria-pressed="true">공지</button>
+    </nav>
+    <div id="admin-theme" role="group" aria-label="화면 테마">
+      <button type="button" data-theme="system" aria-pressed="true">시스템</button>
+      <button type="button" data-theme="light" aria-pressed="false">밝게</button>
+      <button type="button" data-theme="dark" aria-pressed="false">어둡게</button>
+    </div>
+    <button type="button" id="admin-token-clear">토큰 지우기</button>
+  </header>
+  <section id="admin-token" hidden>
+    <form id="admin-token-form">
+      <label for="admin-token-input">관리 토큰</label>
+      <input id="admin-token-input" type="password" autocomplete="off">
+      <button type="submit">저장</button>
+      <p id="admin-token-status" role="status"></p>
+    </form>
+  </section>
+  <main id="admin-main" hidden>
+    <section class="admin-list" aria-label="공지 목록">
+      <div class="admin-controls">
+        <label for="admin-filter">상태</label>
+        <select id="admin-filter">
+          <option value="all">전체</option>
+          <option value="live">게시 중</option>
+          <option value="scheduled">예약</option>
+          <option value="ended">종료</option>
+          <option value="off">꺼짐</option>
+        </select>
+        <button type="button" id="admin-new">새 공지</button>
+        <button type="button" id="admin-reload">새로 불러오기</button>
+      </div>
+      <p id="admin-today" role="status"></p>
+      <p id="admin-list-status" role="status"></p>
+      <p class="admin-help">사이트 순서는 방문자별 ‘다시 띄우지 않기’ 설정을 반영하지 않아요.</p>
+      <ul id="admin-notice-list"></ul>
+    </section>
+    <section class="admin-editor" aria-label="공지 작성">
+      <form id="admin-notice-form" novalidate>
+        <label for="notice-id">ID</label>
+        <input id="notice-id" type="text" aria-describedby="admin-error-id">
+        <p id="admin-error-id" class="admin-field-error" data-field="id"></p>
+        <label class="admin-checkbox" for="notice-enabled">
+          <input id="notice-enabled" type="checkbox" aria-describedby="admin-error-enabled">사용
+        </label>
+        <p id="admin-error-enabled" class="admin-field-error" data-field="enabled"></p>
+        <label for="notice-start">시작일</label>
+        <input id="notice-start" type="text" placeholder="YYYY-MM-DD" inputmode="numeric" aria-describedby="admin-error-start">
+        <p id="admin-error-start" class="admin-field-error" data-field="start"></p>
+        <label for="notice-end">종료일</label>
+        <input id="notice-end" type="text" placeholder="YYYY-MM-DD" inputmode="numeric" aria-describedby="admin-error-end">
+        <p id="admin-error-end" class="admin-field-error" data-field="end"></p>
+        <label for="notice-title">제목</label>
+        <input id="notice-title" type="text" aria-describedby="admin-error-title">
+        <p id="admin-error-title" class="admin-field-error" data-field="title"></p>
+        <label for="notice-content">내용</label>
+        <div id="admin-markup-toolbar" role="toolbar" aria-label="문법"></div>
+        <textarea id="notice-content" rows="12" aria-describedby="admin-error-content"></textarea>
+        <p id="admin-error-content" class="admin-field-error" data-field="content"></p>
+        <label for="notice-button">버튼 글씨</label>
+        <input id="notice-button" type="text" aria-describedby="admin-error-button">
+        <p id="admin-error-button" class="admin-field-error" data-field="button"></p>
+        <label for="notice-link">링크</label>
+        <input id="notice-link" type="url" placeholder="https://" aria-describedby="admin-error-link">
+        <p id="admin-error-link" class="admin-field-error" data-field="link"></p>
+        <div class="admin-controls">
+          <button type="submit" id="admin-save">저장</button>
+          <button type="button" id="admin-copy">복제</button>
+          <button type="button" id="admin-delete" disabled>삭제</button>
+        </div>
+        <p id="admin-form-status" role="status"></p>
+      </form>
+    </section>
+    <section class="admin-preview-pane" aria-label="공지 미리보기">
+      <h2>미리보기</h2>
+      <div id="admin-preview" class="rating-dialog notice-dialog admin-preview"></div>
+      <button type="button" id="admin-popup" disabled>실제 팝업으로 보기</button>
+    </section>
+  </main>
+  <dialog id="admin-notice-dialog" class="rating-dialog notice-dialog" aria-labelledby="notice-title"></dialog>
+</body>
+</html>

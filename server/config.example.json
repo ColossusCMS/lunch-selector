@@ -7,12 +7,23 @@
   "db": {
     "host": "127.0.0.1",
     "port": 3306,
-    "database": "ai_selector_db",
+    "database": "lunch_selector_db",
+    "noticeDatabase": "lunch_selector_db",
     "user": "lunch-selector-api",
     "password": "여기에_비밀번호"
   },
   "recoApi": {
     "url": "http://192.168.0.200:8788",
     "token": "여기에_조회_토큰"
+  },
+  "admin": {
+    "host": "192.168.0.200",
+    "port": 8789,
+    "token": "여기에_32자_이상의_무작위_글자",
+    "siteUrl": "https://colossuscms.github.io/lunch-selector/",
+    "db": {
+      "user": "lunch-selector-admin",
+      "password": "여기에_비밀번호"
+    }
   }
 }

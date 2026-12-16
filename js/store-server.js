@@ -2,7 +2,7 @@ export function buildStoresUrl(base, modeId) {
   return `${base}/stores?mode=${encodeURIComponent(modeId)}`;
 }
 
-/** @returns {import('./stores.js?v=e71ae46fb585').Store[] | null} */
+/** @returns {import('./stores.js?v=93d6ff6556d2').Store[] | null} */
 export function parseStoresResponse(json) {
   if (json?.ok !== true || !Array.isArray(json.stores)) return null;
   const stores = [];

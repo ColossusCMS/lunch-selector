@@ -2,30 +2,32 @@
 
 import {
   APP_VERSION, ABOUT_URL, modes, initialMode, dataUrl, editUrl, KAKAO_MAP_KEY, RATING, ratingEnabled,
-  RECOMMEND_URL, RECOMMEND_MODE, STORES_URL, PUBLISH_URL, NOTICE, FEEDBACK, feedbackEnabled,
-} from './config.js?v=e71ae46fb585';
-import { loadStoresWithFallback, fetchCsvRows, createRequestCounter } from './data.js?v=e71ae46fb585';
-import { listRegions, listGroups, listCategories, filterCandidates, closedToday, pickTop } from './select.js?v=e71ae46fb585';
-import { celebrationPlan } from './celebrate-plan.js?v=e71ae46fb585';
-import { celebrate, reducedMotion } from './animation.js?v=e71ae46fb585';
-import { playFirstPick, showFirstPick } from './reveal.js?v=e71ae46fb585';
-import { canReplay } from './reveal-plan.js?v=e71ae46fb585';
-import { createSound } from './sound.js?v=e71ae46fb585';
-import { createMap, kakaoLink } from './map.js?v=e71ae46fb585';
-import { THEME_KEY, THEMES, parseTheme, applyTheme } from './theme.js?v=e71ae46fb585';
+  RECOMMEND_URL, RECOMMEND_MODE, RECOMMEND_REFRESH_AFTER, STORES_URL, NOTICES_URL, PUBLISH_URL, NOTICE, FEEDBACK, feedbackEnabled,
+} from './config.js?v=93d6ff6556d2';
+import { loadStoresWithFallback, fetchCsvRows, createRequestCounter } from './data.js?v=93d6ff6556d2';
+import { listRegions, listGroups, listCategories, filterCandidates, closedToday, pickTop } from './select.js?v=93d6ff6556d2';
+import { celebrationPlan } from './celebrate-plan.js?v=93d6ff6556d2';
+import { celebrate, reducedMotion } from './animation.js?v=93d6ff6556d2';
+import { playFirstPick, showFirstPick } from './reveal.js?v=93d6ff6556d2';
+import { canReplay } from './reveal-plan.js?v=93d6ff6556d2';
+import { createSound } from './sound.js?v=93d6ff6556d2';
+import { createMap, kakaoLink } from './map.js?v=93d6ff6556d2';
+import { THEME_KEY, THEMES, parseTheme, applyTheme } from './theme.js?v=93d6ff6556d2';
 import { PICK_KEY, ratingKey, aggregateRatings, cardTier, formatStatLine, parsePick, pickStatus,
   buildRatingBody, applySendResults, dropIfSame, ratingModeLabel,
-  shouldCheckRatings, shouldRefreshRatings } from './rating.js?v=e71ae46fb585';
+  shouldCheckRatings, shouldRefreshRatings } from './rating.js?v=93d6ff6556d2';
 
-import { EXCLUDE_KEY, EXCLUDE_DAYS, readExcluded, withoutExcluded } from './exclude.js?v=e71ae46fb585';
+import { EXCLUDE_KEY, EXCLUDE_DAYS, readExcluded, withoutExcluded } from './exclude.js?v=93d6ff6556d2';
 
 import {
-  buildRecommendUrl, fetchRecommendation, formatRecommendationAnnouncement, pickVisibleCategories,
-} from './recommend.js?v=e71ae46fb585';
+  buildRecommendUrl, decideRecommendationApply, formatRecommendationAnnouncement, pickVisibleCategories,
+  recommendationAnnouncement, recommendationView, requestRecommendation, shouldRefetchRecommendation,
+} from './recommend.js?v=93d6ff6556d2';
 
-import { activeNotices, hideNotice, parseNotices, readHidden, todayInSeoul } from './notice.js?v=e71ae46fb585';
-import { feedbackContext, shouldAutoPrompt } from './feedback.js?v=e71ae46fb585';
-import { createStarControl, showFeedback, showNotice } from './dialogs.js?v=e71ae46fb585';
+import { activeNotices, hideNotice, readHidden, todayInSeoul } from './notice.js?v=93d6ff6556d2';
+import { loadNoticesWithFallback } from './notice-server.js?v=93d6ff6556d2';
+import { feedbackContext, shouldAutoPrompt } from './feedback.js?v=93d6ff6556d2';
+import { createStarControl, showFeedback, showNotice } from './dialogs.js?v=93d6ff6556d2';
 
 const NOTICE_KEY = 'lunch-selector:notice-hidden';
 const FEEDBACK_KEY = 'lunch-selector:feedback-prompted';
@@ -46,6 +48,7 @@ const els = {
   modes: $('modes'),
   recommendRow: $('recommend-row'),
   recommendToggle: $('recommend-toggle'),
+  recommendToggleLabel: $('recommend-toggle-label'),
   recommendBadge: $('recommend-badge'),
   recommendMessage: $('recommend-message'),
   recommendSummary: $('recommend-summary'),
@@ -81,9 +84,9 @@ const els = {
 };
 
 const state = {
-  /** @type {import('./config.js?v=e71ae46fb585').Mode} */
+  /** @type {import('./config.js?v=93d6ff6556d2').Mode} */
   mode: null,
-  /** @type {import('./stores.js?v=e71ae46fb585').Store[]} */
+  /** @type {import('./stores.js?v=93d6ff6556d2').Store[]} */
   stores: [],
   /** @type {string | null} null이면 지역 미선택, ''는 하위 호환 지역 */
   region: null,
@@ -118,6 +121,7 @@ const storage = {
 const recommendation = {
   enabled: storage.get(RECOMMEND_KEY) === 'on',
   result: null,
+  outcome: 'none',
   manualSelection: false,
   requests: createRequestCounter(),
   byRegion: new Map(),
@@ -127,7 +131,7 @@ const noticeUrl = PUBLISH_URL && NOTICE.gid
   ? `${PUBLISH_URL}?gid=${encodeURIComponent(NOTICE.gid)}&single=true&output=csv` : '';
 const dialogs = [els.noticeDialog, els.ratingDialog, els.excludeDialog, els.revealDialog, els.feedbackDialog];
 const dialogOpen = () => dialogs.some((dialog) => dialog.open);
-let noticesLoading = Boolean(noticeUrl);
+let noticesLoading = Boolean(NOTICES_URL || noticeUrl);
 let notices = [];
 let noticeIndex = 0;
 let ratingsAfterNotices = false;
@@ -429,11 +433,14 @@ function readNoticePreferences(date) {
 }
 
 async function loadNotices() {
-  if (!noticeUrl) return;
+  if (!NOTICES_URL && !noticeUrl) return;
   try {
-    const rows = await fetchCsvRows(noticeUrl, fetch, { timeout: 4000 });
+    const list = await loadNoticesWithFallback({
+      serverUrl: NOTICES_URL,
+      readSheet: noticeUrl ? () => fetchCsvRows(noticeUrl, fetch, { timeout: 4000 }) : undefined,
+    });
     const date = todayInSeoul();
-    notices = activeNotices(parseNotices(rows), date, readNoticePreferences(date));
+    notices = activeNotices(list, date, readNoticePreferences(date));
     if (notices.length) ratingsAfterNotices = true;
   } catch (error) {
     console.warn('공지를 불러오지 못했어요', error);
@@ -446,7 +453,7 @@ async function loadNotices() {
 function openFeedback() {
   const context = feedbackContext({
     region: state.region, recommendation: recommendation.result,
-    recommendOn: recommendation.enabled, store: lastStore, version: APP_VERSION,
+    recommendOn: recommendation.enabled && recommendation.outcome === 'ok', store: lastStore, version: APP_VERSION,
   });
   showFeedback(els.feedbackDialog, FEEDBACK, context);
 }
@@ -521,18 +528,22 @@ function readGroups() {
 }
 
 function renderRecommendation({ pending = false } = {}) {
-  const { result, enabled } = recommendation;
-  const badge = enabled ? '' : result?.badge ?? '';
-  els.recommendRow.hidden = !result;
-  els.recommendToggle.setAttribute('aria-pressed', String(enabled));
-  els.recommendBadge.textContent = badge;
-  els.recommendBadge.hidden = !badge;
-  els.recommendMessage.hidden = !result || !enabled;
-  els.recommendSummary.textContent = enabled ? result?.message ?? '' : '';
-  els.recommendDetails.textContent = result && enabled
-    ? `🤖 AI 추천 · ${result.region} 점심시간 날씨 기준`
-    : '';
-  if (!enabled || (!result && !pending)) els.recommendGuide.hidden = true;
+  const view = recommendationView({
+    outcome: recommendation.outcome, enabled: recommendation.enabled, pending, result: recommendation.result,
+  });
+  els.recommendRow.hidden = view.rowHidden;
+  els.recommendToggle.setAttribute('aria-pressed', String(view.togglePressed));
+  els.recommendToggle.removeAttribute('aria-busy');
+  els.recommendToggle.classList.toggle('is-warning', view.toggleWarning);
+  els.recommendToggleLabel.textContent = view.toggleLabel;
+  els.recommendBadge.textContent = view.badge;
+  els.recommendBadge.hidden = !view.badge;
+  els.recommendMessage.hidden = view.messageHidden;
+  els.recommendMessage.classList.toggle('is-warning', view.toggleWarning);
+  els.recommendSummary.textContent = view.summary;
+  els.recommendDetails.textContent = view.details;
+  els.recommendDetails.hidden = !view.details;
+  if (view.hideGuide) els.recommendGuide.hidden = true;
 }
 
 function applyRecommendation() {
@@ -551,40 +562,83 @@ function announceRecommendation(appliedCount) {
   }
 }
 
-async function loadRecommendation() {
-  const id = recommendation.requests.next();
+function currentRecommendationEntry() {
+  return state.region ? recommendation.byRegion.get(state.region) : undefined;
+}
+
+function startRecommendationRequest(region, entry) {
+  return requestRecommendation(buildRecommendUrl(RECOMMEND_URL, region))
+    .then(({ outcome, recommendation: result }) => {
+      const matched = outcome === 'ok' && result?.region === region;
+      entry.outcome = outcome === 'ok' && !matched ? 'unavailable' : outcome;
+      entry.result = matched ? result : null;
+      entry.fetchedAt = Date.now();
+      entry.request = null;
+      return entry;
+    });
+}
+
+/** @param {{ source?: 'select' | 'return' | 'retry' }} [options] */
+async function loadRecommendation({ source = 'select' } = {}) {
   const { region, mode } = state;
-  recommendation.manualSelection = false;
-  if (!RECOMMEND_URL || mode.id !== RECOMMEND_MODE || !region) {
+  const eligible = Boolean(RECOMMEND_URL) && mode?.id === RECOMMEND_MODE && Boolean(region);
+  if (source !== 'select') {
+    const current = eligible ? recommendation.byRegion.get(region) : undefined;
+    if (!eligible || current?.request) return;
+    if (source === 'return' && current && !shouldRefetchRecommendation(current.fetchedAt, Date.now(), RECOMMEND_REFRESH_AFTER)) return;
+  }
+  const id = recommendation.requests.next();
+  const previousOutcome = recommendation.outcome;
+  const previousMessage = recommendation.result?.message ?? null;
+  if (source === 'select') recommendation.manualSelection = false;
+  if (!eligible) {
+    recommendation.outcome = 'none';
     recommendation.result = null;
     renderRecommendation();
     return;
   }
-
-  if (!recommendation.byRegion.has(region)) {
-    const entry = { result: undefined, request: null };
-    const url = buildRecommendUrl(RECOMMEND_URL, region);
-    entry.request = fetchRecommendation(url).then((result) => {
-      entry.result = result?.region === region ? result : null;
-      return entry.result;
-    });
+  let entry = recommendation.byRegion.get(region);
+  if (!entry) {
+    entry = { outcome: null, result: null, fetchedAt: null, request: null };
     recommendation.byRegion.set(region, entry);
   }
-
-  const entry = recommendation.byRegion.get(region);
-  let result = entry.result;
-  if (result === undefined) {
-    recommendation.result = null;
-    renderRecommendation({ pending: true });
-    result = await entry.request;
-    if (!recommendation.requests.isLatest(id) || state.region !== region || state.mode !== mode) return;
-    if (state.spinning || state.replaying || els.cardFlip.classList.contains('revealed')) {
-      recommendation.manualSelection = true;
-    }
+  if (!entry.request && (source !== 'select' || shouldRefetchRecommendation(entry.fetchedAt, Date.now(), RECOMMEND_REFRESH_AFTER))) {
+    entry.request = startRecommendationRequest(region, entry);
   }
+  if (entry.request) {
+    if (source === 'select') {
+      recommendation.outcome = 'none';
+      recommendation.result = null;
+      renderRecommendation({ pending: true });
+    } else {
+      els.recommendToggle.setAttribute('aria-busy', 'true');
+    }
+    await entry.request;
+    if (!recommendation.requests.isLatest(id) || state.region !== region || state.mode !== mode) return;
+  }
+  const { outcome, result } = entry;
+  const busy = state.spinning || state.replaying
+    || (source !== 'retry' && els.cardFlip.classList.contains('revealed'));
+  const decision = decideRecommendationApply({
+    outcome, enabled: recommendation.enabled, manualSelection: recommendation.manualSelection, busy,
+  });
+  if (busy) recommendation.manualSelection = true;
+  recommendation.outcome = outcome;
   recommendation.result = result;
+  let appliedCount = null;
+  if (decision === 'apply') {
+    if (source === 'retry') resetResult();
+    appliedCount = applyRecommendation();
+  }
   renderRecommendation();
-  announceRecommendation(applyRecommendation());
+  const text = recommendationAnnouncement({
+    source, enabled: recommendation.enabled, outcome, result, previousOutcome, previousMessage, appliedCount,
+  });
+  if (text) els.announce.textContent = text;
+  if (source === 'retry' && outcome === 'ok' && recommendation.enabled && !storage.get(RECOMMEND_GUIDE_KEY)) {
+    storage.set(RECOMMEND_GUIDE_KEY, '1');
+    els.recommendGuide.hidden = false;
+  }
 }
 
 function dismissRecommendGuide() {
@@ -728,7 +782,7 @@ async function present(picks, candidates, sound) {
   els.rank1.classList.add('unveiled');
   lastStore = first.name;
   if (shouldAutoPrompt({
-    enabled: feedbackOn, recommendOn: recommendation.enabled,
+    enabled: feedbackOn, recommendOn: recommendation.enabled && recommendation.outcome === 'ok',
     mode: state.mode.id, prompted: feedbackPrompted,
   })) pendingFeedbackRound = round;
   if (ratingsOn) {
@@ -892,7 +946,25 @@ async function load() {
 }
 
 els.recommendToggle.addEventListener('click', () => {
-  if (!recommendation.result || state.spinning || state.replaying) return;
+  if (state.spinning || state.replaying) return;
+  if (currentRecommendationEntry()?.request) return; // 받는 중(연타 포함)에는 누름을 무시한다
+  if (recommendation.outcome === 'unavailable') {
+    if (recommendation.enabled) {
+      // 오류 배지가 떠 있을 때(설정 켜짐) 누름 → 끈다. 다시 받지 않는다. 업종과 결과 카드는 건드리지 않는다.
+      recommendation.enabled = false;
+      storage.set(RECOMMEND_KEY, 'off');
+      renderRecommendation();
+      return;
+    }
+    // 꺼 둔 상태에서 누름 → 켜면서 그 자리에서 다시 받아 본다.
+    recommendation.enabled = true;
+    recommendation.manualSelection = false;
+    storage.set(RECOMMEND_KEY, 'on');
+    renderRecommendation();
+    void loadRecommendation({ source: 'retry' });
+    return;
+  }
+  if (!recommendation.result) return;
   recommendation.enabled = !recommendation.enabled;
   recommendation.manualSelection = false;
   storage.set(RECOMMEND_KEY, recommendation.enabled ? 'on' : 'off');
@@ -967,6 +1039,12 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) initRatings();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void loadRecommendation({ source: 'return' });
+});
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) void loadRecommendation({ source: 'return' });
 });
 els.includeExcluded.checked = false;
 els.retry.addEventListener('click', load);

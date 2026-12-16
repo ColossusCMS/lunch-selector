@@ -10,8 +10,8 @@ const payload = {
 };
 const expected = {
   region: '검암', categories: ['국밥'], badge: '☔ 오늘 비',
-  message: payload.message, updatedAt: payload.updatedAt, source: 'rule',
-  weather: { badge: '☔ 오늘 비', conditions: ['rain'], apparentMin: null, apparentMax: null,
+  message: payload.message, updatedAt: payload.updatedAt, source: 'rule', baseAt: null,
+  weather: { badge: '☔ 오늘 비', hours: [], conditions: ['rain'], apparentMin: null, apparentMax: null,
     precipitationProbabilityMax: null },
 };
 

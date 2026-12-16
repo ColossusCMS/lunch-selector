@@ -1,6 +1,6 @@
-import { buildFeedbackBody, feedbackStarLabel } from './feedback.js?v=e71ae46fb585';
-import { parseNoticeMarkup } from './notice-markup.js?v=e71ae46fb585';
-import { starLabel } from './rating.js?v=e71ae46fb585';
+import { buildFeedbackBody, feedbackStarLabel } from './feedback.js?v=93d6ff6556d2';
+import { parseNoticeMarkup } from './notice-markup.js?v=93d6ff6556d2';
+import { starLabel } from './rating.js?v=93d6ff6556d2';
 
 const element = (tag, className, textContent = '') =>
   Object.assign(document.createElement(tag), { className, textContent });
@@ -63,7 +63,7 @@ function appendNoticeInline(parent, nodes) {
   }
 }
 
-function renderNoticeContent(text, title) {
+export function renderNoticeContent(text, title) {
   const content = element('div', 'notice-content');
   for (const block of parseNoticeMarkup(text, title)) {
     if (block.type === 'image') {

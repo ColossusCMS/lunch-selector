@@ -11,22 +11,22 @@ const PICK = {
 const CONTEXT = { region: '검암', today: '2026-12-15' };
 const VALUE = {
   state: 'ready', date: '2026-12-15', weatherClass: 'cold', message: PICK.message,
-  categories: ['동태탕', '마라', '뼈해장국', '우동'],
+  categories: ['동태탕', '마라', '뼈해장국', '우동'], baseAt: null, hours: [],
 };
 
 for (const [input, conditions, badge] of [
-  ['cold', ['cold'], '🥶 오늘 쌀쌀'],
-  ['hot', ['hot'], '🥵 오늘 더움'],
-  ['rain', ['rain'], '☔ 오늘 비'],
-  ['snow', ['rain'], '❄️ 오늘 눈'],
+  ['cold', ['cold'], '🥶 쌀쌀'],
+  ['hot', ['hot'], '🥵 더움'],
+  ['rain', ['rain'], '☔ 비'],
+  ['snow', ['rain'], '❄️ 눈'],
   ['mild', [], ''],
-  ['cold+rain', ['rain', 'cold'], '☔ 오늘 비'],
-  ['cold+snow', ['rain', 'cold'], '❄️ 오늘 눈'],
-  ['hot+rain', ['rain', 'hot'], '☔ 오늘 비'],
-  ['cold+hot', ['hot', 'cold'], '🥵 오늘 더움'],
-  ['snow+cold', ['rain', 'cold'], '❄️ 오늘 눈'],
+  ['cold+rain', ['rain', 'cold'], '☔ 비'],
+  ['cold+snow', ['rain', 'cold'], '❄️ 눈'],
+  ['hot+rain', ['rain', 'hot'], '☔ 비'],
+  ['cold+hot', ['hot', 'cold'], '🥵 더움'],
+  ['snow+cold', ['rain', 'cold'], '❄️ 눈'],
   ['fog', [], ''],
-  ['cold+fog', ['cold'], '🥶 오늘 쌀쌀'],
+  ['cold+fog', ['cold'], '🥶 쌀쌀'],
   ['Cold', [], ''],
   ['', [], ''],
   [null, [], ''],
@@ -41,9 +41,9 @@ for (const [input, conditions, badge] of [
 
 test('눈과 비 배지의 코드포인트를 보존하고 조건 배열은 매번 새로 만든다', () => {
   assert.deepEqual([...classifyWeather('snow').badge].map((char) => char.codePointAt(0)),
-    [0x2744, 0xfe0f, 0x20, 0xc624, 0xb298, 0x20, 0xb208]);
+    [0x2744, 0xfe0f, 0x20, 0xb208]);
   assert.deepEqual([...classifyWeather('rain').badge].map((char) => char.codePointAt(0)),
-    [0x2614, 0x20, 0xc624, 0xb298, 0x20, 0xbe44]);
+    [0x2614, 0x20, 0xbe44]);
   for (const input of ['cold', 'mild', null]) {
     assert.notEqual(classifyWeather(input).conditions, classifyWeather(input).conditions);
   }
@@ -115,7 +115,7 @@ for (const input of [null, [], 'x']) {
 
 for (const [field, invalid] of [
   ['categories', '국밥'], ['message', 1], ['weather_class', 1], ['state', 1],
-  ['region', 1], ['meal', 1], ['date', 1],
+  ['region', 1], ['date', 1],
 ]) {
   test(`추천의 ${field}가 없거나 자료형이 다르면 모양 오류다`, () => {
     const missing = { ...PICK };
@@ -127,7 +127,6 @@ for (const [field, invalid] of [
 
 for (const [patch, reason] of [
   [{ region: '서울역' }, 'region-mismatch'],
-  [{ meal: 'dinner' }, 'meal-mismatch'],
   [{ date: '2026-12-14' }, 'date-mismatch'],
 ]) {
   test(`추천의 요청 정보가 다르면 ${reason} 사유로 거부한다`, () => {
@@ -135,11 +134,11 @@ for (const [patch, reason] of [
   });
 }
 
-test('응답 검사는 모양·지역·끼니·날짜 순서로 첫 사유를 반환한다', () => {
-  const mismatches = { ...PICK, region: '서울역', meal: 'dinner', date: '2026-12-14' };
+test('응답 검사는 모양·지역·날짜 순서로 첫 사유를 반환한다', () => {
+  const mismatches = { ...PICK, region: '서울역', date: '2026-12-14' };
   assert.deepEqual(readPick({ ...mismatches, message: 1 }, CONTEXT), { ok: false, reason: 'shape' });
   assert.deepEqual(readPick(mismatches, CONTEXT), { ok: false, reason: 'region-mismatch' });
-  assert.deepEqual(readPick({ ...mismatches, region: '검암' }, CONTEXT), { ok: false, reason: 'meal-mismatch' });
+  assert.deepEqual(readPick({ ...mismatches, region: '검암' }, CONTEXT), { ok: false, reason: 'date-mismatch' });
 });
 
 test('사이트 추천 응답 전체와 키 순서·빈 문구·배열 복사를 보장한다', () => {
@@ -148,13 +147,75 @@ test('사이트 추천 응답 전체와 키 순서·빈 문구·배열 복사를
   assert.deepEqual(result, {
     ok: true, region: '검암', basis: ['weather'], source: 'ai',
     weather: {
-      conditions: ['cold'], badge: '🥶 오늘 쌀쌀',
+      conditions: ['cold'], badge: '🥶 쌀쌀', hours: [],
       apparentMin: null, apparentMax: null, precipitationProbabilityMax: null,
     },
-    message: PICK.message, categories: ['동태탕', '마라', '뼈해장국', '우동'], updatedAt,
+    message: PICK.message, categories: ['동태탕', '마라', '뼈해장국', '우동'], updatedAt, baseAt: null,
   });
   assert.deepEqual(Object.keys(result),
-    ['ok', 'region', 'basis', 'source', 'weather', 'message', 'categories', 'updatedAt']);
+    ['ok', 'region', 'basis', 'source', 'weather', 'message', 'categories', 'updatedAt', 'baseAt']);
   assert.notEqual(result.categories, VALUE.categories);
   assert.equal(buildRecommendation({ region: '검암', value: { ...VALUE, message: null }, updatedAt }).message, '');
+});
+
+const BASE_AT = '2026-12-15T11:00:00+09:00';
+
+test('새 응답의 발표 시각과 시간대를 읽고 시간대 배열을 복사한다', () => {
+  const input = { ...PICK, base_at: BASE_AT, hours: [12, 13, 14] };
+  delete input.meal;
+  const result = readPick(input, CONTEXT);
+  assert.deepEqual(result, { ok: true, value: { ...VALUE, baseAt: BASE_AT, hours: [12, 13, 14] } });
+  assert.notEqual(result.value.hours, input.hours);
+});
+
+test('끼니는 값과 자료형·존재 여부에 관계없이 무시한다', () => {
+  for (const meal of ['dinner', 1, null, undefined]) {
+    const input = { ...PICK, meal };
+    if (meal === undefined) delete input.meal;
+    assert.deepEqual(readPick(input, CONTEXT), { ok: true, value: VALUE });
+  }
+});
+
+test('발표 시각과 시간대가 없거나 형이 틀려도 허용하고 시간대 정수만 남긴다', () => {
+  for (const base_at of [1, '', null, undefined]) {
+    const input = { ...PICK, base_at };
+    if (base_at === undefined) delete input.base_at;
+    assert.deepEqual(readPick(input, CONTEXT), { ok: true, value: VALUE });
+  }
+  for (const hours of ['x', null, {}, undefined]) {
+    const input = { ...PICK, hours };
+    if (hours === undefined) delete input.hours;
+    assert.deepEqual(readPick(input, CONTEXT), { ok: true, value: VALUE });
+  }
+  assert.deepEqual(readPick({ ...PICK, hours: [12, '13', 13.5, -1, 24, 14, null] }, CONTEXT),
+    { ok: true, value: { ...VALUE, hours: [12, 14] } });
+});
+
+test('날씨 배지는 시간대와 자정 넘김을 표시하고 기존 조건을 유지한다', () => {
+  assert.deepEqual(classifyWeather('cold+rain', [12, 13, 14]), {
+    conditions: ['rain', 'cold'], badge: '☔ 12~14시 비',
+  });
+  for (const [weather, hours, badge] of [
+    ['snow', [23, 0, 1], '❄️ 23~1시 눈'], ['hot', [15], '🥵 15시 더움'],
+    ['cold', [], '🥶 쌀쌀'], ['mild', [12, 13, 14], ''], [null, [12, 13, 14], ''],
+  ]) assert.equal(classifyWeather(weather, hours).badge, badge);
+  assert.deepEqual([...classifyWeather('snow', [23, 0, 1]).badge].map((char) => char.codePointAt(0)),
+    [0x2744, 0xfe0f, 0x20, 0x32, 0x33, 0x7e, 0x31, 0xc2dc, 0x20, 0xb208]);
+});
+
+test('새 추천 응답은 시간대 배열을 복사하고 옛 내부 값도 허용한다', () => {
+  const input = { ...PICK, weather_class: 'cold+rain', base_at: BASE_AT, hours: [12, 13, 14] };
+  delete input.meal;
+  const { value } = readPick(input, CONTEXT);
+  const result = buildRecommendation({ region: '검암', value, updatedAt: 'now' });
+  assert.equal(result.weather.badge, '☔ 12~14시 비');
+  assert.deepEqual(result.weather.hours, [12, 13, 14]);
+  assert.notEqual(result.weather.hours, value.hours);
+  assert.equal(result.baseAt, BASE_AT);
+  const legacy = { ...VALUE };
+  delete legacy.hours;
+  delete legacy.baseAt;
+  const old = buildRecommendation({ region: '검암', value: legacy, updatedAt: 'now' });
+  assert.deepEqual(old.weather.hours, []);
+  assert.equal(old.baseAt, null);
 });

@@ -1,10 +1,10 @@
 // CSV 주소에서 가게 목록을 읽어온다.
 
-import { parseCsv } from './csv.js?v=e71ae46fb585';
-import { rowsToStores } from './stores.js?v=e71ae46fb585';
-import { buildStoresUrl, fetchServerStores } from './store-server.js?v=e71ae46fb585';
+import { parseCsv } from './csv.js?v=93d6ff6556d2';
+import { rowsToStores } from './stores.js?v=93d6ff6556d2';
+import { buildStoresUrl, fetchServerStores } from './store-server.js?v=93d6ff6556d2';
 
-/** @typedef {import('./stores.js?v=e71ae46fb585').Store} Store */
+/** @typedef {import('./stores.js?v=93d6ff6556d2').Store} Store */
 
 /** 불러오기마다 번호를 붙여 가장 최근 요청인지 확인한다. */
 export function createRequestCounter() {

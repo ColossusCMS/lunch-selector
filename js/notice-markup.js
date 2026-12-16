@@ -1,4 +1,4 @@
-import { httpsLink } from './notice.js?v=e71ae46fb585';
+import { httpsLink } from './notice.js?v=93d6ff6556d2';
 
 const KINDS = new Map([
   ['굵게', { type: 'style', tag: 'strong', className: 'notice-bold' }],
@@ -17,6 +17,8 @@ const MAX_IMAGES = 3;
 const MAX_IMAGE_URL_LENGTH = 2000;
 const IMAGE_PERCENT = /^\d{1,3}%$/;
 const IMAGE_FILE = /^[A-Za-z0-9_-]{1,60}\.(png|jpe?g|webp|gif)$/i;
+export const MARKUP_KINDS = Object.freeze([...KINDS].map(([name, { type }]) => Object.freeze({ name, type })));
+export const NOTICE_IMAGE_FILE = IMAGE_FILE;
 
 function pairBraces(line) {
   const openings = [];

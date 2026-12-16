@@ -12,7 +12,7 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch { /* 저장소를 못 쓰면 시스템 설정을 따른다 */ }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=e71ae46fb585">
+  <link rel="stylesheet" href="css/style.css?v=93d6ff6556d2">
 </head>
 <body>
   <main class="app">
@@ -25,7 +25,7 @@
     <div id="recommend-row" class="filter-row" hidden>
       <span class="filter-label" id="recommend-label">추천</span>
       <div class="chips recommend-chips" role="group" aria-labelledby="recommend-label">
-        <button id="recommend-toggle" type="button" class="recommend-toggle" aria-pressed="false">🤖 AI 메뉴 추천 <span class="recommend-switch" aria-hidden="true"></span></button>
+        <button id="recommend-toggle" type="button" class="recommend-toggle" aria-pressed="false"><span id="recommend-toggle-label">🤖 AI 메뉴 추천</span> <span class="recommend-switch" aria-hidden="true"></span></button>
         <span id="recommend-badge" class="recommend-badge" hidden></span>
       </div>
     </div>
@@ -89,7 +89,7 @@
   <aside id="recommend-guide" class="recommend-guide" aria-labelledby="recommend-guide-title" hidden>
     <h2 id="recommend-guide-title">🤖 AI 메뉴 추천을 켰어요</h2>
     <ul>
-      <li>AI가 오늘 날씨를 보고 어울리는 업종을 골라 켜줘요</li>
+      <li>AI가 앞으로 세 시간 날씨를 보고 어울리는 업종을 골라 켜줘요</li>
       <li>지역을 바꾸면 그 지역 날씨로 다시 골라요</li>
       <li>업종 버튼은 언제든 직접 바꿀 수 있어요</li>
     </ul>
@@ -119,6 +119,6 @@
       });
     })();
   </script>
-  <script type="module" src="js/app.js?v=e71ae46fb585" onerror="window.__lunchStartFailed()"></script>
+  <script type="module" src="js/app.js?v=93d6ff6556d2" onerror="window.__lunchStartFailed()"></script>
 </body>
 </html>

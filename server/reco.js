@@ -1,3 +1,5 @@
+import { hoursLabel, readHours } from '../js/recommend.js';
+
 const dateFormat = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -6,10 +8,11 @@ const dateFormat = new Intl.DateTimeFormat('sv-SE', {
 export const seoulDate = dateFormat.format;
 
 export const RECO_BADGES = Object.freeze({
-  rain: '☔ 오늘 비', snow: '❄️ 오늘 눈', hot: '🥵 오늘 더움', cold: '🥶 오늘 쌀쌀',
+  rain: Object.freeze(['☔', '비']), snow: Object.freeze(['❄️', '눈']),
+  hot: Object.freeze(['🥵', '더움']), cold: Object.freeze(['🥶', '쌀쌀']),
 });
 
-export function classifyWeather(weatherClass) {
+export function classifyWeather(weatherClass, hours = []) {
   if (typeof weatherClass !== 'string') return { conditions: [], badge: '' };
   const parts = new Set(weatherClass.split('+'));
   const conditions = [];
@@ -17,7 +20,9 @@ export function classifyWeather(weatherClass) {
   if (parts.has('hot')) conditions.push('hot');
   if (parts.has('cold')) conditions.push('cold');
   const primary = ['snow', 'rain', 'hot', 'cold'].find((part) => parts.has(part));
-  return { conditions, badge: RECO_BADGES[primary] ?? '' };
+  const pair = RECO_BADGES[primary];
+  const label = hoursLabel(hours);
+  return { conditions, badge: pair ? (label ? `${pair[0]} ${label} ${pair[1]}` : `${pair[0]} ${pair[1]}`) : '' };
 }
 
 export function readRegions(json) {
@@ -33,7 +38,7 @@ export function readPick(json, { region, today }) {
   if (json === null || typeof json !== 'object' || Array.isArray(json)) {
     return { ok: false, reason: 'shape' };
   }
-  if (typeof json.region !== 'string' || typeof json.meal !== 'string'
+  if (typeof json.region !== 'string'
     || typeof json.date !== 'string' || typeof json.state !== 'string'
     || !Array.isArray(json.categories)
     || (typeof json.message !== 'string' && json.message !== null)
@@ -41,7 +46,6 @@ export function readPick(json, { region, today }) {
     return { ok: false, reason: 'shape' };
   }
   if (json.region !== region) return { ok: false, reason: 'region-mismatch' };
-  if (json.meal !== 'lunch') return { ok: false, reason: 'meal-mismatch' };
   if (json.date !== today) return { ok: false, reason: 'date-mismatch' };
   const categories = [...new Set(json.categories
     .filter((name) => typeof name === 'string' && [...name].length <= 20))]
@@ -51,15 +55,18 @@ export function readPick(json, { region, today }) {
     value: {
       state: json.state, date: json.date, weatherClass: json.weather_class,
       message: json.message, categories,
+      baseAt: typeof json.base_at === 'string' && json.base_at !== '' ? json.base_at : null,
+      hours: readHours(json.hours),
     },
   };
 }
 
 export function buildRecommendation({ region, value, updatedAt }) {
-  const { conditions, badge } = classifyWeather(value.weatherClass);
+  const hours = readHours(value.hours);
+  const { conditions, badge } = classifyWeather(value.weatherClass, hours);
   return {
     ok: true, region, basis: ['weather'], source: 'ai',
-    weather: { conditions, badge, apparentMin: null, apparentMax: null, precipitationProbabilityMax: null },
-    message: value.message ?? '', categories: [...value.categories], updatedAt,
+    weather: { conditions, badge, hours, apparentMin: null, apparentMax: null, precipitationProbabilityMax: null },
+    message: value.message ?? '', categories: [...value.categories], updatedAt, baseAt: value.baseAt ?? null,
   };
 }

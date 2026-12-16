@@ -128,7 +128,7 @@ cp server/config.example.json server/config.json
 docker compose -f server/compose.example.yml up -d --build
 ```
 
-- 추천은 ai-selector-module이 미리 만들어 둔 값을 받아 쓴다. 서버는 `/recommend?region=` 요청을 받으면 ai-selector-module API의 `GET /v1/pick?region=<지역>&meal=lunch`를 부르고 값을 사이트의 모양으로 바꿔 건넨다. 서버는 스스로 AI를 부르거나 날씨를 받지 않는다. 날씨 분류(`cold`, `hot`, `rain`, `snow`, `mild`)는 배지로 바뀌며, 비·눈 → 더움 → 추움 순으로 하나를 표시한다.
+- 추천은 ai-selector-module이 예보 발표 시각마다 새로 만들어 둔 값을 받아 쓴다. 서버는 `/recommend?region=` 요청을 받으면 ai-selector-module API의 `GET /v1/pick?region=<지역>`를 부르고 값을 사이트의 모양으로 바꿔 건넨다. 서버는 스스로 AI를 부르거나 날씨를 받지 않는다. 날씨 분류(`cold`, `hot`, `rain`, `snow`, `mild`)는 배지로 바뀌며, 비·눈 → 더움 → 추움 순으로 하나를 표시한다. 단기예보가 발표될 때마다(하루 여덟 번) 다음 세 시각의 날씨로 추천을 만든다. 시간대가 있으면 `☔ 12~14시 비`, 없으면 `☔ 비`처럼 표시한다.
 - `server/config.json`에 `recoApi` 항목을 넣는다. `url`은 `http://` 또는 `https://`로 시작하며 끝 슬래시는 있어도 된다. 운영값은 `http://192.168.0.200:8788`이다. **토큰은 git에 올라가지 않는 `server/config.json`에만 둔다.** 화면 코드(`js/`)나 저장소의 다른 파일에 넣지 않는다. 형식이 틀리면 서버는 `추천 서버 설정 형식 오류`로 시작하지 않는다. `recoApi`가 없으면 `/recommend`는 404이고 화면의 추천 줄이 숨는다.
 
   ```json
@@ -142,24 +142,35 @@ docker compose -f server/compose.example.yml up -d --build
 - API에 등록된 지역만 추천한다. 서버는 `GET /v1/regions`로 지역 목록을 받아 5분 동안 쓰고, 목록에 없는 지역은 `/v1/pick`을 부르지 않고 404(`unknown-region`)로 답한다. 지역을 더하는 일은 ai-selector-module의 설정과 가게 자료에서 한다. 추천 서버 설정은 고칠 필요가 없다.
 - Compose는 호스트 네트워크를 쓰므로 `port`가 곧 호스트 포트다. `allowedOrigins`에는 추천 API를 호출할 화면의 출처를 넣는다. 외부 HTTPS 주소는 별도로 준비한다.
 - API는 내부망에만 열려 있다. Compose가 호스트 네트워크를 쓰므로 컨테이너에서 `192.168.0.200:8788`로 닿는다. 서버가 뜰 때는 API에 접속하지 않고 첫 요청 때 부른다. 호출 제한 시간은 3초다.
-- 지역별로 5분 동안 받아 둔 추천을 쓴다. API가 실패하면 같은 날 받아 둔 추천을 마지막 성공 시점부터 6시간까지 계속 내보내고 5분 뒤 다시 시도한다. 한국 날짜가 바뀌면 어제 받은 추천은 쓰지 않는다.
-- API의 업종 목록이 비어 있으면(이유는 API의 `state`) `/recommend`는 503(`recommend-unavailable`)이고 화면의 추천 줄과 날씨 배지가 모두 숨는다. 이 정상 응답은 받아 둔 추천도 덮어쓴다. API에 닿지 않거나 오류이거나 응답 모양이 다르고 사용할 캐시도 없을 때도 503이다. 룰렛과 업종 선택은 그대로 쓸 수 있다.
-- `curl http://localhost:8787/health`로 `recommend.regions`의 `count`(지역 수), `loadedAt`(목록을 받은 시각), `error`(마지막 오류)와 `recommend.picks.<지역>`의 `state`(API 추천 상태), `weatherClass`(날씨 분류), `count`(업종 수), `receivedAt`(받은 시각), `error`(마지막 오류)를 확인한다. `picks`에는 오늘 조회한 지역만 나오고 날짜가 바뀌면 비워진다. `error`는 `timeout`(3초 초과), `network`(연결 실패), `http-<상태 코드>`(API 오류 응답), `shape`(응답 형식 오류), `region-mismatch`(지역 불일치), `meal-mismatch`(끼니 불일치), `date-mismatch`(한국 날짜 불일치)다. `http-401`이면 토큰을 확인한다. 자세한 내용은 `docker logs lunch-recommend`의 `[recommend]` 줄에 있고 토큰은 `***`로 가려진다. 이어서 `curl 'http://localhost:8787/recommend?region=검암'`으로 응답을 확인한다.
+- 지역 목록과 지역별 추천은 받은 지 5분 미만이면 재사용한다. 5분이 되면 새 답을 기다리고, API가 실패하면 503(`recommend-unavailable`)으로 답한다. 실패 뒤 5분 동안은 API를 다시 부르지 않으므로 그사이에 API가 복구돼도 추천은 최대 5분간 중단된다. 한국 날짜가 바뀌면 어제 받은 추천은 쓰지 않는다.
+- 업종이 빈 정상 응답은 받아 둔 추천도 덮어쓴다. 업종이 비었거나 API 연결·응답 검사에 실패하면 503이다. 추천을 켜 둔 경우 토글이 켜진 채 빨간색으로 표시되고 글자가 `⚠️ AI 추천 오류`로 바뀐다. 토글 아래에는 “지금은 AI 추천을 불러올 수 없어요. 업종을 직접 골라 주세요”라고 안내한다. 저장된 설정은 유지한다. 꺼 둔 화면에서는 날씨 배지만 사라진다. 이때 토글을 끄면 업종 선택을 유지한 채 평소의 꺼진 모양으로 돌아가고, 다시 켜면 그 자리에서 추천을 새로 받는다. 미등록 지역(404 `unknown-region`)에서는 추천 줄을 숨긴다. 룰렛과 업종 선택은 그대로 쓸 수 있다.
+- 다른 탭이나 앱에서 돌아오거나 지역을 바꾸면 그 지역의 추천을 받은 지 10분이 넘었을 때 다시 받는다. 화면을 띄워 둔 동안 주기적으로 요청하지 않는다. 직접 고른 업종은 새 추천을 받아도 유지한다.
+- `curl http://localhost:8787/health`로 `recommend.regions`의 `count`(지역 수), `loadedAt`(목록을 받은 시각), `error`(마지막 오류)와 `recommend.picks.<지역>`의 `state`(API 추천 상태), `weatherClass`(날씨 분류), `baseAt`(예보 발표 시각, 옛 API면 null), `hours`(추천이 본 세 시각, 옛 API면 []), `count`(업종 수), `receivedAt`(받은 시각), `error`(마지막 오류)를 확인한다. `picks`에는 오늘 조회한 지역만 나오고 날짜가 바뀌면 비워진다. `error`는 `timeout`(3초 초과), `network`(연결 실패), `http-<상태 코드>`(API 오류 응답), `shape`(응답 형식 오류), `region-mismatch`(지역 불일치), `date-mismatch`(한국 날짜 불일치)다. `http-401`이면 토큰을 확인한다. 자세한 내용은 `docker logs lunch-recommend`의 `[recommend]` 줄에 있고 토큰은 `***`로 가려진다. 이어서 `curl -G 'http://localhost:8787/recommend' --data-urlencode 'region=검암'`으로 응답을 확인한다. 한글 지역 이름을 주소에 그대로 적어 보내면 서버가 내용 없는 400으로 끊으므로 `--data-urlencode`로 인코딩해 보낸다.
 - 038 배포 때 이전 버전의 Compose가 만든 Claude 로그인 볼륨과 업종 태그 볼륨을 한 번 정리한다. `docker volume ls`로 이름을 확인하고(`-f server/compose.example.yml`로 올렸다면 보통 `server_claude-config`, `server_category-tags`) 필요 없으면 `docker volume rm <이름>`으로 지운다. 호스트의 `server/data/logs/` 폴더(예전 AI 호출 기록)도 필요 없으면 지운다. 컨테이너는 `docker compose -f server/compose.example.yml up -d --build`로 다시 올린다.
 - HTTPS 연결을 준비한 뒤 `js/config.js`의 `RECOMMEND_URL`에 서버 기본 주소를 끝 슬래시 없이 넣고 `npm run bump` 후 배포한다.
 
 ## 가게 목록 DB 연결
 
-추천 서버가 MariaDB의 `ai_selector_db.store`에서 `active = 1`인 가게를 구분별로 읽어 `GET /stores?mode=lunch|cafe`로 내어 준다. `식사`는 점심(`lunch`), `카페`는 카페(`cafe`)에 해당한다. 사이트는 서버를 먼저 부르고, 3초 안에 답이 없거나 요청이 실패하면 시트 CSV를 읽는다. 응답 형식이 잘못됐거나 가게가 0곳이어도 시트로 되돌아간다.
+추천 서버가 MariaDB의 `lunch_selector_db.store`에서 `active = 1`인 가게를 구분별로 읽어 `GET /stores?mode=lunch|cafe`로 내어 준다. `식사`는 점심(`lunch`), `카페`는 카페(`cafe`)에 해당한다. 사이트는 서버를 먼저 부르고, 3초 안에 답이 없거나 요청이 실패하면 시트 CSV를 읽는다. 응답 형식이 잘못됐거나 가게가 0곳이어도 시트로 되돌아간다.
+
+### 가게 테이블
+
+가게 테이블 `store`는 lunch-selector 전용 DB `lunch_selector_db`에 있다. v2.8까지는 ai-selector-module의 `ai_selector_db`에 있었고, v2.9에서 이쪽으로 옮겼다. 테이블 정의의 원본은 `server/sql/002-store-table.sql`이다. 사용자가 MariaDB에서 직접 실행한다(`001-notice-tables.sql`이 DB를 만들므로 그 뒤에 실행한다. 여러 번 실행해도 된다).
+
+옛 테이블의 행은 `server/sql/003-store-copy-from-ai-selector.sql`로 한 번 복사한다. `id`와 `updated_at`까지 그대로 옮기고, 끝에 두 테이블의 구분별 행 수를 보여 준다. 옛 테이블은 고치지도 지우지도 않는다. 복사한 뒤에는 가게를 `lunch_selector_db.store`에서만 고친다.
+
+`region`, `kind`, `categories`, `active`, `updated_at` 다섯 열은 ai-selector-module의 뷰 `ai_selector_db.reco_category`가 읽어 추천 업종을 만든다. 이 다섯 열의 이름·형·뜻을 바꾸려면 먼저 ai-selector-module과 조율한다. 그쪽 뷰가 새 테이블을 보도록 바꾸는 일과 옛 테이블을 지우는 일은 ai-selector-module에서 한다.
 
 ### 조회 계정과 설정
 
-사용자가 MariaDB에서 다음 SQL을 직접 실행한다. `store` 테이블 하나에 대한 조회 권한만 준다.
+사용자가 MariaDB에서 다음 SQL을 직접 실행한다. `store` 테이블 하나에 대한 조회 권한만 준다(공지 테이블의 조회 권한은 "공지 DB 연결" 절에서 더한다).
 
 ```sql
 CREATE USER 'lunch-selector-api'@'127.0.0.1' IDENTIFIED BY '여기에_비밀번호';
-GRANT SELECT ON ai_selector_db.store TO 'lunch-selector-api'@'127.0.0.1';
+GRANT SELECT ON lunch_selector_db.store TO 'lunch-selector-api'@'127.0.0.1';
 ```
+
+v2.8에서 이미 계정을 만들었다면 `CREATE USER`는 건너뛰고 `GRANT`만 실행한다. 옛 테이블에 주었던 권한은 옛 테이블을 지우기 전에 거둔다: `REVOKE SELECT ON ai_selector_db.store FROM 'lunch-selector-api'@'127.0.0.1';`
 
 `server/config.json`에 다음 `db` 항목을 넣고 비밀번호를 조회 계정의 값으로 바꾼다.
 
@@ -167,7 +178,7 @@ GRANT SELECT ON ai_selector_db.store TO 'lunch-selector-api'@'127.0.0.1';
 "db": {
   "host": "127.0.0.1",
   "port": 3306,
-  "database": "ai_selector_db",
+  "database": "lunch_selector_db",
   "user": "lunch-selector-api",
   "password": "여기에_비밀번호"
 }
@@ -205,9 +216,122 @@ curl 'http://localhost:8787/stores?mode=lunch'
 - 사이트의 서버 주소는 `js/config.js`의 `STORES_URL`에 끝 슬래시 없이 넣는다. 비우면 시트만 읽는다. 값을 바꾼 뒤 `npm run bump`를 실행한다.
 - 배포는 서버 먼저, 사이트 나중 순서로 진행한다.
 
+## 공지 DB 연결
+
+추천 서버가 MariaDB의 `lunch_selector_db.notice`에서 켜진 공지를 읽어, 오늘(한국 날짜) 게시 기간 안의 것만 `GET /notices`로 내어 준다. 꺼 둔 공지와 시작일이 오지 않은 공지는 밖으로 나가지 않는다. 사이트는 서버를 먼저 부르고, 3초 안에 답이 없거나 요청이 실패하면 시트의 공지관리 탭 CSV를 읽는다. 응답 형식이 잘못된 경우에도 시트를 읽는다. **서버가 빈 목록을 주면 공지가 없는 것이고 시트를 읽지 않는다.** DB에서 내린 공지가 시트에 남은 옛 공지로 되살아나는 것을 막기 위해서다.
+
+### DB·테이블과 조회 설정
+
+사용자가 MariaDB에서 `server/sql/001-notice-tables.sql`을 직접 실행해 DB와 공지 테이블을 만든다. 가게 목록과 같은 조회 계정에 공지 테이블 조회 권한을 추가한다. 다음 SQL도 사용자가 직접 실행한다.
+
+```sql
+GRANT SELECT ON lunch_selector_db.notice TO 'lunch-selector-api'@'127.0.0.1';
+```
+
+`server/config.json`의 기존 `db` 항목에 `"noticeDatabase": "lunch_selector_db"`를 더한다. `db.database`는 가게를 읽는 DB이고 v2.9부터 같은 `lunch_selector_db`다("가게 목록 DB 연결" 절). 서버가 두 값을 따로 읽으므로 둘 다 적는다. `noticeDatabase`는 영문·숫자·밑줄 1~64자여야 하고, 형식이 틀리면 서버는 `추천 서버 설정 형식 오류`로 시작하지 않는다. 이 값이 없으면 `/notices`는 404를 반환하고 사이트는 시트만 읽는다.
+
+### 공지 넣기
+
+공지는 아래 [공지 관리 페이지](#공지-관리-페이지)에서 작성한다. 관리 포트를 쓸 수 없으면 SQL로 직접 넣을 수 있다. 아래 견본은 사용을 꺼 둔 공지다. 게시하려면 `enabled`를 `1`로 바꾸고 게시 기간을 맞춘다. 내용의 줄바꿈은 문자열 안에 그대로 넣는다.
+
+```sql
+INSERT INTO lunch_selector_db.notice
+  (id, enabled, start_date, end_date, title, content, button, link)
+VALUES
+  ('notice-example-1', 0, '2026-12-16', NULL, '공지 제목', '공지 첫째 줄
+공지 둘째 줄', '', '');
+```
+
+칸의 뜻은 아래 [공지 팝업](#공지-팝업) 절을, 내용의 문법과 이미지 등록은 [공지 작성 가이드](NOTICE-GUIDE.md)를 참고한다. DB의 `enabled`는 `1`이 사용, `0`이 꺼짐이다. 종료일이 없으면 `end_date`에 `NULL`을 넣는다. 같은 시작일이면 나중에 만든 공지가 먼저 뜬다.
+
+### 연결 확인과 공지 반영
+
+서버를 배포한 뒤 사용자가 다음 명령으로 확인한다.
+
+```sh
+curl http://localhost:8787/health
+curl http://localhost:8787/notices
+```
+
+- `/health`의 `notices`에서 `count`(내보낸 공지 수), `loadedAt`(마지막 성공 시각), `error`(마지막 읽기 오류)를 확인한다. 첫 조회 전에는 모두 `null`이다. `error`에는 `ECONNREFUSED`, `ER_ACCESS_DENIED_ERROR`, `ER_TABLEACCESS_DENIED_ERROR`, `NOTICE_DB_TIMEOUT` 같은 오류 코드만 나오고, 자세한 내용은 `docker logs lunch-recommend`의 `[notices]` 줄에 남는다.
+- 공지가 없으면 `{"ok":true,"notices":[],"updatedAt":"2026-12-16T01:00:00.000Z"}`처럼 빈 목록과 200이 오는 것이 정상이다. `updatedAt`은 마지막으로 읽은 시각이다. DB를 읽지 못하고 사용할 캐시도 없으면 503(`notices-unavailable`)을 반환한다.
+- 서버는 5분 동안 읽어 둔 목록을 쓴다. DB를 고친 뒤 5분이 지나 요청이 오면 이전 목록을 내보내고 뒤에서 다시 읽으며, 갱신이 성공한 다음 요청부터 바뀐 공지가 보인다. 한국 날짜가 바뀌면 이전 목록을 버리고 다시 읽는다. 다시 읽기에 실패하면 읽어 둔 목록을 마지막 성공 시점부터 6시간까지 같은 날짜 안에서 내보내고, 5분 뒤에 다시 시도한다. 관리 페이지에서 저장하면 캐시를 바로 비운다.
+- 사이트의 서버 주소는 `js/config.js`의 `NOTICES_URL`에 끝 슬래시 없이 넣는다. 비우면 시트만 읽는다. 값을 바꾼 뒤 `npm run bump`를 실행한다.
+- 배포는 SQL 실행·조회 권한 부여 → 서버 설정과 재배포 → 응답 확인 → 사이트 순서로 진행한다.
+
+### 시트는 비상 연락 창구
+
+시트의 공지관리 탭과 웹 게시는 그대로 둔다. 평소에는 시트의 공지를 전부 꺼 둔다. 서버가 멈추거나 DB가 답하지 않고 사용할 캐시도 없으면 사이트는 시트의 공지를 읽는다. 서버가 죽었을 때 알릴 것이 있으면 시트에 공지를 쓰고 켠다. 서버가 돌아오면 사이트는 다시 DB의 공지를 보여 주므로 시트의 공지는 꺼 둔다.
+
+시트 읽기에는 4초 제한이 있다. 서버가 답하지 않을 때는 서버 3초와 시트 4초를 합쳐 공지를 정하는 데 최대 7초가 걸리고, 공지 뒤에 뜨는 평가 팝업도 그만큼 늦어질 수 있다.
+
+## 공지 관리 페이지
+
+집 안의 기기에서 `http://192.168.0.200:8789/`를 열면 꺼진 공지와 종료된 공지를 포함한 전체 목록을 볼 수 있다. 공지를 작성·수정·복제·삭제하거나 사용 여부를 바꿀 수 있다. 페이지에서 저장하면 공개 공지 캐시가 비워져 다음 조회부터 새 목록이 반영된다. SQL로 직접 수정하면 5분 캐시가 적용된다.
+
+### 계정과 서버 설정
+
+MariaDB에서 다음 문장을 직접 실행하고 비밀번호를 실제 값으로 바꾼다. 관리 계정의 권한은 `lunch_selector_db`의 행 조회·추가·수정·삭제에 한정한다. 테이블 구조 변경 권한과 `ai_selector_db` 접근 권한은 부여하지 않는다.
+
+```sql
+CREATE USER 'lunch-selector-admin'@'127.0.0.1' IDENTIFIED BY '여기에_비밀번호';
+GRANT SELECT, INSERT, UPDATE, DELETE ON lunch_selector_db.* TO 'lunch-selector-admin'@'127.0.0.1';
+```
+
+`openssl rand -hex 32`로 64자 토큰을 만들고, 서버의 `server/config.json`에 아래 항목을 추가한다. 견본의 한글 토큰을 생성한 값으로 바꾼다.
+
+```json
+"admin": {
+  "host": "192.168.0.200",
+  "port": 8789,
+  "token": "여기에_생성한_토큰",
+  "siteUrl": "https://colossuscms.github.io/lunch-selector/",
+  "db": { "user": "lunch-selector-admin", "password": "여기에_비밀번호" }
+}
+```
+
+- `host`에는 앞뒤 공백 없이 집 안 인터페이스의 IP 주소 또는 `localhost`를 적는다. 전체 인터페이스 주소와 IPv4를 감싼 IPv6 주소(`::ffff:` 꼴)는 허용하지 않는다. IPv4 주소는 그대로 적는다. `port`는 공개 포트와 다른 1~65535의 정수다.
+- `token`은 공백 없는 인쇄 가능한 ASCII 32자 이상이다. `siteUrl`은 끝 슬래시가 있는 HTTPS 주소다. `admin.db.user`는 비어 있지 않은 이름, `admin.db.password`는 문자열이다. 관리 연결은 기존 `db`의 주소·포트와 `db.noticeDatabase`를 사용한다.
+- `admin`이 없으면 공개 포트만 열린다. 관리 설정이 있는데 필수 설정이 빠지거나 형식이 틀리면 서버는 `추천 서버 설정 형식 오류`로 종료한다.
+- 운영 주소에 아직 연결할 수 없으면 공개 포트는 계속 동작한다. `docker logs lunch-recommend`에는 연속 실패의 첫 번째에 `[admin] 관리 포트를 열지 못함: <코드> (30초마다 다시 시도)`가 남는다. 성공하면 `관리 포트: <주소>:<포트>`가 찍힌다.
+
+### 배포와 접속 확인
+
+호스트 네트워크를 사용하므로 관리 포트는 집 안 대역에만 연다. Caddy의 프록시 대상과 공유기의 포트 전달 설정에서 이 포트를 제외한다. 배포 순서는 SQL·권한 설정, 서버 설정, 방화벽, 컨테이너 재빌드, 서버 확인, 사이트 배포 순이다.
+
+```sh
+sudo ufw allow from 192.168.0.0/24 to any port 8789 proto tcp
+docker compose -f server/compose.example.yml up -d --build
+```
+
+집 안의 다른 기기에서 아래 세 요청이 차례대로 200, 401, 200인지 확인한다. 브라우저에서 토큰을 넣고 사용을 끈 시험 공지를 저장·수정·삭제해 본다. 휴대전화의 Wi-Fi를 끈 상태에서는 페이지에 접속할 수 없어야 한다.
+
+```sh
+curl -i http://192.168.0.200:8789/
+curl -i http://192.168.0.200:8789/api/notices
+curl -i -H 'Authorization: Bearer <토큰>' http://192.168.0.200:8789/api/notices
+```
+
+관리 포트의 HTTP 연결에서는 집 안 네트워크를 지나는 토큰이 암호화되지 않는다. 브라우저가 토큰을 localStorage에 보관하므로 공용 기기에서는 작업 후 **토큰 지우기**를 누른다. 토큰을 교체하려면 설정을 고치고 컨테이너를 다시 띄운다.
+
+### 작성과 오류 확인
+
+ID는 영문·숫자·하이픈 1~40자이고 만든 뒤에는 고정된다. 같은 내용을 새 ID로 다시 알리려면 복제한다. 시작일·제목·내용은 필수이고 종료일은 시작일과 같거나 늦어야 한다. 링크는 HTTPS만 허용한다. 길이 한도는 제목 100자, 내용 5,000자, 버튼 40자, 링크 2,000자다. 삭제는 되돌릴 수 없으므로 기록을 남길 공지는 사용을 끈다.
+
+미리보기는 Docker 이미지의 사이트 해석·그리기 코드와 스타일을 사용한다. 저장소 이미지 파일은 `admin.siteUrl`의 `images/notice/`에서 가져오므로 GitHub Pages에 올린 뒤 확인한다. 사이트의 공지 문법·팝업·스타일을 변경하면 서버 이미지도 다시 빌드해야 미리보기와 문법 버튼이 함께 갱신된다.
+
+| 응답 이유 | 확인할 내용 |
+|---|---|
+| unauthorized | 토큰을 다시 확인한다. |
+| invalid-notice | 표시된 입력 칸과 사유를 확인한다. |
+| duplicate-id / not-found | ID가 이미 있거나 해당 공지가 사라졌다. 목록을 갱신한다. |
+| db-unavailable | 관리 계정·권한·연결과 서버의 [admin] 로그를 확인한다. 제한 시간은 DB 문장마다 5초다. 저장·수정은 쓰기와 다시 읽기 두 문장이라 최대 10초 남짓 걸린다. 시간 초과여도 이미 저장됐을 수 있으므로 다시 쓰기 전에 목록을 갱신한다. |
+| body-too-large / unsupported-media-type / invalid-json | 본문은 최대 64KiB인 JSON 객체여야 하며 Content-Type은 application/json이다. |
+| method-not-allowed / internal-error | 요청 메서드 또는 서버 로그를 확인한다. |
+
 ## 공지 팝업
 
-가게 목록과 같은 스프레드시트의 `공지관리` 탭을 웹에 게시한다. `js/config.js`의 `NOTICE.gid`에 탭의 gid를 넣는다. 현재 값은 `580874591`이다. `PUBLISH_URL` 또는 `NOTICE.gid`를 비우면 공지가 꺼진다.
+공지는 서버(DB)에서 먼저 읽는다. DB 연결은 위 [공지 DB 연결](#공지-db-연결) 절을 참고한다. 가게 목록과 같은 스프레드시트의 `공지관리` 탭은 서버가 답하지 않을 때 쓰는 비상 창구로 웹에 게시한다. `js/config.js`의 `NOTICE.gid`에 탭의 gid를 넣는다. 현재 값은 `580874591`이다. `PUBLISH_URL` 또는 `NOTICE.gid`를 비우면 시트에서 공지를 읽지 않으며, 서버 공지는 `NOTICES_URL`이 있으면 계속 읽는다.
 
 | 열 | 입력 방법 |
 |---|---|
@@ -220,7 +344,7 @@ curl 'http://localhost:8787/stores?mode=lunch'
 | `버튼` | 링크의 버튼 문구. 링크만 넣으면 ‘자세히 보기’로 표시한다. |
 | `링크` | 유효한 `https://` 주소. 새 탭에서 열린다. |
 
-활성 공지는 최신 시작일부터 최대 3개를 차례로 띄운다. 시작일이 같으면 시트 아래쪽 행이 우선이다. 숨김은 ID에 연결되므로 새 공지에는 새 ID를 쓴다. 웹 게시 갱신에는 몇 분이 걸릴 수 있고 게시된 내용은 공개된다.
+활성 공지는 최신 시작일부터 최대 3개를 차례로 띄운다. 시작일이 같으면 시트 아래쪽 행이 우선이고, DB에서는 나중에 만든 공지가 우선이다. 숨김은 ID에 연결되므로 새 공지에는 새 ID를 쓴다. 웹 게시 갱신에는 몇 분이 걸릴 수 있고 게시된 내용은 공개된다.
 
 ## 의견 보내기 (피드백)
 
